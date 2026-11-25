@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALC Dashboard — CAMMS</title>
+<meta name="description" content="Authorised Learning Centre dashboard: students, wallet, exams and certificates.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e3a5f'/%3E%3Cpath d='M12 4 3.5 8 12 12l8.5-4L12 4Z' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M6.6 10v4.6c0 1.4 2.4 2.9 5.4 2.9s5.4-1.5 5.4-2.9V10' fill='none' stroke='%23f97316' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="app-body alc-theme">
+<div id="loginGate" class="gate alc-gate">
+  <div class="gate-card">
+    <a class="brand" href="../index.html" style="margin-bottom:6px"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.6 7.5 12 12l9.4-4.5L12 3Z"/><path d="M6 10v5.2c0 1.5 2.7 3.3 6 3.3s6-1.8 6-3.3V10"/><path d="M21.4 7.5v6"/></svg></span><span class="brand-name">CAMMS<small>ALC Dashboard</small></span></a>
+    <h1>Centre sign in</h1>
+    <p class="sub">Register students, book exams and manage your prepaid wallet.</p>
+    <form id="gateForm" novalidate>
+      <div class="mb-3"><label class="form-label" for="gateAlc">Signing in as</label>
+        <select class="form-select" id="gateAlc" name="gateAlc"><option value="alc-01">SkillBridge Digital Academy — Ranchi</option><option value="alc-02">Gyanodaya Computer Institute — Dhanbad</option><option value="alc-06">Pragati Study Centre — Hazaribagh (expired)</option></select>
+        <div class="form-hint">Switch centres any time from the profile menu.</div></div>      <div class="mb-3"><label class="form-label" for="gateEmail">Email address</label>
+        <input class="form-control" id="gateEmail" name="gateEmail" type="email" placeholder="alc@camms.in" autocomplete="username"></div>
+      <div class="mb-3"><label class="form-label" for="gatePass">Password</label>
+        <input class="form-control" id="gatePass" name="gatePass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+      <label class="check mb-3"><input type="checkbox" checked> <span>Keep me signed in on this device</span></label>
+      <button class="btn btn-primary btn-lg w-100" type="submit">Sign in to centre</button>
+    </form>
+    <div class="gate-demo"><b>Demo credentials</b><br>alc@camms.in &nbsp;·&nbsp; camms@123<br><button class="btn-link" type="button" id="gateDemoBtn">Fill demo credentials</button></div>
+    <div class="cm-breadcrumb justify-center" style="margin:16px 0 0"><a href="../index.html">← Back to website</a></div>
+  </div>
+</div>
+<div id="appShell">
+<aside class="sidebar alc-side" id="sidebar" aria-label="Main navigation">
+  <div class="sidebar-brand">
+    <a class="brand" href="../index.html" style="gap:10px"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.6 7.5 12 12l9.4-4.5L12 3Z"/><path d="M6 10v5.2c0 1.5 2.7 3.3 6 3.3s6-1.8 6-3.3V10"/><path d="M21.4 7.5v6"/></svg></span>
+    <span class="brand-name">CAMMS<small>ALC Dashboard</small></span></a>
+  </div>
+  <div class="sidebar-scroll">
+    <div class="sidebar-sec">MAIN</div>
+    <a class="nav-item" data-nav="alc-overview" href="#alc-overview"><i class="nvi fas fa-gauge-high"></i><span class="nav-label">Dashboard</span></a>
+    <a class="nav-item" data-nav="alc-profile" href="#alc-profile"><i class="nvi fas fa-building"></i><span class="nav-label">Centre Profile</span></a>
+    <div class="sidebar-sec">OPERATIONS</div>
+    <a class="nav-item" data-nav="alc-students" href="#alc-students"><i class="nvi fas fa-user-graduate"></i><span class="nav-label">Students</span></a>
+    <a class="nav-item" data-nav="alc-courses" href="#alc-courses"><i class="nvi fas fa-book-open"></i><span class="nav-label">Assigned Courses</span></a>
+    <a class="nav-item" data-nav="alc-fees" href="#alc-fees"><i class="nvi fas fa-indian-rupee-sign"></i><span class="nav-label">Fee Collection</span></a>
+    <div class="sidebar-sec">MONEY</div>
+    <a class="nav-item" data-nav="alc-wallet" href="#alc-wallet"><i class="nvi fas fa-wallet"></i><span class="nav-label">Wallet & Payments</span></a>
+    <a class="nav-item" data-nav="alc-subscription" href="#alc-subscription"><i class="nvi fas fa-credit-card"></i><span class="nav-label">Subscription</span></a>
+    <div class="sidebar-sec">ASSESSMENT</div>
+    <a class="nav-item" data-nav="alc-exams" href="#alc-exams"><i class="nvi fas fa-file-pen"></i><span class="nav-label">Exam Registration</span></a>
+    <a class="nav-item" data-nav="alc-certs" href="#alc-certs"><i class="nvi fas fa-certificate"></i><span class="nav-label">Certificates</span><span class="nav-badge">1</span></a>
+    <div class="sidebar-sec">REPORTS</div>
+    <a class="nav-item" data-nav="alc-reports" href="#alc-reports"><i class="nvi fas fa-chart-line"></i><span class="nav-label">Reports</span></a>
+    <a class="nav-item" data-nav="alc-notices" href="#alc-notices"><i class="nvi fas fa-bell"></i><span class="nav-label">Notices</span><span class="nav-badge">2</span></a>
+  </div>
+  <div class="sidebar-foot">
+    <div class="side-user"><span class="cm-avatar" id="sideAvatar" style="width:32px;height:32px;background:#3b82f6;font-size:12px">SA</span>
+      <div><b id="sideName">SkillBridge Academy</b><small id="sideRole">Ranchi · Quarterly plan</small></div></div>
+    <button class="btn-side-logout" type="button" id="sideLogout"><span>⎋</span><span>Sign out</span></button>
+  </div>
+</aside>
+<div class="sb-scrim" id="sbScrim"></div>
+<div class="main-wrap" id="mainWrap">
+  <header class="topbar" id="topbar"></header>
+  <main class="main-content" id="mainContent">
+<div id="alcBanners"></div>
+    <!-- ================= OVERVIEW ================= -->
+    <section class="page-sec active" data-page="alc-overview" data-title="Centre Dashboard" data-sub="Wallet, subscription, students and results at a glance">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-alc-action="recharge"><i class="fas fa-wallet"></i> Recharge wallet</button>
+        <button class="btn btn-success btn-sm" type="button" data-alc-action="add-student"><i class="fas fa-user-plus"></i> Register student</button>
+      </div>
+
+      <div class="row g-3" style="margin-bottom:6px">
+        <div class="col-lg-7">
+          <div class="wallet-hero" id="alcWalletHero">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+              <div>
+                <div class="wh-label">Available wallet balance</div>
+                <div class="wh-bal" id="heroBalance">₹0</div>
+                <div class="wh-sub" id="heroSub">Last recharge —</div>
+              </div>
+              <span class="chip" style="background:rgba(255,255,255,.14);color:#fff" id="heroPlanChip">Quarterly</span>
+            </div>
+            <div class="wh-actions">
+              <button class="btn btn-light btn-sm" type="button" data-alc-action="recharge">↑ Recharge</button>
+              <a class="btn btn-outline-white btn-sm" href="#alc-wallet">View ledger</a>
+              <a class="btn btn-outline-white btn-sm" href="#alc-subscription">Manage plan</a>
+            </div>
+            <div style="margin-top:16px;height:52px;position:relative;z-index:1"><canvas id="sparkWallet" data-noscales="1"></canvas></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="cm-card sub-card h-100" style="padding:20px">
+            <div class="d-flex justify-between align-center"><h4 style="margin:0;font-size:14px">Subscription</h4><span class="badge-status badge-active" id="subStatusBadge">Active</span></div>
+            <div class="plan-row mt-3" style="margin-top:14px"><div><div class="tiny text-muted-2">CURRENT PLAN</div><div class="plan-name" id="subPlanName">Quarterly</div><div class="tiny text-muted-2" id="subExpiry">Expires —</div></div>
+              <div class="text-end"><div class="tiny text-muted-2">DAYS LEFT</div><div class="days-big" id="subDays">—</div></div></div>
+            <div class="mt-3" style="margin-top:14px" id="subProgress"></div>
+            <div class="d-flex gap-2 mt-3" style="margin-top:16px"><button class="btn btn-success btn-sm flex-fill" type="button" data-alc-action="renew">Renew plan</button><a class="btn btn-light btn-sm flex-fill" href="#alc-subscription">History</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-kpis mt-3" style="margin-top:16px" id="alcMiniKpis"></div>
+
+      <div class="two-col mt-3" style="margin-top:18px">
+        <div class="cm-card">
+          <div class="cm-card-head"><h4>Quick actions</h4><span class="tiny text-muted-2">Each action shows the wallet charge before confirming</span></div>
+          <div class="cm-card-body">
+            <div class="row g-2" id="alcQuickActions">
+              <div class="col-6 col-md-3"><button class="cm-card w-100" type="button" data-alc-action="add-student" style="padding:16px;text-align:center;border:1px solid var(--border);cursor:pointer"><div style="font-size:20px;margin-bottom:8px;color:#16a34a"><i class="fas fa-user-plus"></i></div><b style="font-size:12px;display:block">Register student</b><span class="tiny text-muted-2">₹<span data-charge-amt="REG">50</span> charge</span></button></div>
+              <div class="col-6 col-md-3"><button class="cm-card w-100" type="button" data-alc-action="exam" style="padding:16px;text-align:center;border:1px solid var(--border);cursor:pointer"><div style="font-size:20px;margin-bottom:8px;color:#2563eb"><i class="fas fa-file-pen"></i></div><b style="font-size:12px;display:block">Book exam</b><span class="tiny text-muted-2">₹<span data-charge-amt="EXAM">300</span> charge</span></button></div>
+              <div class="col-6 col-md-3"><button class="cm-card w-100" type="button" data-alc-action="cert" style="padding:16px;text-align:center;border:1px solid var(--border);cursor:pointer"><div style="font-size:20px;margin-bottom:8px;color:#d97706"><i class="fas fa-certificate"></i></div><b style="font-size:12px;display:block">Request certificate</b><span class="tiny text-muted-2">₹<span data-charge-amt="CERT">100</span> charge</span></button></div>
+              <div class="col-6 col-md-3"><a class="cm-card w-100" href="#alc-fees" style="padding:16px;text-align:center;border:1px solid var(--border);cursor:pointer;color:inherit;display:block"><div style="font-size:20px;margin-bottom:8px;color:#0d9488"><i class="fas fa-indian-rupee-sign"></i></div><b style="font-size:12px;display:block;color:var(--text-primary)">Collect fee</b><span class="tiny text-muted-2">no wallet charge</span></a></div>
+            </div>
+            <div class="info-note green mt-3" style="margin-top:14px"><span class="ic"><i class="fas fa-lock"></i></span><span>Wallet deductions are irreversible once a service is delivered. Student course fees stay separate from your wallet.</span></div>
+          </div>
+        </div>
+        <div class="cm-card">
+          <div class="cm-card-head"><h4>Admin notices</h4><span class="chip green">Latest</span></div>
+          <div class="cm-card-body"><div class="notice-feed" id="alcNoticeFeed"></div></div>
+        </div>
+      </div>
+
+      <div class="cm-table-wrap mt-3" style="margin-top:18px">
+        <div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Recent students</h4><a class="btn btn-light btn-sm ms-auto" href="#alc-students">View all →</a></div>
+        <div id="alcRecentStudents"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROFILE ================= -->
+    <section class="page-sec" data-page="alc-profile" data-title="Centre Profile" data-sub="Permitted fields, documents and account status">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-success btn-sm" type="button" id="saveProfile"><i class="fas fa-check"></i> Save changes</button>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="cm-card" style="padding:22px">
+            <div class="d-flex gap-3 align-center mb-3" style="padding-bottom:16px;border-bottom:1px solid var(--border)">
+              <span class="cm-avatar" id="profileAvatar" style="width:60px;height:60px;background:#16a34a;font-size:20px">SB</span>
+              <div><b style="font-size:15px;font-family:var(--font-head)" id="profileName">SkillBridge Digital Academy</b><div class="tiny text-muted-2" id="profileCode">SBDA-1021 · Ranchi, Jharkhand</div>
+                <div class="mt-1" style="margin-top:6px" id="profileBadges"></div></div>
+            </div>
+            <div class="form-grid">
+              <div><label class="form-label" for="pfOwner">Owner name</label><input class="form-control" id="pfOwner"></div>
+              <div><label class="form-label" for="pfPhone">Contact phone</label><input class="form-control" id="pfPhone"></div>
+              <div><label class="form-label" for="pfEmail">Email</label><input class="form-control" id="pfEmail" type="email"></div>
+              <div><label class="form-label" for="pfCity">City</label><input class="form-control" id="pfCity"></div>
+              <div class="span-2"><label class="form-label" for="pfAddress">Address</label><textarea class="form-control" id="pfAddress" rows="2"></textarea></div>
+              <div class="span-2"><label class="form-label" for="pfLocked">Centre code <span class="chip" style="font-size:9px;margin-left:6px">Locked</span></label><input class="form-control" id="pfLocked" disabled></div>
+            </div>
+            <div class="info-note blue mt-3"><span class="ic"><i class="fas fa-circle-info"></i></span><span>To change the centre name or code, raise a request with the admin console. These values appear on issued certificates.</span></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="cm-card" style="padding:22px;margin-bottom:16px">
+            <h4 style="font-size:15px;margin-bottom:12px">Documents</h4>
+            <div class="doc-checklist" id="alcDocs"></div>
+            <button class="btn btn-light btn-sm w-100 mt-3" type="button" id="uploadDoc">↑ Upload document</button>
+          </div>
+          <div class="cm-card" style="padding:22px">
+            <h4 style="font-size:15px;margin-bottom:12px">Change password</h4>
+            <div class="mb-2"><label class="form-label" for="cpOld">Current password</label><input class="form-control" id="cpOld" type="password" placeholder="••••••••"></div>
+            <div class="mb-2"><label class="form-label" for="cpNew">New password</label><input class="form-control" id="cpNew" type="password" placeholder="Minimum 8 characters"></div>
+            <div class="mb-3"><label class="form-label" for="cpConfirm">Confirm password</label><input class="form-control" id="cpConfirm" type="password" placeholder="Re-enter password"></div>
+            <button class="btn btn-success w-100" type="button" id="changePass">Update password</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STUDENTS ================= -->
+    <section class="page-sec" data-page="alc-students" data-title="Students" data-sub="Register and manage students under your centre">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-export-alc="students"><i class="fas fa-download"></i> Export CSV</button>
+        <button class="btn btn-success btn-sm" type="button" data-alc-action="add-student"><i class="fas fa-user-plus"></i> Register student</button>
+      </div>
+      <div class="mini-kpis" id="alcStuKpis" style="margin-bottom:16px"></div>
+      <div class="cm-table-wrap">
+        <div class="cm-table-toolbar">
+          <div class="search position-relative" style="flex:1 1 220px;max-width:300px"><input class="form-control" id="alcStuSearch" placeholder="Search name, reg no, phone…" style="padding-left:34px" aria-label="Search students"><span class="input-icon" style="font-size:12px"><i class="fas fa-magnifying-glass"></i></span></div>
+          <select class="form-select" id="alcStuCourse" style="max-width:200px" aria-label="Filter course"><option value="">All courses</option></select>
+          <select class="form-select" id="alcStuStatus" style="max-width:150px" aria-label="Filter status"><option value="">All statuses</option><option>Active</option><option>Completed</option><option>Inactive</option></select>
+        </div>
+        <div id="alcStudentsTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= COURSES ================= -->
+    <section class="page-sec" data-page="alc-courses" data-title="Assigned Courses" data-sub="Read-only view of courses assigned by admin">
+      <div class="row g-3" id="alcCourseCards"></div>
+      <div class="cm-table-wrap mt-3" style="margin-top:18px">
+        <div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Registration charges under your plan</h4><span class="chip green" id="alcPlanCharge">₹50 / student</span></div>
+        <div id="alcChargeTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= FEES ================= -->
+    <section class="page-sec" data-page="alc-fees" data-title="Student Fee Collection" data-sub="Record course, exam and certificate payments from students">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-export-alc="receipts"><i class="fas fa-download"></i> Export CSV</button>
+        <button class="btn btn-success btn-sm" type="button" id="collectFee"><i class="fas fa-plus"></i> Record payment</button>
+      </div>
+      <div class="mini-kpis" id="feeKpis" style="margin-bottom:16px"></div>
+      <div class="two-col">
+        <div class="cm-table-wrap">
+          <div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Student balances</h4><div class="search position-relative ms-auto" style="max-width:220px"><input class="form-control" id="feeSearch" placeholder="Search student…" style="padding-left:34px" aria-label="Search"><span class="input-icon" style="font-size:12px"><i class="fas fa-magnifying-glass"></i></span></div></div>
+          <div id="feeTable"></div>
+        </div>
+        <div class="cm-card">
+          <div class="cm-card-head"><h4>Receipts issued</h4><span class="chip" id="receiptCount">0</span></div>
+          <div class="cm-card-body" id="receiptList" style="max-height:520px;overflow:auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WALLET ================= -->
+    <section class="page-sec" data-page="alc-wallet" data-title="Wallet &amp; Payments" data-sub="Balance, recharge and the full transaction ledger">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-export-alc="wallet"><i class="fas fa-download"></i> Export statement</button>
+        <button class="btn btn-success btn-sm" type="button" data-alc-action="recharge"><i class="fas fa-wallet"></i> Recharge wallet</button>
+      </div>
+      <div class="row g-3" style="margin-bottom:6px">
+        <div class="col-lg-6">
+          <div class="cm-card" style="padding:0;overflow:hidden">
+            <div class="wallet-hero" style="border-radius:0" id="walletPageHero">
+              <div class="wh-label">Available balance</div>
+              <div class="wh-bal" id="walletPageBalance">₹0</div>
+              <div class="wh-sub" id="walletPageSub">—</div>
+              <div class="wh-actions"><button class="btn btn-light btn-sm" type="button" data-alc-action="recharge">↑ Recharge</button><button class="btn btn-outline-white btn-sm" type="button" id="walletRefresh">↻ Refresh</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="cm-card h-100" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <h4 style="font-size:14px;margin:0">Recharge vs deduction</h4>
+                <span class="tiny text-muted-2">Last 6 months</span>
+              </div>
+              <div class="chart-box" style="height:175px"><canvas id="chartAlcWallet"></canvas></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin-top:12px;text-align:center">
+              <div><div class="tiny text-muted-2" style="font-size:10px;text-transform:uppercase">Recharged</div><b style="font-size:13px;color:#16a34a" id="alcWfIn">₹44,000</b></div>
+              <div style="border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0"><div class="tiny text-muted-2" style="font-size:10px;text-transform:uppercase">Deducted</div><b style="font-size:13px;color:#ea580c" id="alcWfOut">₹28,500</b></div>
+              <div><div class="tiny text-muted-2" style="font-size:10px;text-transform:uppercase">Net Flow</div><b style="font-size:13px;color:#0284c7" id="alcWfNet">+₹15,500</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cm-table-wrap mt-3" style="margin-top:18px">
+        <div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Transaction ledger</h4>
+          <select class="form-select" id="txnTypeFilter" style="max-width:170px" aria-label="Filter transaction type"><option value="">All types</option><option>Credit</option><option>Debit</option></select>
+          <div class="search position-relative ms-auto" style="max-width:220px"><input class="form-control" id="txnSearch" placeholder="Search reference…" style="padding-left:34px" aria-label="Search transactions"><span class="input-icon" style="font-size:12px"><i class="fas fa-magnifying-glass"></i></span></div>
+        </div>
+        <div id="alcTxnTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= SUBSCRIPTION ================= -->
+    <section class="page-sec" data-page="alc-subscription" data-title="Subscription" data-sub="Plan, benefits, renewal and history">
+      <div class="cm-card" style="padding:22px;margin-bottom:18px">
+        <div class="d-flex justify-between align-center flex-wrap gap-3">
+          <div><div class="tiny text-muted-2">CURRENT PLAN</div><div style="font-family:var(--font-head);font-size:22px;font-weight:700" id="subPagePlan">Quarterly</div><div class="tiny text-muted-2" id="subPageDates">—</div></div>
+          <div class="text-center"><div class="tiny text-muted-2">DAYS REMAINING</div><div style="font-family:var(--font-head);font-size:32px;font-weight:700" id="subPageDays">—</div></div>
+          <div class="text-end"><div class="tiny text-muted-2">REGISTRATION CHARGE</div><div style="font-family:var(--font-head);font-size:22px;font-weight:700" id="subPageCharge">₹50</div></div>
+          <button class="btn btn-success" type="button" data-alc-action="renew">Renew subscription</button>
+        </div>
+        <div class="mt-3" id="subPageProgress"></div>
+      </div>
+      <h4 style="font-size:15px;margin-bottom:12px">Available plans</h4>
+      <div class="row g-3" id="alcPlanCards"></div>
+      <div class="cm-table-wrap mt-3" style="margin-top:20px">
+        <div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Purchase &amp; renewal history</h4></div>
+        <div id="alcSubHistory"></div>
+      </div>
+    </section>
+
+    <!-- ================= EXAMS ================= -->
+    <section class="page-sec" data-page="alc-exams" data-title="Exam Registration" data-sub="Register students, view marks and book re-exams">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-export-alc="exams"><i class="fas fa-download"></i> Export CSV</button>
+        <button class="btn btn-success btn-sm" type="button" data-alc-action="exam"><i class="fas fa-calendar-plus"></i> Register for exam</button>
+      </div>
+      <div class="mini-kpis" id="examKpis" style="margin-bottom:16px"></div>
+      <div class="cm-table-wrap">
+        <div class="cm-table-toolbar">
+          <h4 style="margin:0;font-size:15px">Registered exams</h4>
+          <select class="form-select ms-auto" id="alcExamFilter" style="max-width:170px" aria-label="Filter exam status"><option value="">All statuses</option><option>Registered</option><option>Ongoing</option><option>Completed</option></select>
+        </div>
+        <div id="alcExamTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATES ================= -->
+    <section class="page-sec" data-page="alc-certs" data-title="Certificates" data-sub="Eligible students, issuance requests and downloads">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-export-alc="certs"><i class="fas fa-download"></i> Export CSV</button>
+        <button class="btn btn-success btn-sm" type="button" data-alc-action="cert"><i class="fas fa-stamp"></i> Request certificate</button>
+      </div>
+      <div class="mini-kpis" id="certKpis" style="margin-bottom:16px"></div>
+      <div class="two-col">
+        <div class="cm-table-wrap">
+          <div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Eligible students</h4><span class="chip green">Passed the assessment</span></div>
+          <div id="eligibleTable"></div>
+        </div>
+        <div class="cm-card">
+          <div class="cm-card-head"><h4>Issued certificates</h4><span class="chip" id="issuedCount">0</span></div>
+          <div class="cm-card-body" id="issuedList" style="max-height:520px;overflow:auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REPORTS ================= -->
+    <section class="page-sec" data-page="alc-reports" data-title="Reports" data-sub="Enrolment, fee collection, wallet and certificate reports">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-export-alc="report"><i class="fas fa-download"></i> Export current report</button>
+      </div>
+      <div class="cm-card filter-bar" style="padding:16px;margin-bottom:16px">
+        <div class="d-flex gap-2 flex-wrap align-end">
+          <div class="fb-field"><label for="alcRepFrom">From</label><input class="form-control" type="date" id="alcRepFrom" value="2026-05-01"></div>
+          <div class="fb-field"><label for="alcRepTo">To</label><input class="form-control" type="date" id="alcRepTo" value="2026-11-30"></div>
+          <div class="fb-field"><label for="alcRepCourse">Course</label><select class="form-select" id="alcRepCourse"><option value="">All courses</option></select></div>
+          <button class="btn btn-success btn-sm" type="button" id="alcRepApply">Apply</button>
+        </div>
+      </div>
+      <div class="cms-tabs" id="alcReportTabs">
+        <button class="cms-tab active" data-artab="enrol" type="button">Enrolment</button>
+        <button class="cms-tab" data-artab="fee" type="button">Fee collection</button>
+        <button class="cms-tab" data-artab="wallet" type="button">Wallet statement</button>
+        <button class="cms-tab" data-artab="certs" type="button">Exam &amp; certificate</button>
+      </div>
+      <div class="cm-card" style="margin-bottom:16px">
+        <div class="cm-card-head">
+          <div>
+            <h4 id="alcRepTitle" style="margin:0;font-size:15px;color:var(--text)">Enrolment report</h4>
+            <div class="tiny text-muted-2" style="margin-top:2px">Activity trend &amp; centre analytics</div>
+          </div>
+          <span class="chip green" id="alcRepCount">0 rows</span>
+        </div>
+        <div class="cm-card-body" style="padding:16px">
+          <div class="rep-preview-grid">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-size:11.5px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.05em">Activity Trend</span>
+                <span class="tiny text-muted-2">Jun 2026 – Nov 2026</span>
+              </div>
+              <div class="chart-box" style="height:190px">
+                <canvas id="chartAlcReport"></canvas>
+              </div>
+            </div>
+            <div style="border-left:1px solid #e2e8f0;padding-left:18px;display:flex;flex-direction:column;justify-content:space-between;background:#f8fafc;padding:14px;border-radius:10px;border:1px solid #e2e8f0" id="alcRepSummaryBox">
+              <div style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Report Summary</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e2e8f0">
+                <span style="font-size:12px;color:#64748b">Current Records</span>
+                <b style="font-size:13px;color:#1e293b" id="alcRepStatTotal">0</b>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e2e8f0">
+                <span style="font-size:12px;color:#64748b">6M Trend Total</span>
+                <b style="font-size:13px;color:#16a34a" id="alcRepStatTrend">21</b>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e2e8f0">
+                <span style="font-size:12px;color:#64748b">Monthly Avg</span>
+                <b style="font-size:13px;color:#0f766e" id="alcRepStatAvg">3.5 / mo</b>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0">
+                <span style="font-size:12px;color:#64748b">Peak Month</span>
+                <b style="font-size:13px;color:#2563eb" id="alcRepStatPeak">Nov (6)</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cm-table-wrap"><div id="alcReportTable"></div></div>
+    </section>
+
+    <!-- ================= NOTICES ================= -->
+    <section class="page-sec" data-page="alc-notices" data-title="Notices" data-sub="Announcements from the admin team">
+      <div class="row g-3">
+        <div class="col-lg-8"><div class="cm-card"><div class="cm-card-head"><h4>From admin</h4><span class="chip green">Latest first</span></div><div class="cm-card-body" id="alcNoticePage"></div></div></div>
+        <div class="col-lg-4">
+          <div class="cm-card" style="padding:20px;margin-bottom:14px"><h4 style="font-size:14px">Reminders</h4>
+            <div class="activity-item"><span class="ai" style="background:#fffbeb;color:#d97706">⏰</span><div><b style="font-size:12.5px">Subscription renewal</b><small id="renewReminder">—</small></div></div>
+            <div class="activity-item"><span class="ai" style="background:#f0fdf4;color:#16a34a"><i class="fas fa-wallet"></i></span><div><b style="font-size:12.5px">Wallet balance</b><small id="walletReminder">—</small></div></div>
+            <div class="activity-item"><span class="ai" style="background:#faf5ff;color:#9333ea"><i class="fas fa-file-pen"></i></span><div><b style="font-size:12.5px">Exam window</b><small>Office Skills test live today, 09:00–18:00</small></div></div>
+          </div>
+          <div class="cm-card" style="padding:20px"><h4 style="font-size:14px;margin-bottom:8px">Support</h4><p class="tiny">For payment or certificate issues write to <b>support@camms.in</b> with your centre code. Average response: 4 working hours.</p><a class="btn btn-light btn-sm w-100" href="../contact.html">Open support form</a></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" onerror="this.dataset.failed=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>window.CAMMS_ROOT = '../';</script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/alc.js"></script>
+</body>
+</html>

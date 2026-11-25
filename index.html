@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAMMS Skill Council — Certified Computer Courses for Job-Ready Careers</title>
+  <meta name="description"
+    content="CAMMS is a skill certification platform connecting students with authorised learning centres, online exams and verifiable digital certificates. Admissions open for the December 2026 batch.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e3a5f'/%3E%3Cpath d='M12 4 3.5 8 12 12l8.5-4L12 4Z' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M6.6 10v4.6c0 1.4 2.4 2.9 5.4 2.9s5.4-1.5 5.4-2.9V10' fill='none' stroke='%23f97316' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <!-- Bootstrap 5 (layout utilities) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <!-- Swiper + GLightbox -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <!-- Project styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="home" class="public-body">
+
+  <header id="siteHeader" class="site-header"></header>
+
+  <main>
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="homeHero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left: Academic Authority & Mission -->
+          <div class="hero-text-col">
+            <div class="council-badge">
+              <span class="badge-emblem"><i class="fas fa-landmark"></i></span>
+              <span>Skill &amp; Vocational Computer Education Council · Govt. Framework Aligned</span>
+            </div>
+            <h1 class="hero-headline">Job-Ready Computer Skills. <br><span class="hero-hl-accent">Govt. Framework
+                Standard Diplomas.</span></h1>
+            <p class="hero-lede">
+              CAMMS establishes standardized curriculum excellence across 160+ Authorised Learning Centres (ALCs).
+              Students gain practical IT, Accounting, and Vocational expertise with transparent online examinations and
+              verifiable digital credentials.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-accent btn-lg" href="courses.html"><i class="fas fa-book-open"></i> Browse Certified
+                Courses</a>
+              <a class="btn btn-outline-white btn-lg" href="alc.html"><i class="fas fa-location-dot"></i> Find Nearest
+                Centre</a>
+            </div>
+
+            <!-- Student Social Proof Stack with Real Images -->
+            <div class="hero-proof-bar">
+              <div class="proof-avatars">
+                <img src="assets/img/gallery-team.jpg" alt="Learner" class="pa-img">
+                <img src="assets/img/gallery-cert.jpg" alt="Learner" class="pa-img">
+                <img src="assets/img/gallery-award.jpg" alt="Learner" class="pa-img">
+                <img src="assets/img/gallery-classroom.jpg" alt="Learner" class="pa-img">
+                <span class="pa-more">+4.8k</span>
+              </div>
+              <div class="proof-meta">
+                <div class="stars"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                    class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
+                    class="fas fa-star text-warning"></i> <b>4.9/5 Institutional Rating</b></div>
+                <span>Over <b>4,800+</b> certified learners graduated from 160 centres</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Grounded Institutional Admissions & Credential Showcase -->
+          <div class="hero-showcase-col">
+            <div class="hero-visual-showcase">
+              <!-- Institutional Live Credential Verification Card -->
+              <div class="hvs-cert-preview">
+                <div class="hcp-head">
+                  <div class="hcp-crest"><i class="fas fa-award"></i></div>
+                  <div>
+                    <div class="hcp-sub">NATIONAL ACCREDITATION COUNCIL</div>
+                    <div class="hcp-title">CAMMS Skill &amp; Vocational Council</div>
+                  </div>
+                  <span class="hcp-status-pill"><i class="fas fa-circle-check"></i> VERIFIED</span>
+                </div>
+                <div class="hcp-body">
+                  <div class="hcp-student">
+                    <b>Aarav Kumar</b>
+                    <span>Roll No: CAMMS/2026/1180 · Grade A+ (92%)</span>
+                  </div>
+                  <div class="hcp-course">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Diploma in Web Development &amp; Coding (6 Months)</span>
+                  </div>
+                </div>
+                <div class="hcp-trust-row">
+                  <div class="hcp-trust-pill"><i class="fas fa-shield-halved text-primary"></i> ISO 9001:2015</div>
+                  <div class="hcp-trust-pill"><i class="fas fa-desktop text-success"></i> 160+ Labs</div>
+                  <div class="hcp-trust-pill"><i class="fas fa-stamp text-warning"></i> Verifiable</div>
+                </div>
+                <div class="hcp-foot">
+                  <div class="hcp-meta w-100">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                      <span class="badge bg-light text-dark border px-2 py-1" style="font-size:11px;font-weight:600;"><i
+                          class="fas fa-id-card text-primary me-1"></i> Cert: CAMMS-2026-WD-1042</span>
+                      <span class="text-muted" style="font-size:11px;">Issue Date: 28 May 2026</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between" style="font-size:11px;color:#64748b;margin-bottom:12px;">
+                      <span>Authorised Learning Centre · Ranchi</span>
+                      <span class="text-success fw-bold"><i class="fas fa-check-double me-1"></i>Council Audited</span>
+                    </div>
+                    <a href="verify.html?id=CAMMS-2026-WD-1042" class="hcp-verify-btn"><i class="fas fa-shield-check"></i> Verify Live Student Credential <i class="fas fa-arrow-right ms-1"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. STATS BAND ============ -->
+    <section class="stats-band" aria-label="Platform statistics">
+      <div class="container">
+        <div class="stats-row" id="homeStats"></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. FEATURED COURSES ============ -->
+    <section class="section-pad" id="featured">
+      <div class="container">
+        <div class="d-flex justify-between align-center flex-wrap gap-3" style="margin-bottom:36px">
+          <div class="section-head" style="margin-bottom:0">
+            <span class="eyebrow">Popular programmes</span>
+            <h2>Choose a course that pays you back</h2>
+            <p>Practical, job-oriented programmes designed with hiring partners — from first-time computer users to
+              aspiring developers.</p>
+          </div>
+          <a class="btn btn-outline" href="courses.html">View all courses →</a>
+        </div>
+        <div class="row g-4 cards-section" id="featuredCourses" data-reveal-group style="margin:0 -12px 24px"></div>
+        <div class="text-center mt-3 pt-2">
+          <a class="btn btn-outline" href="courses.html">Explore all certified programmes <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. ABOUT TEASER ============ -->
+    <section class="section-pad why-camms-sec" id="whyCamms">
+      <div class="container">
+        <div class="row align-center g-5">
+          <div class="col-lg-6">
+            <div class="about-media" data-reveal>
+              <div class="frame"><img src="assets/img/why_banner.png"
+                  alt="CAMMS learners and practical training lab" width="900" height="675"></div>
+              <div class="about-badge">
+                <div class="n">12+</div>
+                <div class="t">years of skill training experience</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div data-reveal>
+              <span class="eyebrow blue">Why CAMMS</span>
+              <h2>One platform for students, centres and certifying bodies</h2>
+              <p>CAMMS removes the paperwork between learners and employers. Authorised Learning Centres register
+                students, collect fees and schedule exams; the platform handles wallets, results and certificate
+                verification with a full audit trail.</p>
+              <ul class="check-list">
+                <li><span class="ck"><i class="fas fa-check"></i></span><span><b>Transparent money flow.</b> Every registration, exam and
+                    certificate charge is logged against the centre wallet — no hidden deductions.</span></li>
+                <li><span class="ck"><i class="fas fa-check"></i></span><span><b>Exam integrity.</b> Full-screen MCQ exams with auto-save every 30
+                    seconds and automatic submit at time-out.</span></li>
+                <li><span class="ck"><i class="fas fa-check"></i></span><span><b>Verifiable credentials.</b> Each certificate carries a unique
+                    roll and registration number verifiable directly on the council portal.</span></li>
+                <li><span class="ck"><i class="fas fa-check"></i></span><span><b>Local network.</b> 160+ centres across Jharkhand, Bihar and beyond
+                    — learn close to home.</span></li>
+              </ul>
+              <div class="d-flex gap-2 flex-wrap">
+                <a class="btn btn-primary" href="about.html">More about us</a>
+                <a class="btn btn-outline" href="alc.html">Find a centre near you</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. HOW IT WORKS ============ -->
+    <section class="section-pad" id="how">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow blue">Standardized Academic Pathway</span>
+          <h2>From enquiry to certified career in four steps</h2>
+          <p>A transparent, standardized lifecycle connecting students, accredited computer training centres and council
+            verification.</p>
+        </div>
+
+        <div class="steps-flow">
+          <!-- Stage 01 -->
+          <div class="step-journey-card sjc-blue">
+            <div class="sjc-top">
+              <span class="sjc-pill">Stage 01</span>
+              <span class="sjc-step-num">01</span>
+            </div>
+            <div class="sjc-icon"><i class="fas fa-search"></i></div>
+            <h4 class="sjc-title">Choose Course &amp; Centre</h4>
+            <p class="sjc-desc">Explore accredited government-standard computer diplomas and select your nearest
+              learning centre from 160+ campus locations.</p>
+            <div class="sjc-perk"><i class="fas fa-check-circle"></i> 160+ Accredited ALCs</div>
+          </div>
+
+          <!-- Stage 02 -->
+          <div class="step-journey-card sjc-amber">
+            <div class="sjc-top">
+              <span class="sjc-pill">Stage 02</span>
+              <span class="sjc-step-num">02</span>
+            </div>
+            <div class="sjc-icon"><i class="fas fa-laptop-code"></i></div>
+            <h4 class="sjc-title">Hands-On Lab Training</h4>
+            <p class="sjc-desc">Receive unique council enrolment and train on dedicated computer lab workstations
+              with standardized curriculum and project guidance.</p>
+            <div class="sjc-perk"><i class="fas fa-check-circle"></i> Standardized Lab Syllabus</div>
+          </div>
+
+          <!-- Stage 03 -->
+          <div class="step-journey-card sjc-purple">
+            <div class="sjc-top">
+              <span class="sjc-pill">Stage 03</span>
+              <span class="sjc-step-num">03</span>
+            </div>
+            <div class="sjc-icon"><i class="fas fa-edit"></i></div>
+            <h4 class="sjc-title">Online Proctored Exam</h4>
+            <p class="sjc-desc">Appear for the standardized council assessment on our secure exam portal with
+              real-time timer, question navigation and instant evaluation.</p>
+            <div class="sjc-perk"><i class="fas fa-check-circle"></i> Anti-Tamper Auto-Save</div>
+          </div>
+
+          <!-- Stage 04 -->
+          <div class="step-journey-card sjc-green">
+            <div class="sjc-top">
+              <span class="sjc-pill">Stage 04</span>
+              <span class="sjc-step-num">04</span>
+            </div>
+            <div class="sjc-icon"><i class="fas fa-award"></i></div>
+            <h4 class="sjc-title">Council Certified Diploma</h4>
+            <p class="sjc-desc">Download your ISO-certified digital diploma with tamper-proof validation credentials
+              immediately shareable with employers.</p>
+            <div class="sjc-perk"><i class="fas fa-check-circle"></i> Direct Online Verification</div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4" style="margin-top:38px">
+          <a class="btn btn-accent btn-lg" href="student-register.html">
+            <i class="fas fa-arrow-right me-2"></i> Start Your Student Registration
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. TESTIMONIALS ============ -->
+    <section class="section-pad" style="background:#f8fafc" id="testimonials">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow blue">Real stories</span>
+          <h2>Students and centres trust CAMMS</h2>
+          <p>Ratings from our post-course feedback survey, collected every quarter.</p>
+        </div>
+        <div class="position-relative">
+          <div class="swiper js-swiper" data-swiper="testi" id="testiSlider">
+            <div class="swiper-wrapper"></div>
+          </div>
+          <div class="swiper-pagination" style="position:static;margin-top:22px"></div>
+          <div class="swiper-button-prev d-none d-lg-flex"></div>
+          <div class="swiper-button-next d-none d-lg-flex"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. NOTICE TICKER ============ -->
+    <div class="ticker-wrap" aria-label="Latest notices">
+      <span class="ticker-label"><i class="fas fa-bell"></i> Live notices</span>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="noticeTicker"></div>
+      </div>
+    </div>
+
+    <!-- ============ 8. GALLERY TEASER ============ -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="d-flex justify-between align-center flex-wrap gap-3" style="margin-bottom:30px">
+          <div class="section-head" style="margin-bottom:0">
+            <span class="eyebrow">Inside our centres</span>
+            <h2>Learning happens here</h2>
+            <p>Labs, workshops, felicitation days — a look at life across the CAMMS network.</p>
+          </div>
+          <a class="btn btn-outline" href="gallery.html">View full gallery →</a>
+        </div>
+        <div class="masonry" id="galleryTeaser" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ============ 9. BLOG TEASER ============ -->
+    <section class="section-pad" style="background:#f8fafc">
+      <div class="container">
+        <div class="d-flex justify-between align-center flex-wrap gap-3" style="margin-bottom:30px">
+          <div class="section-head" style="margin-bottom:0">
+            <span class="eyebrow blue">From the blog</span>
+            <h2>Guides, notices &amp; updates</h2>
+          </div>
+          <a class="btn btn-outline" href="blog.html">All articles →</a>
+        </div>
+        <div class="row g-4" id="blogTeaser" data-reveal-group style="margin:0 -12px"></div>
+      </div>
+    </section>
+
+    <!-- ============ 10. CTA BANNER ============ -->
+    <section class="section-pad cta-section" style="padding-top:20px;padding-bottom:80px">
+      <div class="container">
+        <div class="cta-banner" data-reveal>
+          <div class="cta-grid">
+            <div class="cta-content">
+              <span class="cta-chip"><i class="fas fa-bullhorn text-warning"></i> Two Pathways to Join CAMMS</span>
+              <h2>Ready to build a skill that gets noticed?</h2>
+              <p>Students gain practical IT and vocational expertise at an accredited learning centre. Training centre owners become authorized affiliates to conduct standardized exams and issue verified council credentials.</p>
+              <div class="cta-trust-items">
+                <span><i class="fas fa-circle-check"></i> 160+ Affiliated ALCs</span>
+                <span><i class="fas fa-circle-check"></i> Govt. Standard Curriculum</span>
+                <span><i class="fas fa-circle-check"></i> Verifiable Diplomas</span>
+              </div>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn-accent btn-lg" href="student-register.html">
+                <i class="fas fa-user-graduate me-2"></i> Enrol as Student
+              </a>
+              <a class="btn btn-outline-white btn-lg" href="alc.html#apply">
+                <i class="fas fa-building-columns me-2"></i> Register Your Centre
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <!-- Libraries (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+
+</html>

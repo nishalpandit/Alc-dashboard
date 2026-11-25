@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us — CAMMS Skill Council</title>
+<meta name="description" content="Contact CAMMS Skill Council — course enquiries, centre applications, student support and certificate verification.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e3a5f'/%3E%3Cpath d='M12 4 3.5 8 12 12l8.5-4L12 4Z' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M6.6 10v4.6c0 1.4 2.4 2.9 5.4 2.9s5.4-1.5 5.4-2.9V10' fill='none' stroke='%23f97316' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contact" class="public-body">
+<header id="siteHeader" class="site-header"></header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="cm-breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Contact</span></div>
+      <h1>We would love to hear from you</h1>
+      <p>Course enquiries, centre applications, certificate corrections or feedback — pick the fastest route below.</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 mb-4" style="margin-bottom:26px">
+        <div class="col-md-6 col-lg-3"><div class="contact-info-card"><div class="ci" style="background:#eff6ff;color:#2563eb"><i class="fas fa-location-dot"></i></div><div><b>Visit the office</b><p>3rd Floor, Skyline Tower, Kanke Road, Ranchi, Jharkhand 834008</p></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="contact-info-card"><div class="ci" style="background:#f0fdf4;color:#15803d"><i class="fas fa-phone"></i></div><div><b>Call us</b><p>+91 651 234 5678<br>+91 98350 11223</p></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="contact-info-card"><div class="ci" style="background:#fff7ed;color:#ea580c"><i class="fas fa-envelope"></i></div><div><b>Email</b><p>hello@camms.in<br>partners@camms.in</p></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="contact-info-card"><div class="ci" style="background:#faf5ff;color:#9333ea"><i class="fas fa-clock"></i></div><div><b>Office hours</b><p>Mon – Sat<br>10:00 AM – 6:00 PM IST</p></div></div></div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="cm-card" style="padding:28px">
+          <h2 style="font-size:22px;margin-bottom:4px">Send an enquiry</h2>
+          <p class="tiny text-muted-2" style="margin-bottom:22px">All enquiries land in the admin CMS inbox and are assigned an owner within one working day.</p>
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div><label class="form-label" for="cName">Full name <span class="req">*</span></label><input class="form-control" id="cName" name="name" placeholder="Your name"></div>
+              <div><label class="form-label" for="cEmail">Email <span class="req">*</span></label><input class="form-control" id="cEmail" name="email" type="email" placeholder="you@example.com"></div>
+              <div><label class="form-label" for="cPhone">Mobile <span class="req">*</span></label><input class="form-control" id="cPhone" name="phone" inputmode="numeric" placeholder="10-digit mobile"></div>
+              <div><label class="form-label" for="cSubject">Subject</label><select class="form-select" id="cSubject" name="subject"><option>Course enquiry</option><option>ALC application</option><option>Student support</option><option>Certificate correction</option><option>Payment / wallet issue</option><option>Feedback</option></select></div>
+              <div class="span-2"><label class="form-label" for="cMsg">Message <span class="req">*</span></label><textarea class="form-control" id="cMsg" name="message" rows="5" placeholder="Tell us what you need help with (at least 15 characters)"></textarea></div>
+            </div>
+            <div class="d-flex align-center gap-2 mt-3 flex-wrap">
+              <button class="btn btn-accent" type="submit">Send enquiry</button>
+              <span class="tiny text-muted-2">We never share your contact details.</span>
+            </div>
+          </form>
+          <div id="contactSuccess" class="info-note green mt-3" style="display:none;margin-top:16px"><span class="ic">✓</span><div><b>Enquiry received.</b> Reference <span class="mono">ENQ-2026-<span id="enqRef">—</span></span>. You can also see it in the admin CMS inbox.</div></div>
+          <div class="d-flex gap-2 mt-3" style="margin-top:18px">
+            <a href="#" class="act-btn" aria-label="Facebook">f</a><a href="#" class="act-btn" aria-label="Instagram">◎</a><a href="#" class="act-btn" aria-label="X">𝕏</a><a href="#" class="act-btn" aria-label="LinkedIn">in</a><a href="#" class="act-btn" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="map-frame" id="mapFrame">
+            <div class="map-fallback"><span class="pin"><span>📍</span></span><b style="color:var(--text-primary)">CAMMS Skill Council — Ranchi</b><span>Skyline Tower, Kanke Road, Ranchi 834008</span><span class="tiny">Interactive map loads with internet access</span></div>
+          </div>
+          <div class="cm-card mt-3" style="padding:18px;margin-top:16px">
+            <div class="d-flex justify-between align-center flex-wrap gap-2">
+              <div><h4 style="font-size:14px;margin-bottom:2px">Verify a certificate</h4><p class="tiny text-muted-2 m-0">Enter the certificate number printed on the PDF.</p></div>
+              <span class="chip green">Online Verification</span>
+            </div>
+            <form class="d-flex gap-2 mt-2" id="verifyForm" style="margin-top:12px">
+              <input class="form-control" placeholder="e.g. CAMMS/CERT/2026/3100" aria-label="Certificate number">
+              <button class="btn btn-primary" type="submit">Verify</button>
+            </form>
+            <div id="verifyResult" style="display:none;margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="siteFooter"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+/* Leaflet map with graceful fallback */
+document.addEventListener('DOMContentLoaded', function () {
+  var frame = document.getElementById('mapFrame');
+  if (!frame || !window.L) return;
+  try {
+    var map = L.map('mapFrame', { scrollWheelZoom: false }).setView([23.3441, 85.3096], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+    L.marker([23.3441, 85.3096]).addTo(map).bindPopup('<b>CAMMS Skill Council</b><br>Skyline Tower, Kanke Road, Ranchi').openPopup();
+    var fb = frame.querySelector('.map-fallback');
+    if (fb) fb.style.display = 'none';
+  } catch (e) { /* keep fallback */ }
+  var enqRef = document.getElementById('enqRef');
+  var form = document.getElementById('contactForm');
+  if (enqRef && form) {
+    form.addEventListener('submit', function () {
+      setTimeout(function () { enqRef.textContent = Math.floor(100000 + Math.random() * 899999); }, 40);
+    });
+  }
+});
+</script>
+</body>
+</html>

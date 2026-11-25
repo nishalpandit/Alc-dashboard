@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Dashboard — CAMMS</title>
+<meta name="description" content="Student dashboard: courses, fees, online exams, results and certificates.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e3a5f'/%3E%3Cpath d='M12 4 3.5 8 12 12l8.5-4L12 4Z' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M6.6 10v4.6c0 1.4 2.4 2.9 5.4 2.9s5.4-1.5 5.4-2.9V10' fill='none' stroke='%23f97316' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="app-body stu-theme">
+<div id="loginGate" class="gate stu-gate">
+  <div class="gate-card">
+    <a class="brand" href="../index.html" style="margin-bottom:6px"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.6 7.5 12 12l9.4-4.5L12 3Z"/><path d="M6 10v5.2c0 1.5 2.7 3.3 6 3.3s6-1.8 6-3.3V10"/><path d="M21.4 7.5v6"/></svg></span><span class="brand-name">CAMMS<small>Student Portal</small></span></a>
+    <h1>Student sign in</h1>
+    <p class="sub">View your course progress, results and downloadable certificates.</p>
+    <form id="gateForm" novalidate>
+            <div class="mb-3"><label class="form-label" for="gateEmail">Email address</label>
+        <input class="form-control" id="gateEmail" name="gateEmail" type="email" placeholder="student@camms.in" autocomplete="username"></div>
+      <div class="mb-3"><label class="form-label" for="gatePass">Password</label>
+        <input class="form-control" id="gatePass" name="gatePass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+      <label class="check mb-3"><input type="checkbox" checked> <span>Keep me signed in on this device</span></label>
+      <button class="btn btn-primary btn-lg w-100" type="submit">Sign in to dashboard</button>
+    </form>
+    <div class="gate-demo"><b>Demo credentials</b><br>student@camms.in &nbsp;·&nbsp; camms@123<br><button class="btn-link" type="button" id="gateDemoBtn">Fill demo credentials</button></div>
+    <div class="cm-breadcrumb justify-center" style="margin:16px 0 0"><a href="../index.html">← Back to website</a></div>
+  </div>
+</div>
+<div id="appShell">
+<aside class="sidebar stu-side" id="sidebar" aria-label="Main navigation">
+  <div class="sidebar-brand">
+    <a class="brand" href="../index.html" style="gap:10px"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.6 7.5 12 12l9.4-4.5L12 3Z"/><path d="M6 10v5.2c0 1.5 2.7 3.3 6 3.3s6-1.8 6-3.3V10"/><path d="M21.4 7.5v6"/></svg></span>
+    <span class="brand-name">CAMMS<small>Student Portal</small></span></a>
+  </div>
+  <div class="sidebar-scroll">
+    <div class="sidebar-sec">MY LEARNING</div>
+    <a class="nav-item" data-nav="stu-overview" href="#stu-overview"><i class="nvi fas fa-house"></i><span class="nav-label">Overview</span></a>
+    <a class="nav-item" data-nav="stu-profile" href="#stu-profile"><i class="nvi fas fa-user"></i><span class="nav-label">Profile</span></a>
+    <a class="nav-item" data-nav="stu-courses" href="#stu-courses"><i class="nvi fas fa-book-open"></i><span class="nav-label">My Courses</span></a>
+    <div class="sidebar-sec">FINANCE</div>
+    <a class="nav-item" data-nav="stu-fees" href="#stu-fees"><i class="nvi fas fa-indian-rupee-sign"></i><span class="nav-label">Fees & Receipts</span></a>
+    <div class="sidebar-sec">ASSESSMENT</div>
+    <a class="nav-item" data-nav="stu-exams" href="#stu-exams"><i class="nvi fas fa-file-pen"></i><span class="nav-label">Online Exams</span><span class="nav-badge">1</span></a>
+    <a class="nav-item" data-nav="stu-results" href="#stu-results"><i class="nvi fas fa-chart-simple"></i><span class="nav-label">Results</span></a>
+    <a class="nav-item" data-nav="stu-certs" href="#stu-certs"><i class="nvi fas fa-certificate"></i><span class="nav-label">Certificates</span></a>
+    <div class="sidebar-sec">UPDATES</div>
+    <a class="nav-item" data-nav="stu-notices" href="#stu-notices"><i class="nvi fas fa-bell"></i><span class="nav-label">Notifications</span><span class="nav-badge">3</span></a>
+  </div>
+  <div class="sidebar-foot">
+    <div class="side-user"><span class="cm-avatar" id="sideAvatar" style="width:32px;height:32px;background:#3b82f6;font-size:12px">SA</span>
+      <div><b id="sideName">Aarav Kumar</b><small id="sideRole">CAMMS/2026/1180</small></div></div>
+    <button class="btn-side-logout" type="button" id="sideLogout"><span>⎋</span><span>Sign out</span></button>
+  </div>
+</aside>
+<div class="sb-scrim" id="sbScrim"></div>
+<div class="main-wrap" id="mainWrap">
+  <header class="topbar" id="topbar"></header>
+  <main class="main-content" id="mainContent">
+
+    <!-- ================= OVERVIEW ================= -->
+    <section class="page-sec active" data-page="stu-overview" data-title="Overview" data-sub="Your courses, exams and certificates">
+      <div class="dash-hero-banner stu-banner">
+        <div class="dhb-content">
+          <div class="dhb-badge"><i class="fas fa-graduation-cap"></i> Certified Student Learning Workspace</div>
+          <h2 id="stuHello">Welcome back, Aarav 👋</h2>
+          <p>Your diploma course progress is active. Next scheduled online assessment and certification window is live.</p>
+          <div class="d-flex gap-2 mt-3" style="margin-top:14px;flex-wrap:wrap">
+            <a class="btn btn-sm" href="#stu-exams" style="background:#fff;color:#6b21a8;border:0;font-weight:700;padding:8px 16px;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.15)"><i class="fas fa-play"></i> Online Examination</a>
+            <a class="btn btn-sm" href="#stu-fees" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.32);font-weight:600;padding:8px 16px;border-radius:9px"><i class="fas fa-indian-rupee-sign"></i> Fee Receipts</a>
+          </div>
+        </div>
+        <div class="dhb-stats">
+          <div class="dhb-stat-item"><span class="dhb-stat-num">82%</span><span class="dhb-stat-lbl">Average Score</span></div>
+          <div class="dhb-stat-item"><span class="dhb-stat-num">1</span><span class="dhb-stat-lbl">Active Diploma</span></div>
+          <div class="dhb-stat-item"><span class="dhb-stat-num">Verified</span><span class="dhb-stat-lbl">Digital Credential</span></div>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-4">
+          <div class="stu-profile-card h-100">
+            <div class="sp-head">
+              <span class="cm-avatar" id="stuAvatarBig" style="width:64px;height:64px;background:#9333ea;font-size:22px">AK</span>
+              <div><h3 id="stuNameBig">Aarav Kumar</h3><div class="tiny text-muted-2" id="stuRegBig">CAMMS/2026/1180</div></div>
+            </div>
+            <div class="mt-3" style="margin-top:16px">
+              <dl class="kv"><dt>Centre</dt><dd id="stuAlcBig">—</dd></dl>
+              <dl class="kv"><dt>Course</dt><dd id="stuCourseBig">—</dd></dl>
+              <dl class="kv"><dt>Course fee</dt><dd id="stuFeeBig">—</dd></dl>
+              <dl class="kv"><dt>Enrolled on</dt><dd id="stuRegDateBig">—</dd></dl>
+              <dl class="kv"><dt>Status</dt><dd id="stuStatusBig">—</dd></dl>
+            </div>
+            <a class="btn btn-light w-100 mt-3" href="#stu-profile">Manage profile</a>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="row g-3">
+            <div class="col-md-6"><div class="course-progress-card h-100" id="progressCard1"></div></div>
+            <div class="col-md-6"><div class="course-progress-card h-100" id="progressCard2"></div></div>
+            <div class="col-12">
+              <div class="cm-card" style="padding:18px;border-color:#ede9fe">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><h4 style="margin:0;font-size:14px">Upcoming exam</h4><span class="countdown-chip" id="countdownChip">—</span></div>
+                <div class="mt-2" id="upcomingExam" style="margin-top:12px"></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="cm-card h-100" style="padding:18px;border-color:#ede9fe"><h4 style="font-size:14px;margin-bottom:10px">Latest result</h4><div id="latestResult"></div></div>
+            </div>
+            <div class="col-md-6">
+              <div class="cm-card h-100" style="padding:18px;border-color:#ede9fe"><h4 style="font-size:14px;margin-bottom:10px">Certificate status</h4><div id="certStatusBox"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-3 mt-1" style="margin-top:6px">
+        <div class="col-lg-7">
+          <div class="cm-card" style="padding:0;border-color:#ede9fe;overflow:hidden">
+            <div class="cm-card-head" style="border-bottom-color:#f3e8ff"><h4>Fee payment history</h4><a class="btn-link" href="#stu-fees">All receipts →</a></div>
+            <div id="ovReceipts"></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="cm-card" style="padding:20px;border-color:#ede9fe"><h4 style="font-size:14px;margin-bottom:12px">Notices for you</h4><div id="ovNotices"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROFILE ================= -->
+    <section class="page-sec" data-page="stu-profile" data-title="My Profile" data-sub="Personal details and document status">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-purple btn-sm" type="button" id="saveProfile"><i class="fas fa-check"></i> Save changes</button>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="cm-card" style="padding:22px;border-color:#ede9fe">
+            <div class="d-flex gap-3 align-center mb-3" style="padding-bottom:14px;border-bottom:1px solid #f3e8ff">
+              <span class="cm-avatar" id="profAvatar" style="width:58px;height:58px;background:#9333ea;font-size:19px">AK</span>
+              <div><b style="font-size:15px;font-family:var(--font-head)" id="profName">Aarav Kumar</b><div class="tiny text-muted-2" id="profReg">CAMMS/2026/1180</div></div>
+              <span class="badge-status badge-active" style="margin-left:auto">Active</span>
+            </div>
+            <div class="form-grid">
+              <div><label class="form-label" for="spPhone">Mobile</label><input class="form-control" id="spPhone"></div>
+              <div><label class="form-label" for="spEmail">Email</label><input class="form-control" id="spEmail" type="email"></div>
+              <div class="span-2"><label class="form-label" for="spAddress">Address</label><textarea class="form-control" id="spAddress" rows="2"></textarea></div>
+              <div><label class="form-label">Date of birth <span class="chip" style="font-size:9px;margin-left:6px">Locked</span></label><input class="form-control" id="spDob" disabled></div>
+              <div><label class="form-label">Gender <span class="chip" style="font-size:9px;margin-left:6px">Locked</span></label><input class="form-control" id="spGender" disabled></div>
+            </div>
+            <button class="btn btn-light btn-sm mt-3" type="button" id="correctionBtn">Request a correction</button>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="cm-card" style="padding:22px;border-color:#ede9fe;margin-bottom:14px">
+            <h4 style="font-size:14px;margin-bottom:10px">Documents</h4>
+            <div class="d-grid gap-2" id="stuDocs"></div>
+          </div>
+          <div class="cm-card" style="padding:22px;border-color:#ede9fe">
+            <h4 style="font-size:14px;margin-bottom:10px">ALC association</h4>
+            <div id="alcAssoc"></div>
+            <div class="info-note green mt-3" style="font-size:11.5px"><span class="ic">✓</span><span>Your centre is responsible for fees, exams and certificate requests.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COURSES ================= -->
+    <section class="page-sec" data-page="stu-courses" data-title="My Courses" data-sub="Enrolled courses, syllabus progress and completion">
+      <div class="row g-3" id="stuCourseCards"></div>
+      <div class="cm-card mt-3" style="margin-top:18px;border-color:#ede9fe">
+        <div class="cm-card-head" style="border-bottom-color:#f3e8ff"><h4>Syllabus — <span id="sylCourseName">—</span></h4><span class="chip purple" id="sylProgressChip">—</span></div>
+        <div class="cm-card-body"><div class="syllabus" id="stuSyllabus"></div></div>
+      </div>
+    </section>
+
+    <!-- ================= FEES ================= -->
+    <section class="page-sec" data-page="stu-fees" data-title="Fees &amp; Receipts" data-sub="Applicable fees, payments recorded by your centre and receipts">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" id="feeCSV"><i class="fas fa-download"></i> Export statement</button>
+      </div>
+      <div class="row g-3" style="margin-bottom:16px">
+        <div class="col-md-4"><div class="mini-kpi" style="border-color:#ede9fe"><b id="feeTotal">₹0</b><span>Total course fee</span></div></div>
+        <div class="col-md-4"><div class="mini-kpi" style="border-color:#ede9fe"><b id="feePaid" style="color:#16a34a">₹0</b><span>Paid so far</span></div></div>
+        <div class="col-md-4"><div class="mini-kpi" style="border-color:#ede9fe"><b id="feeDue" style="color:#dc2626">₹0</b><span>Outstanding</span></div></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="cm-table-wrap"><div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Payment history</h4><span class="chip purple" id="receiptCountChip">0 receipts</span></div><div id="feeTable"></div></div>
+        </div>
+        <div class="col-lg-5">
+          <div class="cm-card" style="padding:20px;border-color:#ede9fe"><h4 style="font-size:14px;margin-bottom:10px">Payment schedule</h4>
+            <div class="timeline">
+              <div class="tl-item"><div class="yr">INSTALMENT 1</div><h4>On enrolment</h4><p>Recorded by the centre at registration.</p></div>
+              <div class="tl-item"><div class="yr">INSTALMENT 2</div><h4>Before mid-course assessment</h4><p>Half of the remaining balance.</p></div>
+              <div class="tl-item"><div class="yr">INSTALMENT 3</div><h4>Before final examination</h4><p>Balance must be cleared before certificate request.</p></div>
+            </div>
+            <div class="info-note amber mt-3" style="font-size:11.5px"><span class="ic"><i class="fas fa-circle-info"></i></span><span>Instalment timing is set by your centre. Contact them to renegotiate dates.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXAMS ================= -->
+    <section class="page-sec" data-page="stu-exams" data-title="Online Exams" data-sub="Eligibility, instructions and exam entry">
+      <div class="info-note amber" style="margin-bottom:16px"><span class="ic"><i class="fas fa-triangle-exclamation"></i></span><span><b>Attempt policy:</b> answers auto-save every 30 seconds. If your connection drops, reconnect within 10 minutes to resume. The paper submits automatically at 00:00.</span></div>
+      <div id="examList" class="stack-16"></div>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="page-sec" data-page="stu-results" data-title="Results" data-sub="Marks, pass/fail status and attempt history">
+      <div class="row g-3" id="resultsWrap"></div>
+      <div class="cm-table-wrap mt-3" style="margin-top:18px"><div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Attempt history</h4></div><div id="attemptTable"></div></div>
+    </section>
+
+    <!-- ================= CERTIFICATES ================= -->
+    <section class="page-sec" data-page="stu-certs" data-title="Certificates" data-sub="Download your verified digital certificate">
+      <div class="row g-3" id="certCards"></div>
+    </section>
+
+    <!-- ================= NOTICES ================= -->
+    <section class="page-sec" data-page="stu-notices" data-title="Notifications" data-sub="Exam schedules, results, payments and notices">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" id="markAllRead"><i class="fas fa-check-double"></i> Mark all read</button>
+      </div>
+      <div class="cm-card" style="border-color:#ede9fe;overflow:hidden"><div id="notifList"></div></div>
+    </section>
+
+  </main>
+</div>
+</div>
+<div class="exam-shell" id="examShell" role="dialog" aria-modal="true" aria-label="Online exam">
+  <div class="exam-topbar">
+    <div><div class="et-title" id="exTitle">Online Examination</div><div class="et-sub" id="exSub">Advanced Excel · 10 questions</div></div>
+    <span class="save-ind" id="exSave"><span class="d"></span> Answers saved</span>
+    <div class="exam-timer" id="exTimer">45:00</div>
+    <button class="btn btn-sm btn-outline-white" id="exSubmitBtn" type="button" style="margin-left:14px">Submit test</button>
+  </div>
+  <div class="exam-body">
+    <aside class="exam-nav-panel">
+      <h5>Question navigator</h5>
+      <div class="qnav-grid" id="qNav"></div>
+      <h5>Legend</h5>
+      <div class="qnav-legend">
+        <span><i style="background:#dcfce7;border-color:#86efac"></i> Answered</span>
+        <span><i style="background:#ffedd5;border-color:#fdba74"></i> Skipped</span>
+        <span><i style="background:#f8fafc;border-color:#e2e8f0"></i> Unanswered</span>
+        <span><i style="background:#fff;border-color:#7e22ce"></i> Current</span>
+      </div>
+      <div class="info-note blue mt-3" style="font-size:11.5px;margin-top:16px"><span class="ic">⏱</span><span>Answers auto-save every 30 seconds to this device. The paper submits automatically at 00:00.</span></div>
+    </aside>
+    <div class="exam-main">
+      <div class="exam-q-card">
+        <div class="exam-q-meta"><span class="chip purple" id="qCounter">Question 1 of 10</span><span class="chip">1 mark</span><span class="chip line" id="qStatusChip">Unanswered</span></div>
+        <p class="exam-q-text" id="qText">Loading question…</p>
+        <div id="qOptions"></div>
+        <div class="exam-foot">
+          <div class="d-flex gap-2"><button class="btn btn-light" id="exPrev" type="button">← Previous</button><button class="btn btn-light" id="exSkip" type="button">Skip</button></div>
+          <button class="btn btn-purple" id="exNext" type="button">Save &amp; Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<nav class="bottom-nav" aria-label="Quick navigation">
+  <a href="#stu-overview" data-bnav="stu-overview" class="active"><i class="fas fa-house"></i>Overview</a>
+  <a href="#stu-courses" data-bnav="stu-courses"><i class="fas fa-book-open"></i>Courses</a>
+  <a href="#stu-exams" data-bnav="stu-exams"><i class="fas fa-file-pen"></i>Exams</a>
+  <a href="#stu-results" data-bnav="stu-results"><i class="fas fa-chart-simple"></i>Results</a>
+  <a href="#stu-certs" data-bnav="stu-certs"><i class="fas fa-certificate"></i>Certificates</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" onerror="this.dataset.failed=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>window.CAMMS_ROOT = '../';</script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/student.js"></script>
+</body>
+</html>

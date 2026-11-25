@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Console — CAMMS</title>
+<meta name="description" content="Super admin console for the CAMMS course, ALC and student management system.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e3a5f'/%3E%3Cpath d='M12 4 3.5 8 12 12l8.5-4L12 4Z' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M6.6 10v4.6c0 1.4 2.4 2.9 5.4 2.9s5.4-1.5 5.4-2.9V10' fill='none' stroke='%23f97316' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="app-body ">
+<div id="loginGate" class="gate ">
+  <div class="gate-card">
+    <a class="brand" href="../index.html" style="margin-bottom:6px"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.6 7.5 12 12l9.4-4.5L12 3Z"/><path d="M6 10v5.2c0 1.5 2.7 3.3 6 3.3s6-1.8 6-3.3V10"/><path d="M21.4 7.5v6"/></svg></span><span class="brand-name">CAMMS<small>Admin Console</small></span></a>
+    <h1>Super Admin sign in</h1>
+    <p class="sub">Manage centres, students, exams, wallets and certificates.</p>
+    <form id="gateForm" novalidate>
+            <div class="mb-3"><label class="form-label" for="gateEmail">Email address</label>
+        <input class="form-control" id="gateEmail" name="gateEmail" type="email" placeholder="admin@camms.in" autocomplete="username"></div>
+      <div class="mb-3"><label class="form-label" for="gatePass">Password</label>
+        <input class="form-control" id="gatePass" name="gatePass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+      <label class="check mb-3"><input type="checkbox" checked> <span>Keep me signed in on this device</span></label>
+      <button class="btn btn-primary btn-lg w-100" type="submit">Sign in to console</button>
+    </form>
+    <div class="gate-demo"><b>Demo credentials</b><br>admin@camms.in &nbsp;·&nbsp; camms@123<br><button class="btn-link" type="button" id="gateDemoBtn">Fill demo credentials</button></div>
+    <div class="cm-breadcrumb justify-center" style="margin:16px 0 0"><a href="../index.html">← Back to website</a></div>
+  </div>
+</div>
+<div id="appShell">
+<aside class="sidebar " id="sidebar" aria-label="Main navigation">
+  <div class="sidebar-brand">
+    <a class="brand" href="../index.html" style="gap:10px"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.6 7.5 12 12l9.4-4.5L12 3Z"/><path d="M6 10v5.2c0 1.5 2.7 3.3 6 3.3s6-1.8 6-3.3V10"/><path d="M21.4 7.5v6"/></svg></span>
+    <span class="brand-name">CAMMS<small>Admin Console</small></span></a>
+  </div>
+  <div class="sidebar-scroll">
+    <div class="sidebar-sec">MAIN</div>
+    <a class="nav-item" data-nav="admin-overview" href="#admin-overview"><i class="nvi fas fa-gauge-high"></i><span class="nav-label">Dashboard</span></a>
+    <div class="sidebar-sec">ACADEMY</div>
+    <a class="nav-item" data-nav="admin-alc" href="#admin-alc"><i class="nvi fas fa-building-circle-check"></i><span class="nav-label">ALC Management</span><span class="nav-badge">12</span></a>
+    <a class="nav-item" data-nav="admin-students" href="#admin-students"><i class="nvi fas fa-user-graduate"></i><span class="nav-label">Students</span><span class="nav-badge blue">48</span></a>
+    <a class="nav-item" data-nav="admin-courses" href="#admin-courses"><i class="nvi fas fa-book-open"></i><span class="nav-label">Courses</span></a>
+    <div class="sidebar-sec">ASSESSMENT</div>
+    <a class="nav-item" data-nav="admin-exams" href="#admin-exams"><i class="nvi fas fa-file-pen"></i><span class="nav-label">Exams & Questions</span><span class="nav-badge green">3</span></a>
+    <a class="nav-item" data-nav="admin-certs" href="#admin-certs"><i class="nvi fas fa-certificate"></i><span class="nav-label">Certificates</span><span class="nav-badge">4</span></a>
+    <div class="sidebar-sec">FINANCE</div>
+    <a class="nav-item" data-nav="admin-wallet" href="#admin-wallet"><i class="nvi fas fa-wallet"></i><span class="nav-label">Wallet Management</span></a>
+    <a class="nav-item" data-nav="admin-subs" href="#admin-subs"><i class="nvi fas fa-credit-card"></i><span class="nav-label">Subscriptions</span></a>
+    <a class="nav-item" data-nav="admin-reports" href="#admin-reports"><i class="nvi fas fa-chart-line"></i><span class="nav-label">Reports & Payments</span></a>
+    <div class="sidebar-sec">SYSTEM</div>
+    <a class="nav-item" data-nav="admin-cms" href="#admin-cms"><i class="nvi fas fa-globe"></i><span class="nav-label">Website CMS</span></a>
+    <a class="nav-item" data-nav="admin-notices" href="#admin-notices"><i class="nvi fas fa-bell"></i><span class="nav-label">Notifications</span></a>
+    <a class="nav-item" data-nav="admin-settings" href="#admin-settings"><i class="nvi fas fa-gear"></i><span class="nav-label">Settings</span></a>
+  </div>
+  <div class="sidebar-foot">
+    <div class="side-user"><span class="cm-avatar" id="sideAvatar" style="width:32px;height:32px;background:#3b82f6;font-size:12px">SA</span>
+      <div><b id="sideName">Super Admin</b><small id="sideRole">Full system control</small></div></div>
+    <button class="btn-side-logout" type="button" id="sideLogout"><span>⎋</span><span>Sign out</span></button>
+  </div>
+</aside>
+<div class="sb-scrim" id="sbScrim"></div>
+<div class="main-wrap" id="mainWrap">
+  <header class="topbar" id="topbar"></header>
+  <main class="main-content" id="mainContent">
+
+    <!-- ================= DASHBOARD OVERVIEW ================= -->
+    <section class="page-sec active" data-page="admin-overview" data-title="Dashboard Overview" data-sub="Platform health across all centres, courses and assessments">
+      <!-- Executive Operations Command Bar -->
+      <div class="dash-exec-head">
+        <div class="deh-left">
+          <div class="deh-pill"><span class="pulse-dot"></span> System Live · Academic Session 2026-27</div>
+          <h1 class="deh-title">Executive Operations Console</h1>
+          <p class="deh-desc">Central oversight across 12 learning centres, 48 enrolled students, standardized examinations, and wallet settlements.</p>
+        </div>
+        <div class="deh-actions">
+          <button class="btn btn-light btn-sm" type="button" data-export="overview"><i class="fas fa-download me-1"></i> Export Data</button>
+          <button class="btn btn-outline-primary btn-sm" type="button" data-open="addStudentModal"><i class="fas fa-user-plus me-1"></i> Register Student</button>
+          <button class="btn btn-primary btn-sm" type="button" data-open="addAlcModal"><i class="fas fa-plus me-1"></i> Add Centre</button>
+        </div>
+      </div>
+      <div class="filter-bar" id="ovFilterBar">
+        <div class="fb-field"><label for="ovFrom">From</label><input class="form-control" type="date" id="ovFrom" value="2026-06-01"></div>
+        <div class="fb-field"><label for="ovTo">To</label><input class="form-control" type="date" id="ovTo" value="2026-11-30"></div>
+        <div class="fb-field"><label for="ovAlc">ALC</label><select class="form-select" id="ovAlc"><option value="">All centres</option></select></div>
+        <div class="fb-field"><label for="ovCourse">Course</label><select class="form-select" id="ovCourse"><option value="">All courses</option></select></div>
+        <button class="btn btn-primary btn-sm" type="button" id="ovApply">Apply filters</button>
+        <button class="btn btn-light btn-sm" type="button" id="ovReset">Reset</button>
+        <span class="tiny text-muted-2 ms-auto" id="ovRange">Showing: last 6 months</span>
+      </div>
+      <div class="kpi-grid" id="adminKpis"></div>
+      <div class="chart-grid c3">
+        <div class="cm-card"><div class="cm-card-head"><div><h4>Monthly registrations</h4><div class="sub">Students registered per month</div></div><span class="chip green">▲ 27.7%</span></div><div class="cm-card-body"><div class="chart-box"><canvas id="chartRegs"></canvas></div></div></div>
+        <div class="cm-card"><div class="cm-card-head"><div><h4>Exam results trend</h4><div class="sub">Average score by month (%)</div></div><span class="chip blue">Target 70%</span></div><div class="cm-card-body"><div class="chart-box"><canvas id="chartResults"></canvas></div></div></div>
+        <div class="cm-card"><div class="cm-card-head"><div><h4>Pass vs fail</h4><div class="sub">All attempts this year</div></div></div><div class="cm-card-body"><div class="chart-box"><canvas id="chartPass"></canvas></div></div></div>
+      </div>
+    </section>
+
+    <!-- ================= ALC MANAGEMENT ================= -->
+    <section class="page-sec" data-page="admin-alc" data-title="ALC Management" data-sub="Onboarding, documents, licensing and centre operations">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-export="alcs"><i class="fas fa-download"></i> Export CSV</button>
+        <button class="btn btn-primary btn-sm" type="button" data-open="addAlcModal"><i class="fas fa-plus"></i> Add ALC</button>
+      </div>
+      <div class="kpi-grid" id="alcKpis"></div>
+      <div class="cm-table-wrap">
+        <div class="cm-table-toolbar">
+          <div class="search position-relative" style="flex:1 1 220px;max-width:320px"><input class="form-control form-control" id="alcSearch" placeholder="Search name, code, owner, city…" style="padding-left:34px" aria-label="Search centres"><span class="input-icon" style="font-size:12px"><i class="fas fa-magnifying-glass"></i></span></div>
+          <select class="form-select" id="alcStatusFilter" aria-label="Filter status" style="max-width:170px"><option value="">All statuses</option><option>Active</option><option>Suspended</option><option>Expired</option></select>
+          <select class="form-select" id="alcPlanFilter" aria-label="Filter plan" style="max-width:170px"><option value="">All plans</option><option>Starter</option><option>Quarterly</option><option>Half-Yearly</option><option>Annual</option><option>Enterprise</option></select>
+          <span class="tiny text-muted-2 ms-auto">Click a row to open the centre drawer</span>
+        </div>
+        <div id="alcTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= STUDENT MANAGEMENT ================= -->
+    <section class="page-sec" data-page="admin-students" data-title="Student Management" data-sub="Direct and ALC-registered students with duplicate detection">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-export="students"><i class="fas fa-download"></i> Export CSV</button>
+        <button class="btn btn-primary btn-sm" type="button" data-open="addStudentModal"><i class="fas fa-user-plus"></i> Add Student</button>
+      </div>
+      <div class="kpi-grid" id="stuKpis"></div>
+      <div class="cm-table-wrap">
+        <div class="cm-table-toolbar">
+          <div class="search position-relative" style="flex:1 1 220px;max-width:300px"><input class="form-control form-control" id="stuSearch" placeholder="Search reg no, name, phone…" style="padding-left:34px" aria-label="Search students"><span class="input-icon" style="font-size:12px"><i class="fas fa-magnifying-glass"></i></span></div>
+          <select class="form-select" id="stuAlcFilter" aria-label="Filter ALC" style="max-width:200px"><option value="">All centres</option></select>
+          <select class="form-select" id="stuCourseFilter" aria-label="Filter course" style="max-width:200px"><option value="">All courses</option></select>
+          <select class="form-select" id="stuStatusFilter" aria-label="Filter status" style="max-width:140px"><option value="">All statuses</option><option>Active</option><option>Completed</option><option>Inactive</option></select>
+          <label class="check ms-auto tiny"><input type="checkbox" id="dupOnly"> Duplicates only</label>
+        </div>
+        <div id="studentsTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= COURSES ================= -->
+    <section class="page-sec" data-page="admin-courses" data-title="Course Management" data-sub="Course master, categories, eligibility and charges">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" id="addCatBtn"><i class="fas fa-folder-plus"></i> Category</button>
+        <button class="btn btn-primary btn-sm" type="button" data-open="courseModal"><i class="fas fa-plus"></i> Add Course</button>
+      </div>
+      <div class="row g-3 mb-3" style="margin-bottom:6px" id="catCards"></div>
+      <div class="cm-table-wrap">
+        <div class="cm-table-toolbar">
+          <div class="search position-relative" style="flex:1 1 220px;max-width:300px"><input class="form-control" id="courseSearch" placeholder="Search course, code…" style="padding-left:34px" aria-label="Search courses"><span class="input-icon" style="font-size:12px"><i class="fas fa-magnifying-glass"></i></span></div>
+          <select class="form-select" id="courseCatFilter" style="max-width:200px" aria-label="Filter category"><option value="">All categories</option></select>
+          <span class="tiny text-muted-2 ms-auto">Click a course to edit fees, syllabus &amp; assigned centres</span>
+        </div>
+        <div id="coursesTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= EXAMS ================= -->
+    <section class="page-sec" data-page="admin-exams" data-title="Exam Management" data-sub="Exam builder, question bank and live monitoring">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-open="questionModal"><i class="fas fa-plus"></i> Question</button>
+        <button class="btn btn-primary btn-sm" type="button" data-open="examModal"><i class="fas fa-calendar-plus"></i> Create Exam</button>
+      </div>
+      <div class="cms-tabs" id="examTabs">
+        <button class="cms-tab active" data-etab="list" type="button"><i class="fas fa-file-pen"></i> Exams</button>
+        <button class="cms-tab" data-etab="bank" type="button"><i class="fas fa-building-columns"></i> Question Bank</button>
+        <button class="cms-tab" data-etab="monitor" type="button"><i class="fas fa-satellite-dish"></i> Live Monitor</button>
+      </div>
+      <div data-etab-panel="list">
+        <div class="kpi-grid" id="examKpis"></div>
+        <div class="cm-table-wrap">
+          <div class="cm-table-toolbar">
+            <div class="search position-relative" style="flex:1 1 220px;max-width:300px"><input class="form-control" id="examSearch" placeholder="Search exams…" style="padding-left:34px" aria-label="Search exams"><span class="input-icon" style="font-size:12px"><i class="fas fa-magnifying-glass"></i></span></div>
+            <select class="form-select" id="examStatusFilter" style="max-width:170px" aria-label="Filter exam status"><option value="">All statuses</option><option>Scheduled</option><option>Ongoing</option><option>Completed</option></select>
+            <button class="btn btn-light btn-sm ms-auto" type="button" data-export="exams"><i class="fas fa-download"></i> Export CSV</button>
+          </div>
+          <div id="examsTable"></div>
+        </div>
+      </div>
+      <div data-etab-panel="bank" style="display:none">
+        <div class="cm-table-wrap">
+          <div class="cm-table-toolbar">
+            <div class="search position-relative" style="flex:1 1 220px;max-width:300px"><input class="form-control" id="qSearch" placeholder="Search questions…" style="padding-left:34px" aria-label="Search questions"><span class="input-icon" style="font-size:12px"><i class="fas fa-magnifying-glass"></i></span></div>
+            <select class="form-select" id="qCourseFilter" style="max-width:220px" aria-label="Filter course"><option value="">All courses</option></select>
+            <button class="btn btn-light btn-sm ms-auto" type="button" data-export="questions"><i class="fas fa-download"></i> Export CSV</button>
+          </div>
+          <div id="questionsTable"></div>
+        </div>
+      </div>
+      <div data-etab-panel="monitor" style="display:none">
+        <div class="info-note blue mb-3"><span class="ic"><i class="fas fa-satellite-dish"></i></span><span>Live monitor polls every 5 seconds. Attempts are mock data for the demo.</span></div>
+        <div class="kpi-grid" id="monitorKpis"></div>
+        <div class="cm-table-wrap"><div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Attempts in progress</h4><span class="chip green" style="margin-left:auto">● Live</span></div><div id="monitorTable"></div></div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATES ================= -->
+    <section class="page-sec" data-page="admin-certs" data-title="Certificate Management" data-sub="Templates, issuance queue and verification">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-open="templateModal"><i class="fas fa-plus"></i> Template</button>
+        <button class="btn btn-primary btn-sm" type="button" data-open="issueBulkModal"><i class="fas fa-stamp"></i> Issue certificates</button>
+      </div>
+      <div class="kpi-grid" id="certKpis"></div>
+      <div class="row g-3" style="margin-bottom:18px" id="templateCards"></div>
+      <div class="cm-table-wrap">
+        <div class="cm-table-toolbar">
+          <h4 style="margin:0;font-size:15px">Issuance queue</h4>
+          <select class="form-select ms-auto" id="certStatusFilter" style="max-width:160px" aria-label="Filter certificate status"><option value="">All statuses</option><option>Pending</option><option>Issued</option><option>Revoked</option></select>
+          <button class="btn btn-light btn-sm" type="button" data-export="certificates"><i class="fas fa-download"></i> Export CSV</button>
+        </div>
+        <div id="certsTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= WALLET ================= -->
+    <section class="page-sec" data-page="admin-wallet" data-title="Wallet Management" data-sub="Centre balances, recharges, deductions and manual adjustments">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-export="transactions"><i class="fas fa-download"></i> Export ledger</button>
+        <button class="btn btn-primary btn-sm" type="button" data-open="adjustModal"><i class="fas fa-scale-balanced"></i> Manual adjustment</button>
+      </div>
+      <div class="kpi-grid" id="walletKpis"></div>
+      <div class="two-col">
+        <div class="cm-table-wrap">
+          <div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Per-ALC wallet balances</h4><div class="search position-relative ms-auto" style="max-width:220px"><input class="form-control" id="walletSearch" placeholder="Search centre…" style="padding-left:34px" aria-label="Search wallets"><span class="input-icon" style="font-size:12px"><i class="fas fa-magnifying-glass"></i></span></div></div>
+          <div id="walletTable"></div>
+        </div>
+        <div class="cm-card" id="walletFlowCard">
+          <div class="cm-card-head">
+            <div>
+              <h4 style="margin:0;font-size:15px;color:var(--text)">Recharge vs deduction</h4>
+              <div class="tiny text-muted-2" style="margin-top:2px">6-month flow &amp; float reconciliation</div>
+            </div>
+            <span class="chip green" style="font-size:11px">● Net Float +₹84.2k</span>
+          </div>
+          <div class="cm-card-body" style="padding:16px;display:flex;flex-direction:column;gap:14px">
+            <div class="chart-box" style="height:190px">
+              <canvas id="chartWallet"></canvas>
+            </div>
+            <div class="wallet-flow-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px">
+              <div style="text-align:center">
+                <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.04em;font-weight:600">Total Inflow</div>
+                <div style="font-size:15px;font-weight:700;color:#16a34a;margin-top:2px" id="wfTotalInflow">₹2,22,200</div>
+                <div style="font-size:10.5px;color:#94a3b8">6M Recharges</div>
+              </div>
+              <div style="text-align:center;border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0">
+                <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.04em;font-weight:600">Total Outflow</div>
+                <div style="font-size:15px;font-weight:700;color:#ea580c;margin-top:2px" id="wfTotalOutflow">₹1,38,000</div>
+                <div style="font-size:10.5px;color:#94a3b8">Deductions</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.04em;font-weight:600">Net Surplus</div>
+                <div style="font-size:15px;font-weight:700;color:#0284c7;margin-top:2px" id="wfNetGrowth">+₹84,200</div>
+                <div style="font-size:10.5px;color:#16a34a;font-weight:600">+37.9% retained</div>
+              </div>
+            </div>
+            <div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
+              <div style="background:#f8fafc;padding:8px 12px;font-size:11.5px;font-weight:600;color:#475569;display:flex;justify-content:space-between;border-bottom:1px solid #e2e8f0">
+                <span>Month</span>
+                <div style="display:flex;gap:20px">
+                  <span style="width:68px;text-align:right">Recharge</span>
+                  <span style="width:68px;text-align:right">Deducted</span>
+                  <span style="width:68px;text-align:right">Net Float</span>
+                </div>
+              </div>
+              <div id="walletFlowMiniRows" style="font-size:12px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cm-table-wrap" style="margin-top:16px">
+        <div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Recent wallet transactions</h4><span class="chip">All centres</span></div>
+        <div id="txnTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= SUBSCRIPTIONS ================= -->
+    <section class="page-sec" data-page="admin-subs" data-title="Subscription Management" data-sub="Plans, renewals, expiry blocking and renewal history">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-primary btn-sm" type="button" data-open="planModal"><i class="fas fa-plus"></i> New plan</button>
+      </div>
+      <div class="row g-3" id="planCards" style="margin-bottom:8px"></div>
+      <div class="cm-table-wrap" style="margin-top:18px">
+        <div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Active &amp; expired subscriptions</h4>
+          <select class="form-select ms-auto" id="subStatusFilter" style="max-width:160px" aria-label="Filter subscription status"><option value="">All statuses</option><option>Active</option><option>Expired</option></select>
+        </div>
+        <div id="subsTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= REPORTS ================= -->
+    <section class="page-sec" data-page="admin-reports" data-title="Reports &amp; Payments" data-sub="Registration, exam, certificate and financial reports with CSV export">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-light btn-sm" type="button" data-export="reports"><i class="fas fa-download"></i> Export CSV</button>
+        <button class="btn btn-primary btn-sm" type="button" id="repPrint">🖨 Print view</button>
+      </div>
+      <div class="two-col" style="grid-template-columns:300px 1fr;align-items:start">
+        <div class="cm-card" style="padding:20px;position:sticky;top:80px">
+          <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);margin-bottom:14px">Report filters</h4>
+          <div class="mb-2"><label class="form-label">Date range</label><div class="d-flex gap-1"><input class="form-control" type="date" id="repFrom" value="2026-05-01"><input class="form-control" type="date" id="repTo" value="2026-11-30"></div></div>
+          <div class="mb-2"><label class="form-label" for="repAlc">ALC</label><select class="form-select" id="repAlc"><option value="">All centres</option></select></div>
+          <div class="mb-2"><label class="form-label" for="repCourse">Course</label><select class="form-select" id="repCourse"><option value="">All courses</option></select></div>
+          <div class="mb-2"><label class="form-label" for="repType">Transaction type</label><select class="form-select" id="repType"><option value="">All types</option><option>Credit</option><option>Debit</option></select></div>
+          <div class="mb-3"><label class="form-label" for="repKind">Report type</label><select class="form-select" id="repKind"><option>Registration report</option><option>Exam report</option><option>Certificate report</option><option>Financial report</option></select></div>
+          <button class="btn btn-primary w-100" type="button" id="repApply">Apply filters</button>
+          <button class="btn btn-light w-100 mt-2" type="button" id="repReset" style="margin-top:8px">Reset</button>
+          <div class="info-note amber" style="margin-top:14px;font-size:11.5px"><span class="ic"><i class="fas fa-triangle-exclamation"></i></span><span>Tax breakdown follows the GST configuration in Settings. Completed transaction amounts are frozen.</span></div>
+        </div>
+        <div>
+          <div class="cm-card" style="margin-bottom:16px">
+            <div class="cm-card-head">
+              <div>
+                <h4 id="repChartTitle" style="margin:0;font-size:15px;color:var(--text)">Registration report</h4>
+                <div class="tiny text-muted-2" id="repChartSub" style="margin-top:2px">6-month activity trend &amp; volume breakdown</div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="chip blue" id="repCountChip">0 rows</span>
+                <span class="badge-status badge-active" style="font-size:11px">Live Filtered</span>
+              </div>
+            </div>
+            <div class="cm-card-body" style="padding:16px">
+              <div class="rep-preview-grid">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                    <span style="font-size:11.5px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.05em">Activity Trend</span>
+                    <span class="tiny text-muted-2">Jun 2026 – Nov 2026</span>
+                  </div>
+                  <div class="chart-box" style="height:190px">
+                    <canvas id="chartReport"></canvas>
+                  </div>
+                </div>
+                <div style="border-left:1px solid #e2e8f0;padding-left:18px;display:flex;flex-direction:column;justify-content:space-between;background:#f8fafc;padding:14px;border-radius:10px;border:1px solid #e2e8f0" id="repSummaryBox">
+                  <div style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Report Highlights</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e2e8f0">
+                    <span style="font-size:12px;color:#64748b">Current View</span>
+                    <b style="font-size:13px;color:#1e293b" id="repStatTotal">33 records</b>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e2e8f0">
+                    <span style="font-size:12px;color:#64748b">6M Trend Total</span>
+                    <b style="font-size:13px;color:#2563eb" id="repStatTrend">1,740</b>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e2e8f0">
+                    <span style="font-size:12px;color:#64748b">Monthly Average</span>
+                    <b style="font-size:13px;color:#0f766e" id="repStatAvg">290 / mo</b>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0">
+                    <span style="font-size:12px;color:#64748b">Peak Month</span>
+                    <b style="font-size:13px;color:#15803d" id="repStatPeak">Nov (340)</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cms-tabs" id="reportTabs">
+            <button class="cms-tab active" data-rtab="reg" type="button">Registration</button>
+            <button class="cms-tab" data-rtab="exam" type="button">Exam</button>
+            <button class="cms-tab" data-rtab="cert" type="button">Certificate</button>
+            <button class="cms-tab" data-rtab="fin" type="button">Financial</button>
+          </div>
+          <div class="cm-table-wrap"><div id="reportTable"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CMS ================= -->
+    <section class="page-sec" data-page="admin-cms" data-title="Website CMS" data-sub="Banners, blogs, gallery, testimonials and the enquiry inbox">
+      <div class="page-actions" style="display:none">
+        <a class="btn btn-light btn-sm" href="../index.html" target="_blank" rel="noopener">↗ Open website</a>
+        <button class="btn btn-primary btn-sm" type="button" id="cmsSave"><i class="fas fa-check"></i> Save changes</button>
+      </div>
+      <div class="cms-tabs" id="cmsTabs">
+        <button class="cms-tab active" data-ctab="banners" type="button">Banners</button>
+        <button class="cms-tab" data-ctab="blogs" type="button">Blogs</button>
+        <button class="cms-tab" data-ctab="gallery" type="button">Gallery</button>
+        <button class="cms-tab" data-ctab="testi" type="button">Testimonials</button>
+        <button class="cms-tab" data-ctab="enquiries" type="button">Enquiries <span class="badge-status badge-expired" id="enqBadge" style="margin-left:4px">4</span></button>
+      </div>
+
+      <div data-ctab-panel="banners">
+        <div class="info-note blue mb-3"><span class="ic"><i class="fas fa-arrows-up-down"></i></span><span>Drag banners to reorder. The first active banner appears in the home hero.</span></div>
+        <div class="row g-3" id="bannerList"></div>
+      </div>
+      <div data-ctab-panel="blogs" style="display:none">
+        <div class="two-col" style="grid-template-columns:1fr 380px">
+          <div class="cm-table-wrap"><div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Articles</h4><button class="btn btn-primary btn-sm ms-auto" type="button" id="newBlogBtn">+ New article</button></div><div id="blogAdminTable"></div></div>
+          <div class="cm-card" style="padding:20px">
+            <h4 style="font-size:15px" id="blogEditorTitle">New article</h4>
+            <div class="mb-2"><label class="form-label" for="blTitle">Title</label><input class="form-control" id="blTitle" placeholder="Article headline"></div>
+            <div class="mb-2"><label class="form-label" for="blTag">Tag</label><select class="form-select" id="blTag"><option>Payments</option><option>Exams</option><option>Certificates</option><option>Process</option><option>Announcements</option><option>ALC</option></select></div>
+            <div class="mb-2"><label class="form-label" for="blExcerpt">Excerpt</label><textarea class="form-control" id="blExcerpt" rows="2" placeholder="One-sentence summary"></textarea></div>
+            <div class="mb-2"><label class="form-label">Body (rich text)</label><div id="blEditor" class="ql-editor-sm"></div></div>
+            <div class="d-flex gap-2 mt-3 flex-wrap"><button class="btn btn-primary btn-sm" type="button" id="blSave">Save draft</button><button class="btn btn-success btn-sm" type="button" id="blPublish">Publish</button></div>
+          </div>
+        </div>
+      </div>
+      <div data-ctab-panel="gallery" style="display:none">
+        <div class="row g-3">
+          <div class="col-lg-8">
+            <div class="cm-card" style="padding:20px">
+              <div class="file-drop" id="galDrop"><span class="ic">🖼</span><b>Drag &amp; drop images here</b><div class="tiny mt-1">or click to browse · JPG / PNG / SVG · max 5 MB each</div><input type="file" id="galInput" accept="image/*" multiple hidden></div>
+              <div class="gallery-grid mt-3" id="galGrid" style="margin-top:16px"></div>
+            </div>
+          </div>
+          <div class="col-lg-4"><div class="cm-card" style="padding:20px"><h4 style="font-size:14px">Gallery tips</h4>
+            <ul class="check-list mt-2" style="margin:10px 0 0;gap:10px"><li><span class="ck">✓</span><span>Landscape images work best (4:3 or 16:9).</span></li><li><span class="ck">✓</span><span>Add a caption so the public lightbox has context.</span></li><li><span class="ck">✓</span><span>Video items use a poster image and a play badge.</span></li></ul></div></div>
+        </div>
+      </div>
+      <div data-ctab-panel="testi" style="display:none">
+        <div class="row g-3" id="testiAdmin"></div>
+      </div>
+      <div data-ctab-panel="enquiries" style="display:none">
+        <div class="cm-table-wrap">
+          <div class="cm-table-toolbar"><h4 style="margin:0;font-size:15px">Enquiry inbox</h4><span class="tiny text-muted-2">Submissions from the public contact form</span><button class="btn btn-light btn-sm ms-auto" type="button" id="markAllRead">Mark all read</button></div>
+          <div id="enquiryTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NOTIFICATIONS ================= -->
+    <section class="page-sec" data-page="admin-notices" data-title="Notifications" data-sub="Publish notices for ALCs and students">
+      <div class="two-col">
+        <div class="cm-card" style="padding:22px">
+          <h4 style="font-size:15px">Publish a notice</h4>
+          <div class="mt-2"><label class="form-label" for="ntText">Notice text</label><textarea class="form-control" id="ntText" rows="3" placeholder="e.g. Exam schedule for December published…"></textarea></div>
+          <div class="form-group mt-2 d-flex gap-2 flex-wrap" style="margin-top:12px">
+            <select class="form-select" id="ntTag" style="max-width:180px" aria-label="Notice category"><option>Exams</option><option>Payments</option><option>Certificates</option><option>System</option><option>ALC</option></select>
+            <select class="form-select" id="ntAudience" style="max-width:200px" aria-label="Audience"><option>Everyone</option><option>ALCs only</option><option>Students only</option></select>
+            <button class="btn btn-primary" type="button" id="ntPublish">Publish notice</button>
+          </div>
+          <div class="timeline-log mt-4" id="noticeLog" style="margin-top:22px"></div>
+        </div>
+        <div class="cm-card"><div class="cm-card-head"><h4>Sent notifications</h4><span class="chip" id="notifCount">4</span></div><div class="cm-card-body" id="notifFeed"></div></div>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="page-sec" data-page="admin-settings" data-title="Settings" data-sub="Organisation profile, tax, charges and change history">
+      <div class="page-actions" style="display:none">
+        <button class="btn btn-primary btn-sm" type="button" id="saveSettings"><i class="fas fa-check"></i> Save all settings</button>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="cm-card" style="padding:22px;margin-bottom:16px">
+            <h4 style="font-size:15px;margin-bottom:14px">Organisation profile</h4>
+            <div class="form-grid">
+              <div class="span-2"><label class="form-label" for="setOrgName">Organisation name</label><input class="form-control" id="setOrgName"></div>
+              <div><label class="form-label" for="setGst">GSTIN</label><input class="form-control" id="setGst"></div>
+              <div><label class="form-label" for="setPan">PAN</label><input class="form-control" id="setPan"></div>
+              <div><label class="form-label" for="setEmail">Email</label><input class="form-control" id="setEmail" type="email"></div>
+              <div><label class="form-label" for="setPhone">Phone</label><input class="form-control" id="setPhone"></div>
+              <div class="span-2"><label class="form-label" for="setAddr">Registered address</label><textarea class="form-control" id="setAddr" rows="2"></textarea></div>
+              <div><label class="form-label" for="setSign1">Signatory 1</label><input class="form-control" id="setSign1"></div>
+              <div><label class="form-label" for="setSign2">Signatory 2</label><input class="form-control" id="setSign2"></div>
+              <div class="span-2"><label class="form-label">Logo</label><div class="d-flex gap-3 align-center"><div class="photo-preview" id="logoPreview" style="background:#1e3a5f;color:#fff;font-weight:700;border-style:solid;font-size:13px">CAMMS</div><button class="btn btn-light btn-sm" type="button" id="logoBtn">Upload logo</button><input type="file" id="logoInput" accept="image/*" hidden></div></div>
+            </div>
+          </div>
+          <div class="cm-card" style="padding:22px">
+            <h4 style="font-size:15px;margin-bottom:14px">Tax configuration</h4>
+            <div class="d-flex justify-between align-center" style="padding:10px 0;border-bottom:1px dashed #eef2f7"><div><b style="font-size:13.5px">GST enabled</b><div class="tiny text-muted-2">Apply GST on wallet recharges and subscription invoices</div></div><label class="switch"><input type="checkbox" id="taxGst" checked><span class="sl"></span></label></div>
+            <div class="form-grid mt-2" style="margin-top:12px">
+              <div><label class="form-label" for="taxRate">GST rate (%)</label><input class="form-control" id="taxRate" type="number" value="18"></div>
+              <div><label class="form-label" for="taxCgst">CGST (%)</label><input class="form-control" id="taxCgst" type="number" value="9"></div>
+              <div><label class="form-label" for="taxSgst">SGST (%)</label><input class="form-control" id="taxSgst" type="number" value="9"></div>
+              <div><label class="form-label" for="taxIgst">IGST (%)</label><input class="form-control" id="taxIgst" type="number" value="0"></div>
+            </div>
+            <div class="d-flex justify-between align-center" style="padding:12px 0 0"><div><b style="font-size:13.5px">Tax-inclusive pricing</b><div class="tiny text-muted-2">When off, tax is added on top of plan price</div></div><label class="switch"><input type="checkbox" id="taxInc"><span class="sl"></span></label></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="cm-card" style="padding:22px;margin-bottom:16px">
+            <h4 style="font-size:15px;margin-bottom:6px">Charge configuration</h4>
+            <p class="tiny text-muted-2" style="margin-bottom:12px">Platform-wide charges deducted from ALC wallets.</p>
+            <div id="chargeList"></div>
+            <button class="btn btn-light btn-sm mt-2" type="button" id="saveCharges" style="margin-top:10px">Update charges</button>
+          </div>
+          <div class="cm-card" style="padding:22px">
+            <h4 style="font-size:15px;margin-bottom:12px">Change history</h4>
+            <div class="timeline-log" id="changeLog"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" onerror="this.dataset.failed=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>window.CAMMS_ROOT = '../';</script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>

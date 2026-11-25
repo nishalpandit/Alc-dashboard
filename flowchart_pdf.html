@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Course, ALC & Student Management System — Flowchart</title>
+
+<!-- Lenis CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.css">
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<!-- Lenis smooth scroll -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<!-- PDF libs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+/* ═══════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{
+  scroll-behavior:smooth;
+  width:100%;
+}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#e8edf2;
+  font-size:11px;
+  color:#111;
+  width:100%;
+  overflow-x:auto;
+  overflow-y:auto;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ═══════════════════════════════════════════
+   PRINT — disable all animations for clean PDF
+═══════════════════════════════════════════ */
+@media print{
+  @page{size:A3 landscape;margin:8mm;}
+  html,body{overflow:visible!important;height:auto!important;}
+  body{background:#fff;}
+  .toolbar,.page-nav{display:none!important;}
+  .fc-page{
+    page-break-after:always;
+    box-shadow:none!important;
+    margin:0 0 0 0!important;
+    border-radius:0!important;
+    opacity:1!important;
+    transform:none!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  .fc-page:last-child{page-break-after:auto;}
+  .swim-lane,.node-box,.arr-down,.sub-head{
+    opacity:1!important;transform:none!important;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   TOOLBAR
+═══════════════════════════════════════════ */
+.toolbar{
+  position:fixed;top:0;left:0;right:0;
+  background:#1e3a5f;
+  padding:10px 20px;
+  display:flex;align-items:center;gap:12px;
+  z-index:9999;
+  box-shadow:0 2px 8px rgba(0,0,0,.3);
+  transition:box-shadow .3s;
+}
+.toolbar.scrolled{box-shadow:0 4px 20px rgba(0,0,0,.45);}
+.toolbar h1{color:#fff;font-size:14px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.btn-pdf,.btn-print{
+  padding:8px 18px;border:none;border-radius:5px;
+  font-size:12px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  white-space:nowrap;
+  transition:background .2s,transform .15s;
+}
+.btn-print{background:#fff;color:#1e3a5f;}
+.btn-pdf{background:#f97316;color:#fff;}
+.btn-print:hover{background:#e2e8f0;transform:translateY(-1px);}
+.btn-pdf:hover{background:#ea580c;transform:translateY(-1px);}
+
+/* progress bar under toolbar */
+#readProgress{
+  position:fixed;top:44px;left:0;height:3px;
+  background:linear-gradient(90deg,#f97316,#fbbf24);
+  width:0%;z-index:9998;transition:width .1s linear;
+}
+
+/* Page jump nav pills */
+.page-nav{
+  position:fixed;right:16px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:6px;
+  z-index:9000;
+}
+.page-nav a{
+  width:10px;height:10px;border-radius:50%;
+  background:#cbd5e1;border:2px solid #fff;
+  display:block;cursor:pointer;
+  transition:background .2s,transform .2s;
+  text-decoration:none;
+  box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+.page-nav a.active{background:#1e3a5f;transform:scale(1.4);}
+.page-nav a:hover{background:#3b82f6;}
+
+/* ═══════════════════════════════════════════
+   PAGE WRAPPER
+═══════════════════════════════════════════ */
+.pages-wrap{
+  padding:75px 20px 45px;
+  display:flex;flex-direction:column;gap:28px;
+  align-items:center;
+  min-width:1380px;
+}
+.fc-page{
+  background:#fff;
+  border-radius:8px;
+  padding:24px 22px;
+  box-shadow:0 3px 18px rgba(0,0,0,.08);
+  width:1340px;         /* wide A3 landscape */
+  min-width:1340px;
+  margin:0 auto;
+  position:relative;
+  transition:box-shadow .3s ease, transform .3s ease;
+  will-change:transform, opacity;
+}
+.fc-page:hover{
+  box-shadow:0 6px 26px rgba(0,0,0,.13);
+}
+
+/* ═══════════════════════════════════════════
+   PAGE HEADER
+═══════════════════════════════════════════ */
+.pg-title{
+  font-size:13px;font-weight:700;
+  border-bottom:2px solid #1e3a5f;
+  padding-bottom:8px;margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+  color:#1e3a5f;
+}
+.pg-num{
+  background:#1e3a5f;color:#fff;
+  border-radius:50%;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;flex-shrink:0;
+}
+
+/* ═══════════════════════════════════════════
+   FLOWCHART BASE NODES
+═══════════════════════════════════════════ */
+.fc-row{display:flex;justify-content:center;align-items:center;gap:0;}
+.fc-col{display:flex;flex-direction:column;align-items:center;}
+
+/* START / END oval */
+.node-oval{
+  border:2px solid #333;
+  border-radius:50px;
+  padding:7px 22px;
+  font-weight:700;font-size:11px;
+  background:#fff;
+  white-space:nowrap;
+  text-align:center;
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.node-oval:hover{
+  transform:scale(1.05);
+  box-shadow:0 4px 10px rgba(0,0,0,.12);
+  border-color:#1e3a5f;
+}
+
+/* Regular rectangle box */
+.node-box{
+  border:1.2px solid #555;
+  border-radius:4px;
+  padding:7px 10px;
+  font-size:10.5px;
+  text-align:center;
+  background:#fff;
+  min-width:120px;
+  max-width:160px;
+  line-height:1.35;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
+  cursor:default;
+}
+.node-box:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,.13);
+  border-color:#2563eb;
+}
+.node-box.wide{min-width:200px;max-width:220px;}
+.node-box.main{
+  min-width:220px;max-width:260px;
+  font-weight:700;font-size:11px;
+  border-width:2px;border-color:#1e3a5f;
+  background:#f0f4ff;
+}
+.node-box.main:hover{
+  transform:translateY(-3px);
+  box-shadow:0 6px 16px rgba(30,58,95,.22);
+}
+
+/* Diamond decision */
+.node-diamond{
+  width:0;height:0;position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.diamond-inner{
+  width:120px;height:60px;
+  border:1.5px solid #555;
+  transform:perspective(400px) rotateX(30deg);
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;text-align:center;padding:4px;
+}
+
+/* ═══════════════════════════════════════════
+   ARROWS
+═══════════════════════════════════════════ */
+.arr-down{
+  display:flex;flex-direction:column;align-items:center;
+  line-height:1;color:#555;
+  font-size:13px;
+  padding:3px 0;
+}
+.arr-down::after{content:'↓';}
+.arr-down.lbl::before{
+  content:attr(data-label);
+  font-size:9px;color:#888;
+  margin-bottom:1px;
+}
+.arr-right{
+  display:flex;align-items:center;
+  color:#555;font-size:13px;
+  padding:0 6px;
+}
+.arr-right::after{content:'→';}
+.arr-left{
+  display:flex;align-items:center;
+  color:#555;font-size:13px;
+  padding:0 6px;
+}
+.arr-left::after{content:'←';}
+
+/* horizontal line from parent to children */
+.branch-line{
+  display:flex;flex-direction:column;align-items:center;
+  position:relative;
+}
+.h-connector{
+  display:flex;align-items:flex-start;
+  justify-content:center;
+  border-top:1.5px solid #555;
+  position:relative;
+}
+.h-connector .branch{
+  display:flex;flex-direction:column;align-items:center;
+}
+.h-connector .branch .vert-line{
+  width:1.5px;background:#555;
+  height:16px;
+}
+
+/* ═══════════════════════════════════════════
+   SWIMLANE SYSTEM
+═══════════════════════════════════════════ */
+.swim-wrap{
+  display:flex;
+  align-items:flex-start;
+  gap:0;
+  border:1.5px solid #bbb;
+  border-radius:4px;
+  overflow:hidden;
+}
+.swim-lane{
+  display:flex;flex-direction:column;
+  align-items:center;
+  border-right:1.5px solid #bbb;
+  flex:1;
+  min-width:0;
+}
+.swim-lane:last-child{border-right:none;}
+.swim-head{
+  width:100%;
+  text-align:center;
+  font-weight:700;
+  font-size:10.5px;
+  padding:8px 6px;
+  border-bottom:1.5px solid #bbb;
+  letter-spacing:.3px;
+  line-height:1.3;
+}
+.swim-body{
+  padding:12px 10px;
+  display:flex;flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+
+/* lane colour themes */
+.lane-pub  .swim-head{background:#ede9ff;color:#3730a3;border-color:#a5b4fc;}
+.lane-pub{border-color:#a5b4fc;}
+.lane-admin.swim-lane .swim-head{background:#dbeafe;color:#1e3a5f;border-color:#93c5fd;}
+.lane-admin{border-color:#93c5fd;}
+.lane-alc  .swim-head{background:#dcfce7;color:#14532d;border-color:#86efac;}
+.lane-alc{border-color:#86efac;}
+.lane-stu  .swim-head{background:#fce7f3;color:#831843;border-color:#f9a8d4;}
+.lane-stu{border-color:#f9a8d4;}
+
+/* sub-section header inside swimlane */
+.sub-head{
+  width:100%;
+  text-align:center;
+  font-weight:700;
+  font-size:10px;
+  padding:5px 4px;
+  border-radius:3px;
+  margin:8px 0 4px;
+  letter-spacing:.2px;
+}
+.sub-pub  {background:#ede9ff;color:#3730a3;}
+.sub-admin{background:#dbeafe;color:#1e3a5f;}
+.sub-alc  {background:#dcfce7;color:#14532d;}
+.sub-stu  {background:#fce7f3;color:#831843;}
+.sub-flow {background:#fef9c3;color:#78350f;}
+.sub-dark {background:#f1f5f9;color:#334155;}
+
+/* ═══════════════════════════════════════════
+   MONEY FLOW TABLE
+═══════════════════════════════════════════ */
+.flow-tbl{width:100%;border-collapse:collapse;font-size:10.5px;}
+.flow-tbl th{
+  background:#1e3a5f;color:#fff;
+  padding:8px 10px;text-align:left;
+  font-size:10px;text-transform:uppercase;letter-spacing:.4px;
+}
+.flow-tbl td{padding:7px 10px;border-bottom:1px solid #e2e8f0;vertical-align:middle;}
+.flow-tbl tr:nth-child(even) td{background:#f8fafc;}
+.chip{
+  display:inline-block;padding:2px 8px;border-radius:12px;
+  font-size:9.5px;font-weight:700;white-space:nowrap;
+}
+.chip-a{background:#dbeafe;color:#1e3a5f;}
+.chip-b{background:#dcfce7;color:#14532d;}
+.chip-s{background:#fce7f3;color:#831843;}
+.chip-sys{background:#fef9c3;color:#78350f;}
+.deduct{color:#dc2626;font-weight:700;}
+.credit{color:#15803d;font-weight:700;}
+
+/* ═══════════════════════════════════════════
+   ROLE MATRIX TABLE
+═══════════════════════════════════════════ */
+.role-tbl{width:100%;border-collapse:collapse;font-size:10.5px;}
+.role-tbl th{padding:8px 12px;font-size:10px;text-transform:uppercase;letter-spacing:.4px;text-align:center;}
+.role-tbl th:first-child{text-align:left;}
+.role-tbl td{padding:6px 12px;border-bottom:1px solid #e2e8f0;text-align:center;}
+.role-tbl td:first-child{text-align:left;font-weight:500;}
+.yes{color:#15803d;font-size:14px;font-weight:700;}
+.no {color:#dc2626;font-size:14px;}
+
+/* ═══════════════════════════════════════════
+   CHARGE BOXES (money page)
+═══════════════════════════════════════════ */
+.charge-row{display:flex;gap:12px;margin:14px 0;}
+.cbox{
+  flex:1;border-radius:6px;padding:12px;text-align:center;border:1.5px solid;
+}
+.cbox .amt{font-size:22px;font-weight:800;}
+.cbox .lbl{font-size:10px;margin-top:3px;line-height:1.3;}
+.cb1{background:#dbeafe;color:#1e3a5f;border-color:#3b82f6;}
+.cb2{background:#dcfce7;color:#14532d;border-color:#22c55e;}
+.cb3{background:#fef9c3;color:#78350f;border-color:#eab308;}
+.cb4{background:#fce7f3;color:#831843;border-color:#ec4899;}
+
+/* ═══════════════════════════════════════════
+   COVER PAGE
+═══════════════════════════════════════════ */
+.cover-wrap{
+  display:flex;flex-direction:column;align-items:center;
+  padding:30px 0 20px;
+  gap:0;
+}
+.cover-wrap .fc-col{gap:0;}
+.cover-system{
+  display:flex;justify-content:center;gap:0;
+  margin-top:0;
+}
+/* connector lines */
+.vert-seg{width:1.5px;background:#555;height:20px;margin:0 auto;}
+.horiz-bar{
+  border-top:1.5px solid #555;
+  display:flex;justify-content:space-around;
+  align-items:flex-start;
+}
+.horiz-branch{
+  display:flex;flex-direction:column;align-items:center;
+}
+.horiz-branch .vert-seg{height:16px;}
+
+/* ═══════════════════════════════════════════
+   TWO-COL content inside swimlane
+═══════════════════════════════════════════ */
+.two-col{display:flex;gap:16px;align-items:flex-start;}
+.two-col .col-h{flex:1;}
+
+/* footer line */
+.fc-footer{
+  text-align:center;font-size:9.5px;color:#94a3b8;
+  margin-top:16px;padding-top:10px;border-top:1px solid #e2e8f0;
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ TOOLBAR ══════ -->
+<div class="toolbar">
+  <h1>📊 Course, ALC &amp; Student Management System — System Flowchart</h1>
+  <button class="btn-print" onclick="prepareAndPrint()">🖨 Print / PDF</button>
+  <button class="btn-pdf" onclick="exportPDF()">⬇ Export PDF</button>
+</div>
+<div id="readProgress"></div>
+
+<!-- Quick Navigation Dots -->
+<nav class="page-nav" id="pageNav" aria-label="Page navigation">
+  <a href="#p1" data-page="p1" class="active" title="1. System Entry"></a>
+  <a href="#p2" data-page="p2" title="2. Public Website"></a>
+  <a href="#p3" data-page="p3" title="3. Admin (Modules 1-7)"></a>
+  <a href="#p4" data-page="p4" title="4. Admin (Modules 8-13)"></a>
+  <a href="#p5" data-page="p5" title="5. ALC (Modules 1-5)"></a>
+  <a href="#p6" data-page="p6" title="6. ALC (Modules 6-10)"></a>
+  <a href="#p7" data-page="p7" title="7. Student Dashboard"></a>
+  <a href="#p8" data-page="p8" title="8. Money Flow & Matrix"></a>
+</nav>
+
+<div class="pages-wrap" id="allPages">
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 1 — SYSTEM ENTRY FLOW
+══════════════════════════════════════════════════════ -->
+<div class="fc-page" id="p1">
+  <div class="pg-title"><span class="pg-num">1</span>System Entry &amp; Portal Access Flow</div>
+
+  <!-- START -->
+  <div class="cover-wrap">
+    <div class="node-oval">START</div>
+    <div class="vert-seg"></div>
+
+    <!-- Main system -->
+    <div class="node-box main">Course, ALC &amp; Student<br>Management System</div>
+    <div class="vert-seg"></div>
+
+    <!-- Decision: who are you? -->
+    <div class="node-box" style="border-color:#555;background:#fffbeb;font-weight:700;">Who is accessing?</div>
+    <div class="vert-seg" style="height:12px;"></div>
+
+    <!-- Branch bar -->
+    <div style="width:1050px;border-top:1.5px solid #333;display:flex;justify-content:space-between;align-items:flex-start;padding-top:14px;position:relative;">
+
+      <!-- Branch 1: Public Website (Lavender/Purple Box) -->
+      <div style="border:1.5px solid #d8b4fe;background:#faf5ff;border-radius:6px;padding:16px 12px;width:235px;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 8px rgba(147,51,234,0.06);">
+        <div style="font-weight:800;font-size:11px;color:#6b21a8;margin-bottom:12px;text-align:center;letter-spacing:.03em;">1. PUBLIC WEBSITE (10 PAGES)</div>
+        <div class="node-box" style="font-weight:700;background:#ede9ff;border-color:#6d28d9;color:#3730a3;">A. Visitor Experience</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Landing / Hero Showcase</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Course Catalog &amp; Syllabus</div>
+        <div class="arr-down"></div>
+        <div class="node-box">ALC Locator &amp; About Us</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Student Register / Login</div>
+        <div class="arr-down"></div>
+        <div class="node-box" style="font-weight:700;background:#ede9ff;border-color:#6d28d9;color:#3730a3;">B. Public Verifications</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Certificate QR / Code Search</div>
+        <div class="arr-down"></div>
+        <div class="node-box">ALC Application Submission</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Contact &amp; Enquiry Pipeline</div>
+      </div>
+
+      <!-- Branch 2: Admin Dashboard (Blue Box) -->
+      <div style="border:1.5px solid #93c5fd;background:#eff6ff;border-radius:6px;padding:16px 12px;width:235px;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 8px rgba(37,99,235,0.06);">
+        <div style="font-weight:800;font-size:11px;color:#1e3a5f;margin-bottom:12px;text-align:center;letter-spacing:.03em;">2. ADMIN DASHBOARD (13 MODS)</div>
+        <div class="node-box" style="font-weight:700;background:#dbeafe;border-color:#1d4ed8;color:#1e3a5f;">A. System Core &amp; ALC Mgmt</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Admin Secure 2FA Login</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Executive KPI Analytics</div>
+        <div class="arr-down"></div>
+        <div class="node-box">ALC Applications &amp; KYC Approval</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Centre Suspensions / Renewals</div>
+        <div class="arr-down"></div>
+        <div class="node-box" style="font-weight:700;background:#dbeafe;border-color:#1d4ed8;color:#1e3a5f;">B. Academic &amp; Finance Control</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Course Master &amp; Fee Structure</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Question Bank &amp; Exam Automation</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Wallet Top-up Approvals</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Certificate Approvals &amp; QR Issue</div>
+      </div>
+
+      <!-- Branch 3: ALC Portal (Green Box) -->
+      <div style="border:1.5px solid #86efac;background:#f0fdf4;border-radius:6px;padding:16px 12px;width:235px;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 8px rgba(22,163,74,0.06);">
+        <div style="font-weight:800;font-size:11px;color:#14532d;margin-bottom:12px;text-align:center;letter-spacing:.03em;">3. ALC PORTAL (10 MODS)</div>
+        <div class="node-box" style="font-weight:700;background:#dcfce7;border-color:#15803d;color:#14532d;">A. Centre Operations</div>
+        <div class="arr-down"></div>
+        <div class="node-box">ALC Secure Staff Login</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Prepaid Wallet Management</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Top-up Request + UTR Upload</div>
+        <div class="arr-down"></div>
+        <div class="node-box" style="font-weight:700;background:#dcfce7;border-color:#15803d;color:#14532d;">B. Student Lifecycle</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Register Student (Deduct Reg Fee)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Assign Course &amp; Collect Fee</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Assign Exam (Deduct Exam Fee)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Apply Certificate (Deduct Cert Fee)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Download Approved Certificates</div>
+      </div>
+
+      <!-- Branch 4: Student Portal (Pink Box) -->
+      <div style="border:1.5px solid #f9a8d4;background:#fdf2f8;border-radius:6px;padding:16px 12px;width:235px;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 8px rgba(157,23,77,0.06);">
+        <div style="font-weight:800;font-size:11px;color:#831843;margin-bottom:12px;text-align:center;letter-spacing:.03em;">4. STUDENT PORTAL (8 MODS)</div>
+        <div class="node-box" style="font-weight:700;background:#fce7f3;border-color:#9d174d;color:#831843;">A. Student Access</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Roll / Reg Number Login</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Enrolled Courses &amp; Progress</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Centre &amp; Batch Information</div>
+        <div class="arr-down"></div>
+        <div class="node-box" style="font-weight:700;background:#fce7f3;border-color:#9d174d;color:#831843;">B. Examination &amp; Credentials</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Exam Schedule &amp; Hall Ticket</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Online Exam Interface (MCQs)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Instant Score &amp; Performance</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Download Digitally Signed Cert</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Public Verification QR Code</div>
+      </div>
+
+    </div><!-- /branch bar -->
+  </div><!-- /cover wrap -->
+  <div class="fc-footer">Course, ALC &amp; Student Management System · Flowchart · Page 1 of 8 · Confidential</div>
+</div><!-- /p1 -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 2 — PUBLIC WEBSITE (10 Pages)
+══════════════════════════════════════════════════════ -->
+<div class="fc-page" id="p2">
+  <div class="pg-title"><span class="pg-num">2</span>Public Website — 10 Pages Flow</div>
+
+  <div class="swim-wrap">
+
+    <!-- Lane 1: Home + About -->
+    <div class="swim-lane lane-pub" style="flex:1.2;">
+      <div class="swim-head">🏠 Home Page &amp; About Us</div>
+      <div class="swim-body">
+        <div class="node-oval" style="font-size:10px;padding:5px 16px;">Visitor Arrives</div>
+        <div class="arr-down"></div>
+        <div class="sub-head sub-pub">Home Page</div>
+        <div class="node-box">Hero Banners / Sliders</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Featured Courses + Links</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Stats Counter Strip</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Notices &amp; Testimonials</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Gallery Teaser Grid</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Blog Teaser Cards</div>
+        <div class="arr-down"></div>
+        <div class="node-box">CTA Banner (Register / Enrol)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Footer (Links / Social / Contact)</div>
+
+        <div class="sub-head sub-pub" style="margin-top:14px;">About Us Page</div>
+        <div class="node-box">Organisation Background</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Vision &amp; Objectives</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Key Highlights</div>
+      </div>
+    </div>
+
+    <!-- Lane 2: Courses + Gallery -->
+    <div class="swim-lane lane-pub" style="flex:1.2;">
+      <div class="swim-head">📚 Courses &amp; Gallery</div>
+      <div class="swim-body">
+        <div class="sub-head sub-pub">Courses Listing Page</div>
+        <div class="node-box">Course Category Filter Tabs</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Course Cards Grid</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Thumbnail / Name / Duration / Badge</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Enrol / Enquire CTA Button</div>
+
+        <div class="sub-head sub-pub">Course Detail Page</div>
+        <div class="node-box">Hero Banner + Breadcrumb</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Sticky Sidebar (Duration, Eligibility, CTA)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Accordion Syllabus</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Registration / Enquiry Form</div>
+
+        <div class="sub-head sub-pub">Gallery Page</div>
+        <div class="node-box">Category Filter (All / Images / Videos)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Masonry Image Grid</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Lightbox on Click</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Video Embed Section</div>
+      </div>
+    </div>
+
+    <!-- Lane 3: ALC + Blog -->
+    <div class="swim-lane lane-pub" style="flex:1.2;">
+      <div class="swim-head">🏢 ALC Pages &amp; Blog</div>
+      <div class="swim-body">
+        <div class="sub-head sub-pub">ALC Pages</div>
+        <div class="node-box">ALC Application Form (Multi-step)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Approved Centre Directory</div>
+        <div class="arr-down"></div>
+        <div class="node-box">ALC Login Redirect</div>
+
+        <div class="sub-head sub-pub">Blogs &amp; Announcements</div>
+        <div class="node-box">Tag Filter Row</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Post Cards Grid (3 cols)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Individual Blog Post Page</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Related Posts Sidebar</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Announcements / Notices Feed</div>
+
+        <div class="sub-head sub-pub">Help &amp; FAQ</div>
+        <div class="node-box">Search / Filter Bar</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Accordion FAQ Sections</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Registration / Fees / Exam / Cert FAQs</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Support Contact Info</div>
+      </div>
+    </div>
+
+    <!-- Lane 4: Contact + Student + Policy -->
+    <div class="swim-lane lane-pub" style="flex:1.2;">
+      <div class="swim-head">📞 Contact, Student Access &amp; Policy</div>
+      <div class="swim-body">
+        <div class="sub-head sub-pub">Contact Us Page</div>
+        <div class="node-box">Address / Phone / Email / Social</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Google Maps Embed</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Contact &amp; Enquiry Form</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Form Submission → Admin CMS Inbox</div>
+
+        <div class="sub-head sub-pub">Student Access Pages</div>
+        <div class="node-box">Student Registration Form</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Student Login Page</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Password Reset Flow</div>
+        <div class="arr-down"></div>
+        <div class="node-box">OTP / Email Verification</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Redirect → Student Dashboard</div>
+
+        <div class="sub-head sub-pub">Policy Pages</div>
+        <div class="node-box">Privacy Policy &amp; Terms</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Refund &amp; Cancellation Policy</div>
+      </div>
+    </div>
+
+  </div><!-- /swim-wrap -->
+  <div class="fc-footer">Course, ALC &amp; Student Management System · Flowchart · Page 2 of 8 · Confidential</div>
+</div><!-- /p2 -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 3 — ADMIN DASHBOARD (Modules 1–7)
+══════════════════════════════════════════════════════ -->
+<div class="fc-page" id="p3">
+  <div class="pg-title"><span class="pg-num">3</span>Admin Dashboard — Modules 1 to 7</div>
+
+  <div class="swim-wrap">
+
+    <!-- Lane: Overview + CMS -->
+    <div class="swim-lane lane-admin" style="flex:1.3;">
+      <div class="swim-head">📊 1. Dashboard Overview &amp; 🌐 2. CMS Management</div>
+      <div class="swim-body">
+        <div class="node-oval" style="font-size:10px;padding:5px 16px;">Admin Login</div>
+        <div class="arr-down"></div>
+        <div class="sub-head sub-admin">1. Dashboard Overview</div>
+        <div class="node-box">Total ALCs · Active · Expired</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Total Students &amp; Registrations</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Courses · Upcoming / Completed Exams</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Passed / Failed Students</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Issued / Pending Certificates</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Payments · Wallet Recharges · Charges</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Filter: Date / Course / ALC</div>
+
+        <div class="sub-head sub-admin">2. CMS Management</div>
+        <div class="node-box">Homepage Banners / Text / Images</div>
+        <div class="arr-down"></div>
+        <div class="node-box">About / Contact / Help / FAQ Pages</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Blog &amp; Announcement CRUD</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Gallery Upload (Images &amp; Videos)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Testimonials &amp; Social Links</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Course Info on Public Website</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Enquiry Inbox (Contact Forms)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Page Titles &amp; Meta Descriptions</div>
+      </div>
+    </div>
+
+    <!-- Lane: ALC Management -->
+    <div class="swim-lane lane-admin" style="flex:1.3;">
+      <div class="swim-head">🏢 3. ALC Management</div>
+      <div class="swim-body">
+        <div class="sub-head sub-admin">ALC Onboarding</div>
+        <div class="node-box">Add ALC Manually</div>
+        <div class="arr-down"></div>
+        <div class="node-box" style="border-color:#555;background:#fffbeb;">OR: Approve Online Application</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Set Centre Name / Code / Owner / Address</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Upload &amp; Review Documents</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Activate / Suspend / Deactivate / Delete</div>
+
+        <div class="sub-head sub-admin">ALC Operations View</div>
+        <div class="node-box">View Students under ALC</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Courses / Subscription / Payments</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Exams &amp; Certificates</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Subscription Expiry &amp; Renewal History</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Assign Courses to ALC</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Wallet Balance &amp; Transaction History</div>
+      </div>
+    </div>
+
+    <!-- Lane: Course Master + Course Mgmt -->
+    <div class="swim-lane lane-admin" style="flex:1.3;">
+      <div class="swim-head">📂 4. Course Master &amp; 📚 5. Course Management</div>
+      <div class="swim-body">
+        <div class="sub-head sub-admin">4. Course Master</div>
+        <div class="node-box">Course Categories CRUD</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Course Codes / Levels / Durations</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Eligibility &amp; Qualification Details</div>
+
+        <div class="sub-head sub-admin">5. Course Management</div>
+        <div class="node-box">Add / Edit / Activate / Deactivate Course</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Name / Code / Description / Duration</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Eligibility Requirements</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Syllabus / Brochure / Images Upload</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Set Registration Charges per ALC</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Subscription-based Charge Config</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Assign Course to Selected ALCs</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Exam &amp; Certificate Eligibility Config</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Students per Course</div>
+      </div>
+    </div>
+
+    <!-- Lane: Student Mgmt + Subscription -->
+    <div class="swim-lane lane-admin" style="flex:1.4;">
+      <div class="swim-head">👤 6. Student Management &amp; 💳 7. Subscription Management</div>
+      <div class="swim-body">
+        <div class="sub-head sub-admin">6. Student Management</div>
+        <div class="node-box">View All Students (Direct + ALC)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Add Student / Profile / Photo / Docs</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Generate Unique Registration Number</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View ALC &amp; Course Associations</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Fee Records / Exam Attempts / Results / Certs</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Search &amp; Filter (Name, Reg No, Course, ALC)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Duplicate Detection</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Activate / Deactivate Account</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Restrict Deletion (payment/exam/cert records)</div>
+
+        <div class="sub-head sub-admin">7. Subscription Management</div>
+        <div class="node-box">4–5 Subscription Plans CRUD</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Plan Name / Price / Validity / Benefits</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Course Reg Charges per Plan</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Active / Expired / Renewed Subs</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Expiry &amp; Renewal Reminders</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Block ALC Ops After Expiry</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Allow Renewal Process</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Restore Access Post-Renewal</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Purchase &amp; Renewal History</div>
+      </div>
+    </div>
+
+  </div><!-- /swim-wrap -->
+  <div class="fc-footer">Course, ALC &amp; Student Management System · Flowchart · Page 3 of 8 · Confidential</div>
+</div><!-- /p3 -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 4 — ADMIN DASHBOARD (Modules 8–13)
+══════════════════════════════════════════════════════ -->
+<div class="fc-page" id="p4">
+  <div class="pg-title"><span class="pg-num">4</span>Admin Dashboard — Modules 8 to 13</div>
+
+  <div class="swim-wrap">
+
+    <!-- Lane: Wallet + Tax -->
+    <div class="swim-lane lane-admin" style="flex:1.3;">
+      <div class="swim-head">👛 8. Wallet Management &amp; 💰 9. Commission, Charges &amp; Tax</div>
+      <div class="swim-body">
+        <div class="sub-head sub-admin">8. Wallet Management</div>
+        <div class="node-box">ALC Prepaid Wallet System</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Centre-wise Balances &amp; Transactions</div>
+        <div class="arr-down"></div>
+        <div class="node-box">ALC Recharges via Payment Gateway</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Credit Wallet Post-Payment Verification</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Deduct: Reg / Exam / Re-exam / Cert Charges</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Block Action on Insufficient Balance</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Log: Amount / Date / Purpose / Ref / Balance</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Prevent Duplicates &amp; Negative Balances</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Authorised Manual Adjustments + Reason Log</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Keep Student Fees Separate from Wallet</div>
+
+        <div class="sub-head sub-admin">9. Commission, Charges &amp; Tax</div>
+        <div class="node-box">Commission / Cut Percentage Config</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Fixed Charge Config</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Reg / Exam / Re-exam / Cert Charges</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Subscription-based Pricing Differences</div>
+        <div class="arr-down"></div>
+        <div class="node-box">GST / CGST / SGST Configuration</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Tax-inclusive / Exclusive Toggle</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Commission &amp; Tax Breakdown in Records</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Rate Change History Log</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Freeze Completed Transaction Amounts</div>
+      </div>
+    </div>
+
+    <!-- Lane: Exam Management -->
+    <div class="swim-lane lane-admin" style="flex:1.5;">
+      <div class="swim-head">📝 10. Exam Management</div>
+      <div class="swim-body">
+        <div class="sub-head sub-admin">Question Bank</div>
+        <div class="node-box">Create Course-wise MCQ Question Bank</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Add: Question Text / Options / Correct Ans / Marks</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Edit / Remove Questions (pre-use only)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Bulk Import via CSV (optional)</div>
+
+        <div class="sub-head sub-admin">Exam Setup</div>
+        <div class="node-box">Select Questions from Bank for Exam</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Set: Title / Course / Duration / Marks / Criteria</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Configure Duration &amp; Passing Criteria</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Schedule Exam &amp; Assign Eligible Students</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Preserve Questions Used in Past Attempts</div>
+
+        <div class="sub-head sub-admin">Exam Monitoring &amp; Charges</div>
+        <div class="node-box">View Exam Schedules &amp; Registered Students</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Monitor: Upcoming / Ongoing / Completed</div>
+        <div class="arr-down"></div>
+        <div class="node-box">First Exam Charge: ₹300 per Student</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Re-exam Charge: ₹100 per Attempt</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Scores / Pass-Fail / Attempt History</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Configure Result Publication</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Handle Interrupted Attempts (per Policy)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Log Authorised Result Changes</div>
+      </div>
+    </div>
+
+    <!-- Lane: Certificate -->
+    <div class="swim-lane lane-admin" style="flex:1.2;">
+      <div class="swim-head">🏆 11. Certificate Management</div>
+      <div class="swim-body">
+        <div class="sub-head sub-admin">Template &amp; Config</div>
+        <div class="node-box">Create &amp; Manage Certificate Templates</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Include: Student / Course / ALC / Issue Details</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Generate Unique Certificate Number</div>
+
+        <div class="sub-head sub-admin">Eligibility &amp; Issuance</div>
+        <div class="node-box">Check Exam Completion Before Issue</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Check Payment Eligibility Before Issue</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Certificate Charge: ₹100</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Generate Downloadable PDF Certificate</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Add QR Code / Verification Link</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Pending / Issued / Revoked Certificates</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Manage Corrections &amp; Reissues</div>
+      </div>
+    </div>
+
+    <!-- Lane: Reports + Notifications -->
+    <div class="swim-lane lane-admin" style="flex:1.3;">
+      <div class="swim-head">📈 12. Payments &amp; Reports &amp; 🔔 13. Notifications &amp; Settings</div>
+      <div class="swim-body">
+        <div class="sub-head sub-admin">12. Payments &amp; Reports</div>
+        <div class="node-box">Subscription Payments &amp; Wallet Recharges</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Reg / Exam / Re-exam / Cert Deductions</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Successful / Pending / Failed Payments</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Student Fees vs Wallet Transactions (Separate)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">ALC-wise / Student-wise / Course-wise Reports</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Exam / Result / Certificate Reports</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Commission &amp; Tax Reports</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Filter: Date / ALC / Course / Type</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Export: CSV / Excel</div>
+
+        <div class="sub-head sub-admin">13. Notifications &amp; Settings</div>
+        <div class="node-box">Publish Notices for ALCs &amp; Students</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Subscription / Payment / Exam / Cert Alerts</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Org Name / Logo / Contact / Signatories</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Password &amp; Permission Management</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Admin Change History Log</div>
+      </div>
+    </div>
+
+  </div><!-- /swim-wrap -->
+  <div class="fc-footer">Course, ALC &amp; Student Management System · Flowchart · Page 4 of 8 · Confidential</div>
+</div><!-- /p4 -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 5 — ALC DASHBOARD (Modules 1–5)
+══════════════════════════════════════════════════════ -->
+<div class="fc-page" id="p5">
+  <div class="pg-title"><span class="pg-num">5</span>ALC Dashboard — Modules 1 to 5</div>
+
+  <div class="swim-wrap">
+
+    <!-- Lane: Overview + Centre Profile -->
+    <div class="swim-lane lane-alc" style="flex:1.2;">
+      <div class="swim-head">📊 1. Dashboard Overview &amp; 🏢 2. Centre Profile</div>
+      <div class="swim-body">
+        <div class="node-oval" style="font-size:10px;padding:5px 16px;">ALC Login</div>
+        <div class="arr-down"></div>
+        <div class="sub-head sub-alc">1. Dashboard Overview</div>
+        <div class="node-box">Total Students &amp; Course Registrations</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Upcoming / Completed Exams + Results</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Pending / Issued Certificates</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Wallet Balance &amp; Recent Transactions</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Subscription Plan / Validity / Expiry Reminder</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Admin Notices &amp; Announcements</div>
+
+        <div class="sub-head sub-alc">2. Centre Profile</div>
+        <div class="node-box">View &amp; Update Centre Info (Permitted Fields)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Owner Details / Contact / Address</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Document Upload</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Approval &amp; Account Status View</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Change Password</div>
+      </div>
+    </div>
+
+    <!-- Lane: Student Management -->
+    <div class="swim-lane lane-alc" style="flex:1.5;">
+      <div class="swim-head">👤 3. Student Management</div>
+      <div class="swim-body">
+        <div class="sub-head sub-alc">Add &amp; Manage Students</div>
+        <div class="node-box">Add Student (Photo + Documents)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View &amp; Edit Permitted Student Details</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Assign Course from Available List</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Show Registration Charge Before Confirm</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Deduct Reg Charge from ALC Wallet</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Baseline Reg Charge: ₹50 (Subscription-variable)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View: Fees / Exams / Results / Certs per Student</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Search &amp; Filter by Course / Status</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Deactivate / Delete (per Approved Rules)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Direct-Registration Association Requests</div>
+      </div>
+    </div>
+
+    <!-- Lane: Course + Fee Collection -->
+    <div class="swim-lane lane-alc" style="flex:1.3;">
+      <div class="swim-head">📚 4. Course Management &amp; 💵 5. Student Fee Collection</div>
+      <div class="swim-body">
+        <div class="sub-head sub-alc">4. Course Management (Read-Only View)</div>
+        <div class="node-box">View Admin-Assigned Courses</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Syllabus / Duration / Eligibility</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Reg Charges for Current Subscription</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Students per Course</div>
+
+        <div class="sub-head sub-alc">5. Student Fee Collection</div>
+        <div class="node-box">Collect Course / Exam / Cert Payments</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Record: Amount / Date / Method / Reference</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Generate Payment Receipts</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Student-wise Payment History &amp; Balances</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Keep Student Fees Separate from ALC Wallet</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Instalment Tracking (if in Scope)</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="fc-footer">Course, ALC &amp; Student Management System · Flowchart · Page 5 of 8 · Confidential</div>
+</div><!-- /p5 -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 6 — ALC DASHBOARD (Modules 6–10)
+══════════════════════════════════════════════════════ -->
+<div class="fc-page" id="p6">
+  <div class="pg-title"><span class="pg-num">6</span>ALC Dashboard — Modules 6 to 10</div>
+
+  <div class="swim-wrap">
+
+    <!-- Lane: Wallet + Subscription -->
+    <div class="swim-lane lane-alc" style="flex:1.3;">
+      <div class="swim-head">👛 6. Wallet &amp; Payments &amp; 💳 7. Subscription Management</div>
+      <div class="swim-body">
+        <div class="sub-head sub-alc">6. Wallet &amp; Payments</div>
+        <div class="node-box">View Available Wallet Balance</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Recharge via Payment Gateway</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Recharge Status &amp; Transaction Receipt</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Deductions: Reg / Exam / Re-exam / Cert</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Show Amount Payable Before Action</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Insufficient Balance Warning Message</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View &amp; Filter Full Wallet Statement</div>
+
+        <div class="sub-head sub-alc">7. Subscription Management</div>
+        <div class="node-box">View Subscription Plans &amp; Benefits</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Purchase / Renew Subscription</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Active Plan &amp; Expiry Date</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Plan-based Registration Charges</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Purchase &amp; Renewal History</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Expiry Disclaimer &amp; Operations Restriction</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Resume Operations After Renewal</div>
+      </div>
+    </div>
+
+    <!-- Lane: Exam Registration -->
+    <div class="swim-lane lane-alc" style="flex:1.5;">
+      <div class="swim-head">📝 8. Exam Registration &amp; Results</div>
+      <div class="swim-body">
+        <div class="sub-head sub-alc">Exam Registration</div>
+        <div class="node-box">Register Students for Online Exams</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Pay Exam Charge via Wallet (₹300)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Confirm &amp; Pay Modal (shows deduction)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View: Booked / Ongoing / Completed Attempts</div>
+
+        <div class="sub-head sub-alc">Results &amp; Re-exam</div>
+        <div class="node-box">View Marks &amp; Pass / Fail per Student</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Full Attempt History per Student</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Register Failed Students for Re-exam</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Pay Re-exam Charge via Wallet (₹100)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Confirm &amp; Pay Modal (shows deduction)</div>
+      </div>
+    </div>
+
+    <!-- Lane: Cert + Reports -->
+    <div class="swim-lane lane-alc" style="flex:1.3;">
+      <div class="swim-head">🏆 9. Certificate Management &amp; 📈 10. Reports &amp; Notifications</div>
+      <div class="swim-body">
+        <div class="sub-head sub-alc">9. Certificate Management</div>
+        <div class="node-box">View Certificate-Eligible Students</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Request Certificate Issuance</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Pay Certificate Charge via Wallet (₹100)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Confirm &amp; Pay Modal (shows deduction)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Pending / Issued Certificate Status</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Download Issued Certificates</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Request Certificate Corrections</div>
+
+        <div class="sub-head sub-alc">10. Reports &amp; Notifications</div>
+        <div class="node-box">Student &amp; Course Enrolment Reports</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Fee Collection &amp; Outstanding Balance Reports</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Wallet Statements &amp; Subscription History</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Exam Result &amp; Certificate Reports</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Export: CSV / Excel</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Admin Announcements &amp; Reminders Feed</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="fc-footer">Course, ALC &amp; Student Management System · Flowchart · Page 6 of 8 · Confidential</div>
+</div><!-- /p6 -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 7 — STUDENT DASHBOARD (All 8 Modules)
+══════════════════════════════════════════════════════ -->
+<div class="fc-page" id="p7">
+  <div class="pg-title"><span class="pg-num">7</span>Student Dashboard — All 8 Modules</div>
+
+  <div class="swim-wrap">
+
+    <!-- Lane: Overview + Profile + Courses + Fees -->
+    <div class="swim-lane lane-stu" style="flex:1.3;">
+      <div class="swim-head">📊 1. Overview &amp; 📋 2. Profile &amp; 📚 3. Courses &amp; 💵 4. Fees</div>
+      <div class="swim-body">
+        <div class="node-oval" style="font-size:10px;padding:5px 16px;">Student Login</div>
+        <div class="arr-down"></div>
+        <div class="sub-head sub-stu">1. Dashboard Overview</div>
+        <div class="node-box">View Profile &amp; Registration Number</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View ALC &amp; Enrolled Courses</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Fee Payment Status &amp; Balances</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Upcoming Exams &amp; Recent Results</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Certificate Availability &amp; Notices</div>
+
+        <div class="sub-head sub-stu">2. Registration &amp; Profile</div>
+        <div class="node-box">Register via Website or ALC</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Personal Details / Photo / Documents</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Assigned Registration Number</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Update Permitted Fields / Request Corrections</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View ALC Association Status</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Change Password</div>
+
+        <div class="sub-head sub-stu">3. Course Details</div>
+        <div class="node-box">View Enrolled Courses</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Course Duration / Syllabus / Eligibility</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Enrolment &amp; Completion Status</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Course Notices</div>
+
+        <div class="sub-head sub-stu">4. Fees &amp; Receipts</div>
+        <div class="node-box">View Applicable Fees &amp; Outstanding Balances</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Pay Fees to ALC (ALC's Accepted Methods)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Payments Recorded by ALC</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Download Payment Receipts</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Instalment Schedules (if in Scope)</div>
+      </div>
+    </div>
+
+    <!-- Lane: Exam Entry -->
+    <div class="swim-lane lane-stu" style="flex:1.6;">
+      <div class="swim-head">📝 5. Online Exam Entry</div>
+      <div class="swim-body">
+        <div class="sub-head sub-stu">Pre-Exam</div>
+        <div class="node-box">View Assigned Exams / Schedules / Instructions</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Check Eligibility &amp; Booking Status</div>
+        <div class="arr-down"></div>
+        <div class="node-box" style="border-color:#555;background:#fffbeb;">Eligible? → Start Exam Button Enabled</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Enter Full-Screen Exam Mode</div>
+
+        <div class="sub-head sub-stu">During Exam</div>
+        <div class="node-box">View Question (MCQ Format)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Select Answer (Radio Button)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Save Answer</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Navigate: Previous / Next / Skip</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Question Navigator Panel (Answered / Skipped / Unanswered)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Auto-Save Every 30 Seconds (localStorage)</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Remaining Time Countdown</div>
+
+        <div class="sub-head sub-stu">Submission</div>
+        <div class="node-box" style="border-color:#555;background:#fffbeb;">Timer = 00:00:00 → Auto-Submit</div>
+        <div class="arr-down"></div>
+        <div class="node-box" style="border-color:#555;background:#fffbeb;">OR: Student Manual Submit</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Confirm Submit Modal ("X unanswered — submit?")</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Exam Submitted → Result Stored in System</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Wait for Result Publication by Admin</div>
+
+        <div class="sub-head sub-stu">Interrupted Attempt</div>
+        <div class="node-box">System Checks Exam Policy for Resume</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Resume Only if Policy Permits</div>
+      </div>
+    </div>
+
+    <!-- Lane: Results + Certs + Notifications -->
+    <div class="swim-lane lane-stu" style="flex:1.3;">
+      <div class="swim-head">📊 6. Results &amp; 🏆 7. Certificates &amp; 🔔 8. Notifications</div>
+      <div class="swim-body">
+        <div class="sub-head sub-stu">6. Results &amp; Re-exams</div>
+        <div class="node-box">View Marks / Pass-Fail / Attempt History</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Results After Permitted Release</div>
+        <div class="arr-down"></div>
+        <div class="node-box" style="border-color:#555;background:#fffbeb;">PASS → Certificate Eligibility</div>
+        <div class="arr-down"></div>
+        <div class="node-box" style="border-color:#555;background:#fffbeb;">FAIL → Re-exam Eligibility</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Re-exam Eligibility After Failure</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Request Re-exam Registration via ALC</div>
+
+        <div class="sub-head sub-stu">7. Digital Certificates</div>
+        <div class="node-box">View Certificate Eligibility &amp; Issue Status</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Request Certificate via Approved Process</div>
+        <div class="arr-down"></div>
+        <div class="node-box">View Certificate Charge Clearance Status</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Download PDF Certificate</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Request Corrections to Certificate Details</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Verify Certificate via Number / QR Link</div>
+
+        <div class="sub-head sub-stu">8. Notifications</div>
+        <div class="node-box">Exam Schedules &amp; Result Announcements</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Payment &amp; Certificate Updates</div>
+        <div class="arr-down"></div>
+        <div class="node-box">Notices from Admin &amp; Associated ALC</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="fc-footer">Course, ALC &amp; Student Management System · Flowchart · Page 7 of 8 · Confidential</div>
+</div><!-- /p7 -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 8 — MONEY FLOW + ROLE MATRIX
+══════════════════════════════════════════════════════ -->
+<div class="fc-page" id="p8">
+  <div class="pg-title"><span class="pg-num">8</span>Cross-Portal Money &amp; Data Flow + Role-Based Access Matrix</div>
+
+  <!-- Charges Quick Reference -->
+  <div class="charge-row">
+    <div class="cbox cb1"><div class="amt">₹50</div><div class="lbl">Student Registration<br>(Baseline, Subscription-variable)</div></div>
+    <div class="cbox cb2"><div class="amt">₹300</div><div class="lbl">First Exam Attempt<br>(Subject to Final Pricing)</div></div>
+    <div class="cbox cb3"><div class="amt">₹100</div><div class="lbl">Re-exam per Attempt<br>(Subject to Final Pricing)</div></div>
+    <div class="cbox cb4"><div class="amt">₹100</div><div class="lbl">Certificate Issuance<br>(Subject to Final Pricing)</div></div>
+  </div>
+
+  <!-- Money Flow Table -->
+  <table class="flow-tbl" style="margin-bottom:20px;">
+    <thead>
+      <tr>
+        <th style="width:40px;">Step</th>
+        <th>Actor</th>
+        <th>Action</th>
+        <th>System Response</th>
+        <th>Financial Effect</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><span class="chip chip-b">ALC</span></td><td>Recharges wallet via Payment Gateway</td><td>Payment verified → Wallet credited</td><td class="credit">+ Wallet Credited</td></tr>
+      <tr><td>2</td><td><span class="chip chip-b">ALC</span></td><td>Registers a Student &amp; assigns a course</td><td>Charge shown → Confirm → Deducted</td><td class="deduct">− ₹50 (reg charge)</td></tr>
+      <tr><td>3</td><td><span class="chip chip-s">Student</span></td><td>Pays course fee to ALC (offline/online)</td><td>ALC records payment → Receipt generated</td><td>Recorded in Student Fee Ledger (separate)</td></tr>
+      <tr><td>4</td><td><span class="chip chip-b">ALC</span></td><td>Registers Student for first exam</td><td>Exam charge shown → Confirm → Deducted</td><td class="deduct">− ₹300 (first exam)</td></tr>
+      <tr><td>5</td><td><span class="chip chip-s">Student</span></td><td>Takes Online MCQ Exam (Full-Screen)</td><td>Timer → Auto-submit on expire → Result stored</td><td>—</td></tr>
+      <tr><td>6</td><td><span class="chip chip-a">Admin</span></td><td>Publishes exam results</td><td>Pass → cert eligibility; Fail → re-exam eligibility</td><td>—</td></tr>
+      <tr><td>7</td><td><span class="chip chip-b">ALC</span></td><td>Registers Student for Re-exam (if failed)</td><td>Re-exam charge shown → Confirm → Deducted</td><td class="deduct">− ₹100 (re-exam)</td></tr>
+      <tr><td>8</td><td><span class="chip chip-b">ALC</span></td><td>Requests Certificate for eligible student</td><td>Cert charge shown → Confirm → Deducted → PDF generated</td><td class="deduct">− ₹100 (cert)</td></tr>
+      <tr><td>9</td><td><span class="chip chip-s">Student</span></td><td>Downloads Certificate PDF + QR</td><td>PDF served with QR code / verification link</td><td>—</td></tr>
+      <tr><td>10</td><td><span class="chip chip-sys">System</span></td><td>ALC subscription expires</td><td>All ops blocked → Expiry banner → Renewal forced</td><td>ALC must renew to unblock operations</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Role Matrix -->
+  <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:#1e3a5f;">Role-Based Access Matrix</div>
+  <table class="role-tbl">
+    <thead>
+      <tr>
+        <th style="background:#0f172a;color:#fff;text-align:left;">Feature / Action</th>
+        <th style="background:#1e3a5f;color:#93c5fd;">Admin</th>
+        <th style="background:#14532d;color:#86efac;">ALC</th>
+        <th style="background:#831843;color:#fce7f3;">Student</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>CMS Management</td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>Add / Manage ALC</td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>Create / Edit Courses</td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>Add Students</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>Self Registration</td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td></tr>
+      <tr><td>Collect Student Fees</td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>Manage ALC Wallet</td><td><span class="yes">✓</span></td><td><span class="yes">✓ (own)</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>Create Exams / Question Bank</td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>Register Students for Exams</td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>Take Exams</td><td><span class="no">✗</span></td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td></tr>
+      <tr><td>Issue / Create Certificates</td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>Request Certificates</td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+      <tr><td>Download Certificates</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+      <tr><td>View All Reports</td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>View Own Reports</td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+      <tr><td>Manage Subscriptions</td><td><span class="yes">✓</span></td><td><span class="yes">✓ (purchase)</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>System Settings</td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
+      <tr><td>Publish Notices</td><td><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="no">✗</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="fc-footer">Course, ALC &amp; Student Management System · Flowchart · Page 8 of 8 · Confidential</div>
+</div><!-- /p8 -->
+
+</div><!-- /pages-wrap -->
+
+<script>
+/* ══════════════════════════════════════════════════════
+   1. LENIS SMOOTH SCROLL INITIALIZATION
+══════════════════════════════════════════════════════ */
+let lenis = null;
+try {
+  lenis = new Lenis({
+    duration: 1.1,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    orientation: 'vertical',
+    gestureOrientation: 'vertical',
+    smoothWheel: true,
+    wheelMultiplier: 0.95,
+    touchMultiplier: 1.8,
+    infinite: false
+  });
+
+  // Sync Lenis with GSAP ScrollTrigger
+  lenis.on('scroll', () => {
+    ScrollTrigger.update();
+  });
+
+  gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+  });
+  gsap.ticker.lagSmoothing(0);
+} catch (err) {
+  console.warn('Lenis could not start; standard scrolling active', err);
+}
+
+/* ══════════════════════════════════════════════════════
+   2. SCROLL PROGRESS BAR & TOOLBAR SHADOW
+══════════════════════════════════════════════════════ */
+function onPageScroll() {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const scrolled = window.scrollY;
+  const progress = docH > 0 ? (scrolled / docH) * 100 : 0;
+
+  const bar = document.getElementById('readProgress');
+  if (bar) bar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+
+  const toolbar = document.querySelector('.toolbar');
+  if (toolbar) {
+    if (scrolled > 20) {
+      toolbar.classList.add('scrolled');
+    } else {
+      toolbar.classList.remove('scrolled');
+    }
+  }
+}
+window.addEventListener('scroll', onPageScroll, { passive: true });
+
+/* ══════════════════════════════════════════════════════
+   3. QUICK NAV DOTS (SMOOTH JUMP & ACTIVE TRACKING)
+══════════════════════════════════════════════════════ */
+document.querySelectorAll('.page-nav a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const targetId = link.getAttribute('href');
+    const target = document.querySelector(targetId);
+    if (!target) return;
+
+    if (lenis) {
+      lenis.scrollTo(target, { offset: -65, duration: 1.1 });
+    } else {
+      const topPos = target.getBoundingClientRect().top + window.pageYOffset - 65;
+      window.scrollTo({ top: topPos, behavior: 'smooth' });
+    }
+  });
+});
+
+function setActiveNav(pageId) {
+  document.querySelectorAll('.page-nav a').forEach(a => {
+    if (a.getAttribute('data-page') === pageId) {
+      a.classList.add('active');
+    } else {
+      a.classList.remove('active');
+    }
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   4. GSAP ENTRANCE & SCROLL ANIMATIONS
+══════════════════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Animate pages on scroll
+  document.querySelectorAll('.fc-page').forEach((page, idx) => {
+    // Reveal page container smoothly
+    gsap.fromTo(page,
+      { opacity: 0.35, y: 35 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: page,
+          start: 'top 85%',
+          end: 'top 20%',
+          toggleActions: 'play none none none',
+          onEnter: () => setActiveNav(page.id),
+          onEnterBack: () => setActiveNav(page.id)
+        }
+      }
+    );
+
+    // Stagger reveal internal swimlanes or sections
+    const lanes = page.querySelectorAll('.swim-lane, .cover-wrap, .flow-tbl, .charge-row');
+    if (lanes.length > 0) {
+      gsap.fromTo(lanes,
+        { opacity: 0.55, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.08,
+          duration: 0.55,
+          ease: 'power1.out',
+          scrollTrigger: {
+            trigger: page,
+            start: 'top 75%',
+            toggleActions: 'play none none none'
+          }
+        }
+      );
+    }
+  });
+
+  ScrollTrigger.refresh();
+});
+
+/* ══════════════════════════════════════════════════════
+   5. PRINT PREPARATION
+══════════════════════════════════════════════════════ */
+function prepareAndPrint() {
+  if (lenis) lenis.stop();
+  if (typeof gsap !== 'undefined') {
+    gsap.set('.fc-page, .swim-lane, .node-box, .cover-wrap', { clearProps: 'all' });
+  }
+  window.print();
+  if (lenis) lenis.start();
+}
+
+/* ══════════════════════════════════════════════════════
+   6. HIGH-RES PDF EXPORT (jsPDF + html2canvas)
+══════════════════════════════════════════════════════ */
+async function exportPDF() {
+  const btn = document.querySelector('.btn-pdf');
+  const oldText = btn.textContent;
+  btn.textContent = '⏳ Rendering PDF...';
+  btn.disabled = true;
+
+  if (lenis) lenis.stop();
+  if (typeof gsap !== 'undefined') {
+    gsap.set('.fc-page, .swim-lane, .node-box, .cover-wrap', { clearProps: 'all' });
+  }
+
+  const toolbar = document.querySelector('.toolbar');
+  const pageNav = document.querySelector('.page-nav');
+  const readProgress = document.getElementById('readProgress');
+
+  if (toolbar) toolbar.style.display = 'none';
+  if (pageNav) pageNav.style.display = 'none';
+  if (readProgress) readProgress.style.display = 'none';
+
+  try {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a3' });
+    const pages = document.querySelectorAll('.fc-page');
+
+    for (let i = 0; i < pages.length; i++) {
+      const pg = pages[i];
+      btn.textContent = `⏳ Rendering Page ${i + 1} of ${pages.length}...`;
+
+      const canvas = await html2canvas(pg, {
+        scale: 1.6,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        scrollX: 0,
+        scrollY: 0,
+        windowWidth: pg.scrollWidth,
+        windowHeight: pg.scrollHeight
+      });
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.94);
+      const pdfW = pdf.internal.pageSize.getWidth();
+      const pdfH = pdf.internal.pageSize.getHeight();
+      const ratio = Math.min(pdfW / canvas.width, pdfH / canvas.height);
+      const imgW = canvas.width * ratio;
+      const imgH = canvas.height * ratio;
+      const xOff = (pdfW - imgW) / 2;
+      const yOff = (pdfH - imgH) / 2;
+
+      if (i > 0) pdf.addPage('a3', 'landscape');
+      pdf.addImage(imgData, 'JPEG', xOff, yOff, imgW, imgH);
+    }
+
+    pdf.save('Course_ALC_Student_System_Flowchart.pdf');
+  } catch(e) {
+    alert('PDF export encountered an issue: ' + e.message + '\n\nTip: You can use the "Print / PDF" button (Ctrl+P -> Save as PDF).');
+  } finally {
+    if (toolbar) toolbar.style.display = '';
+    if (pageNav) pageNav.style.display = '';
+    if (readProgress) readProgress.style.display = '';
+    if (lenis) lenis.start();
+
+    btn.textContent = oldText;
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
