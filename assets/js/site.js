@@ -32,16 +32,6 @@
       ]
     },
     {
-      href: 'student-register.html', label: 'Student Zone', page: 'student', match: ['student-register', 'student-login'],
-      children: [
-        { href: 'student-register.html', label: 'Online Registration' },
-        { href: 'student-login.html', label: 'Student Login' },
-        { href: 'student/index.html', label: 'Student Dashboard' },
-        { href: 'contact.html#verify', label: 'Certificate Verification' },
-        { href: 'index.html#how', label: 'Exam & Certification Flow' }
-      ]
-    },
-    {
       href: 'alc.html', label: 'ALCs', page: 'alc', match: ['alc'],
       children: [
         { href: 'alc.html', label: 'Find Nearest Centre' },
