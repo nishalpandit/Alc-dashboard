@@ -10,15 +10,61 @@
   var page = document.body.getAttribute('data-page') || 'home';
 
   var NAV_LINKS = [
-    ['index.html', 'Home', 'home'],
-    ['about.html', 'About', 'about'],
-    ['courses.html', 'Courses', 'courses'],
-    ['alc.html', 'ALCs', 'alc'],
-    ['gallery.html', 'Gallery', 'gallery'],
-    ['blog.html', 'Blog', 'blog'],
-    ['faq.html', 'FAQ', 'faq'],
-    ['contact.html', 'Contact', 'contact']
+    { href: 'index.html', label: 'Home', page: 'home' },
+    {
+      href: 'about.html', label: 'About Us', page: 'about', match: ['about', 'blog', 'blog-detail'],
+      children: [
+        { href: 'about.html', label: 'About Our Institute' },
+        { href: 'index.html#aboutTechnian', label: 'Our Story & Vision' },
+        { href: 'index.html#whyTechnian', label: 'Why Choose TECHNIAN' },
+        { href: 'blog.html', label: 'Blog & Notices' }
+      ]
+    },
+    {
+      href: 'courses.html', label: 'Courses', page: 'courses', match: ['courses', 'course-detail'],
+      children: [
+        { href: 'courses.html', label: 'All Courses (18+)' },
+        { href: 'course-detail.html?id=crs-01', label: 'Web Development & Coding' },
+        { href: 'course-detail.html?id=crs-09', label: 'Power BI & Advanced Excel' },
+        { href: 'course-detail.html?id=crs-11', label: 'DCA & ADCA Diplomas' },
+        { href: 'course-detail.html?id=crs-03', label: 'Tally Prime with GST' },
+        { href: 'course-detail.html?id=crs-13', label: 'Digital Marketing & Design' }
+      ]
+    },
+    {
+      href: 'student-register.html', label: 'Student Zone', page: 'student', match: ['student-register', 'student-login'],
+      children: [
+        { href: 'student-register.html', label: 'Online Registration' },
+        { href: 'student-login.html', label: 'Student Login' },
+        { href: 'student/index.html', label: 'Student Dashboard' },
+        { href: 'contact.html#verify', label: 'Certificate Verification' },
+        { href: 'index.html#how', label: 'Exam & Certification Flow' }
+      ]
+    },
+    {
+      href: 'alc.html', label: 'ALCs', page: 'alc', match: ['alc'],
+      children: [
+        { href: 'alc.html', label: 'Find Nearest Centre' },
+        { href: 'alc.html#apply', label: 'Apply as ALC' },
+        { href: 'alc/index.html', label: 'ALC Login / Dashboard' }
+      ]
+    },
+    { href: 'free-demo.html', label: 'Free Demo', page: 'free-demo' },
+    {
+      href: 'gallery.html', label: 'Gallery', page: 'gallery', match: ['gallery'],
+      children: [
+        { href: 'gallery.html', label: 'Photo & Lab Gallery' },
+        { href: 'index.html#testimonials', label: 'Student Testimonials' },
+        { href: 'blog.html', label: 'Workshops & Updates' }
+      ]
+    },
+    { href: 'contact.html', label: 'Contact', page: 'contact' }
   ];
+
+  function isNavActive(item) {
+    if (page === item.page) return true;
+    return Array.isArray(item.match) && item.match.indexOf(page) !== -1;
+  }
 
   function link(href) { return ROOT + href; }
 
@@ -28,8 +74,19 @@
     if (!host) return;
     var dark = host.getAttribute('data-dark') !== 'false';
     var onLight = host.classList.contains('on-light');
+    var chevSvg = '<svg class="nav-chev" width="10" height="6" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var links = NAV_LINKS.map(function (n) {
-      return '<a class="nav-link' + (page === n[2] ? ' active' : '') + '" href="' + link(n[0]) + '">' + n[1] + '</a>';
+      var activeCls = isNavActive(n) ? ' active' : '';
+      if (!n.children || !n.children.length) {
+        return '<a class="nav-link' + activeCls + '" href="' + link(n.href) + '">' + n.label + '</a>';
+      }
+      var subHtml = n.children.map(function (c) {
+        return '<a class="nav-dd-link" href="' + link(c.href) + '" role="menuitem">' + c.label + '</a>';
+      }).join('');
+      return '<div class="nav-item-dd">' +
+        '<a class="nav-link has-dd' + activeCls + '" href="' + link(n.href) + '" aria-haspopup="true" aria-expanded="false">' + n.label + chevSvg + '</a>' +
+        '<div class="nav-dd-panel" role="menu"><div class="nav-dd-card">' + subHtml + '</div></div>' +
+      '</div>';
     }).join('');
     host.className = 'site-header' + (dark ? ' on-dark' : '') + (onLight ? ' on-light' : '');
     host.innerHTML =
@@ -82,7 +139,17 @@
     drawer.className = 'mobile-drawer';
     drawer.id = 'mobileDrawer';
     drawer.innerHTML = NAV_LINKS.map(function (n) {
-      return '<a class="dr-link' + (page === n[2] ? ' active' : '') + '" href="' + link(n[0]) + '">' + n[1] + '</a>';
+      var activeCls = isNavActive(n) ? ' active' : '';
+      if (!n.children || !n.children.length) {
+        return '<a class="dr-link' + activeCls + '" href="' + link(n.href) + '">' + n.label + '</a>';
+      }
+      var subs = n.children.map(function (c) {
+        return '<a class="dr-sub-link" href="' + link(c.href) + '">' + c.label + '</a>';
+      }).join('');
+      return '<div class="dr-group">' +
+        '<button type="button" class="dr-toggle' + activeCls + '" aria-expanded="false"><span>' + n.label + '</span><i class="fas fa-chevron-down"></i></button>' +
+        '<div class="dr-sub">' + subs + '</div>' +
+      '</div>';
     }).join('') +
       '<div class="dr-actions"><a class="btn btn-accent" href="' + link('student-register.html') + '" style="flex:1">Enrol Now</a><button class="btn btn-light" id="drLogin">Login</button></div>' +
       '<div class="dr-portals" style="display:none;margin-top:12px">' +
@@ -91,6 +158,13 @@
         '<a class="dr-link" href="' + link('admin/index.html') + '">⚙ Admin Console</a>' +
       '</div>';
     host.appendChild(drawer);
+    drawer.querySelectorAll('.dr-toggle').forEach(function (t) {
+      t.addEventListener('click', function () {
+        var grp = t.closest('.dr-group');
+        var isOpen = grp.classList.toggle('open');
+        t.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    });
     var burger = document.getElementById('navBurger');
     burger.addEventListener('click', function () {
       var open = drawer.classList.toggle('open');
@@ -123,10 +197,10 @@
         '</div>' +
         '<div><h6>Explore</h6><ul class="footer-links">' +
           '<li><a href="' + link('courses.html') + '">All Courses</a></li>' +
+          '<li><a href="' + link('free-demo.html') + '">Free Demo</a></li>' +
           '<li><a href="' + link('alc.html') + '">Our Centres</a></li>' +
           '<li><a href="' + link('gallery.html') + '">Gallery</a></li>' +
           '<li><a href="' + link('blog.html') + '">Blog &amp; Notices</a></li>' +
-          '<li><a href="' + link('faq.html') + '">FAQs</a></li>' +
         '</ul></div>' +
         '<div><h6>Get Started</h6><ul class="footer-links">' +
           '<li><a href="' + link('student-register.html') + '">Student Registration</a></li>' +
@@ -487,9 +561,9 @@
         return '<div class="stat-item"><div class="num"><span data-counter="' + x[1] + '">0</span><sup>' + x[2] + '</sup></div><div class="lbl">' + x[3] + '</div></div>';
       }).join('');
     }
-    /* featured courses */
+    /* all courses on landing page */
     var featured = document.querySelector('#featuredCourses');
-    if (featured) featured.innerHTML = CM.get.courses().slice(0, 6).map(courseCard).join('');
+    if (featured) featured.innerHTML = CM.get.courses().map(courseCard).join('');
     /* ticker */
     var ticker = document.querySelector('#noticeTicker');
     if (ticker) {
@@ -727,53 +801,6 @@
     }
   }
 
-  /* ---------------- FAQ ---------------- */
-  function initFaq() {
-    var host = document.querySelector('#faqList');
-    if (!host) return;
-    var faqs = CM.get.faqs();
-    var cats = Array.from(new Set(faqs.map(function (f) { return f.cat; })));
-    var search = document.querySelector('#faqSearch');
-    var catRow = document.querySelector('#faqCats');
-    var activeCat = 'All';
-    function render(q) {
-      q = (q || '').toLowerCase();
-      var filtered = faqs.filter(function (f) {
-        var okCat = activeCat === 'All' || f.cat === activeCat;
-        var okQ = !q || (f.q + ' ' + f.a).toLowerCase().indexOf(q) > -1;
-        return okCat && okQ;
-      });
-      var noRes = document.querySelector('#faqNoResult');
-      if (noRes) noRes.style.display = filtered.length ? 'none' : 'block';
-      var html = '';
-      cats.forEach(function (cat) {
-        var group = filtered.filter(function (f) { return f.cat === cat; });
-        if (!group.length) return;
-        html += '<div class="faq-group"><h3>' + cat + ' <span class="cnt">' + group.length + '</span></h3>' +
-          group.map(function (f) {
-            return '<div class="ac-item" data-single><div class="ac-head">' + CM.esc(f.q) + '</div>' +
-              '<div class="ac-body"><div class="ac-body-inner">' + CM.esc(f.a) + '</div></div></div>';
-          }).join('') + '</div>';
-      });
-      host.innerHTML = html;
-      initAccordions(host);
-    }
-    if (catRow) {
-      catRow.innerHTML = ['All'].concat(cats).map(function (c, i) {
-        return '<button class="filter-pill' + (i === 0 ? ' active' : '') + '" data-cat="' + CM.esc(c) + '">' + CM.esc(c) + '</button>';
-      }).join('');
-      catRow.addEventListener('click', function (e) {
-        var b = e.target.closest('.filter-pill'); if (!b) return;
-        catRow.querySelectorAll('.filter-pill').forEach(function (x) { x.classList.remove('active'); });
-        b.classList.add('active');
-        activeCat = b.getAttribute('data-cat');
-        render(search ? search.value : '');
-      });
-    }
-    if (search) search.addEventListener('input', CM.debounce(function () { render(search.value); }, 200));
-    render('');
-  }
-
   /* ---------------- Contact / register / enquiry forms ---------------- */
   function initForms() {
     /* contact */
@@ -975,23 +1002,168 @@
     }
   }
 
+  /* ---------------- Free Demo: Shared helpers, Pop Box & Side Panel ---------------- */
+  function getOrgContacts() {
+    var org = (CM.DB() && CM.DB().org) || {};
+    var rawPhone = (org.callPhone || org.altPhone || '+919835011223').replace(/[^\d+]/g, '');
+    var waNum = (org.whatsapp || rawPhone).replace(/\D/g, '');
+    if (waNum.length === 10) waNum = '91' + waNum;
+    var waMsg = encodeURIComponent('Hello TECHNIAN Academy! I would like to book a Free Demo class and get course details.');
+    return {
+      telHref: 'tel:' + rawPhone,
+      waHref: 'https://wa.me/' + waNum + '?text=' + waMsg
+    };
+  }
+
+  function demoCourseOptionsHtml(selected) {
+    return '<option value="">Select Course</option>' +
+      CM.get.courses().map(function (c) {
+        return '<option value="' + CM.esc(c.name) + '"' + (selected === c.name || selected === c.id ? ' selected' : '') + '>' +
+          CM.esc(c.name) + ' (' + CM.esc(c.duration) + ')</option>';
+      }).join('');
+  }
+
+  function wireDemoForm(form, onSuccess) {
+    if (!form || form.dataset.wired) return;
+    form.dataset.wired = '1';
+    var sel = form.querySelector('[name="course"]');
+    if (sel) sel.innerHTML = demoCourseOptionsHtml(CM.qs('course'));
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = CM.validate(form, {
+        name: { required: true, min: 2, label: 'your full name' },
+        email: { required: true, email: true, label: 'your email address' },
+        phone: { required: true, phone: true, label: 'your 10-digit mobile number' },
+        course: { required: true, label: 'a course' }
+      });
+      if (!ok) { CM.toast('Please fix the highlighted fields.', 'error'); return; }
+      var name = form.querySelector('[name="name"]').value.trim();
+      var email = form.querySelector('[name="email"]').value.trim();
+      var phone = form.querySelector('[name="phone"]').value.trim();
+      var course = form.querySelector('[name="course"]').value;
+      var timingEl = form.querySelector('[name="timing"]');
+      var timing = timingEl ? timingEl.value : '';
+      var notesEl = form.querySelector('[name="notes"]');
+      var notes = notesEl ? notesEl.value.trim() : '';
+      var msg = 'Free Demo Request for ' + course + ' | Mobile: ' + phone +
+        (timing ? ' | Preferred Batch: ' + timing : '') +
+        (notes ? ' | Note: ' + notes : '');
+      CM.addEnquiry({
+        name: name,
+        email: email,
+        phone: phone,
+        course: course,
+        subject: 'Free Demo — ' + course,
+        message: msg
+      });
+      form.reset();
+      CM.toast('Free Demo booked! Our counsellor will call you within minutes.', 'success');
+      if (typeof onSuccess === 'function') onSuccess({ name: name, course: course, phone: phone });
+    });
+  }
+
+  function openDemoModal() {
+    if (document.querySelector('.demo-pop-backdrop')) return;
+    var contacts = getOrgContacts();
+    var m = CM.modal({
+      title: '',
+      className: 'demo-pop-backdrop',
+      size: 'sm',
+      footer: null,
+      body:
+        '<div class="demo-pop-card">' +
+          '<div class="demo-pop-head">' +
+            '<button type="button" class="demo-pop-close" data-close aria-label="Close popup">&times;</button>' +
+            '<div class="demo-pop-crest"><i class="fas fa-graduation-cap"></i></div>' +
+            '<h3>Book Your Free Demo</h3>' +
+            '<p>Fill this in and we\u2019ll call you within minutes</p>' +
+          '</div>' +
+          '<div class="demo-pop-body">' +
+            '<form id="demoPopupForm" novalidate>' +
+              '<div class="demo-input-group"><span class="di-ic"><i class="fas fa-user"></i></span><input type="text" class="form-control" name="name" placeholder="Your Name" aria-label="Your Name"></div>' +
+              '<div class="demo-input-group"><span class="di-ic"><i class="fas fa-envelope"></i></span><input type="email" class="form-control" name="email" placeholder="Email Address" aria-label="Email Address"></div>' +
+              '<div class="demo-input-group"><span class="di-ic"><i class="fas fa-phone"></i></span><input type="tel" class="form-control" name="phone" inputmode="numeric" placeholder="Mobile Number" aria-label="Mobile Number"></div>' +
+              '<div class="demo-input-group"><span class="di-ic"><i class="fas fa-book-open"></i></span><select class="form-select" name="course" aria-label="Select Course"></select></div>' +
+              '<button type="submit" class="btn-demo-submit"><i class="fas fa-paper-plane"></i> Request Free Demo</button>' +
+            '</form>' +
+            '<div class="demo-pop-divider"><span>or reach us directly</span></div>' +
+            '<div class="demo-direct-row">' +
+              '<a class="btn-demo-call" href="' + contacts.telHref + '"><i class="fas fa-phone"></i> Call</a>' +
+              '<a class="btn-demo-wa" href="' + contacts.waHref + '" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+    });
+    var form = m.el.querySelector('#demoPopupForm');
+    wireDemoForm(form, function () { m.close(); });
+  }
+
+  function buildSidePanel() {
+    if (document.getElementById('sideActionDock')) return;
+    var contacts = getOrgContacts();
+    var dock = document.createElement('aside');
+    dock.id = 'sideActionDock';
+    dock.className = 'side-action-dock';
+    dock.setAttribute('aria-label', 'Quick contact and demo actions');
+    dock.innerHTML =
+      '<a class="sad-btn sad-wa" href="' + contacts.waHref + '" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">' +
+        '<i class="fab fa-whatsapp"></i><span class="sad-label">WhatsApp</span>' +
+      '</a>' +
+      '<a class="sad-btn sad-call" href="' + contacts.telHref + '" aria-label="Call TECHNIAN">' +
+        '<i class="fas fa-phone-alt"></i><span class="sad-label">Call Us</span>' +
+      '</a>' +
+      '<a class="sad-btn sad-demo" href="' + link('free-demo.html') + '" aria-label="Book Free Demo">' +
+        '<i class="fas fa-graduation-cap"></i><span class="sad-label">Free Demo</span>' +
+      '</a>';
+    document.body.appendChild(dock);
+  }
+
+  function initFreeDemo() {
+    var form = document.querySelector('#freeDemoPageForm');
+    if (!form) return;
+    var contacts = getOrgContacts();
+    document.querySelectorAll('[data-demo-call]').forEach(function (a) { a.setAttribute('href', contacts.telHref); });
+    document.querySelectorAll('[data-demo-wa]').forEach(function (a) { a.setAttribute('href', contacts.waHref); });
+    wireDemoForm(form, function (info) {
+      var box = document.querySelector('#freeDemoSuccess');
+      if (box) {
+        var refEl = box.querySelector('[data-demo-ref]');
+        if (refEl) refEl.textContent = 'DEMO-' + Math.floor(100000 + Math.random() * 899999);
+        var courseEl = box.querySelector('[data-demo-course]');
+        if (courseEl) courseEl.textContent = info.course;
+        box.style.display = 'flex';
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+
   /* ---------------- init ---------------- */
   function boot() {
     buildHeader();
     buildFooter();
-    if (page === 'home') initHome();
+    buildSidePanel();
+    if (page === 'home') {
+      initHome();
+      setTimeout(openDemoModal, 1200);
+    }
     if (page === 'courses') initCourses();
     if (page === 'course-detail') initCourseDetail();
+    if (page === 'free-demo') initFreeDemo();
     if (page === 'gallery') initGallery();
     if (page === 'blog') initBlog();
     if (page === 'blog-detail') initBlogDetail();
-    if (page === 'faq') initFaq();
     initForms();
     initStudentLogin();
     initAccordions(document);
     initSwipers();
     initLightbox();
     animate();
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-open-demo]')) {
+        e.preventDefault();
+        openDemoModal();
+      }
+    });
     /* ALC directory on alc.html */
     var dir = document.querySelector('#alcDirectory');
     if (dir) {
@@ -1024,5 +1196,5 @@
   else boot();
 
   /* expose small helpers for inline page scripts */
-  window.CM_SITE = { courseCard: courseCard, blogCard: blogCard, openAccordion: openAccordion, initAccordions: initAccordions };
+  window.CM_SITE = { courseCard: courseCard, blogCard: blogCard, openAccordion: openAccordion, initAccordions: initAccordions, openDemoModal: openDemoModal };
 })();

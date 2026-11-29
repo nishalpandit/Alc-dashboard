@@ -29,7 +29,9 @@
     { id: 'cat-02', name: 'Accounting' },
     { id: 'cat-03', name: 'Office Skills' },
     { id: 'cat-04', name: 'Creative & Design' },
-    { id: 'cat-05', name: 'Soft Skills' }
+    { id: 'cat-05', name: 'Soft Skills' },
+    { id: 'cat-06', name: 'Programming' },
+    { id: 'cat-07', name: 'Digital Marketing' }
   ];
 
   const courses = [
@@ -137,6 +139,131 @@
       ],
       outcomes: ['Operate a computer confidently', 'Use email and the internet safely', 'Access digital government services', 'Type at a working speed'],
       seats: 50, enrolled: 264
+    },
+    {
+      id: 'crs-09', code: 'PBI-201', name: 'Power BI & Business Analytics', cat: 'IT & Software', level: 'Intermediate',
+      duration: '3 months', hours: 90, eligibility: '12th Pass', fee: 10500, regCharge: 50, cover: 'assets/img/course-excel.jpg',
+      tagline: 'Transform raw business data into interactive Power BI dashboards and DAX reports.',
+      desc: 'Master Power Query, data modelling, DAX formulas and interactive executive dashboards using real industry datasets for analyst roles.',
+      syllabus: [
+        { title: 'Module 1 · Data Preparation', items: ['Connecting Excel, CSV & SQL sources', 'Power Query transformations & cleaning', 'Star schema data modelling'] },
+        { title: 'Module 2 · DAX & Visuals', items: ['Calculated columns vs measures', 'Time-intelligence DAX functions', 'Interactive slicers, drill-through & KPI cards'] },
+        { title: 'Module 3 · Publishing & Portfolio', items: ['Power BI Service & scheduled refresh', 'Row-level security basics', 'End-to-end sales & HR analytics project'] }
+      ],
+      outcomes: ['Clean & model multi-table datasets', 'Write DAX measures confidently', 'Build interactive executive dashboards', 'Prepare for MIS & BI Analyst roles'],
+      seats: 30, enrolled: 84
+    },
+    {
+      id: 'crs-10', code: 'DCA-101', name: 'DCA (Diploma in Computer Applications)', cat: 'Office Skills', level: 'Beginner',
+      duration: '6 months', hours: 180, eligibility: '10th Pass', fee: 7500, regCharge: 50, cover: 'assets/img/course-office.jpg',
+      tagline: 'Complete 6-month foundation diploma covering MS Office, internet and computer fundamentals.',
+      desc: 'Job-oriented Diploma in Computer Applications covering Windows, MS Word, Excel, PowerPoint, database basics and digital office workflows.',
+      syllabus: [
+        { title: 'Module 1 · Fundamentals & OS', items: ['Computer architecture & Windows management', 'Typing mastery (English & Hindi intro)', 'File systems & digital safety'] },
+        { title: 'Module 2 · Office Productivity', items: ['MS Word mail merge & documentation', 'MS Excel formulas, charts & formatting', 'MS PowerPoint business presentations'] },
+        { title: 'Module 3 · Internet & Database', items: ['MS Access database tables & queries', 'Email etiquette, cloud drive & e-Governance', 'Practical project & assessment'] }
+      ],
+      outcomes: ['Manage office documentation independently', 'Build formula-driven spreadsheets', 'Handle internet & cloud workflows', 'Qualify for clerical & data entry jobs'],
+      seats: 45, enrolled: 192
+    },
+    {
+      id: 'crs-11', code: 'ADCA-201', name: 'ADCA (Advance Diploma in Computer Applications)', cat: 'IT & Software', level: 'Beginner → Intermediate',
+      duration: '12 months', hours: 360, eligibility: '10th / 12th Pass', fee: 14500, regCharge: 50, cover: 'assets/img/course-basic.jpg',
+      tagline: 'Comprehensive 1-year career diploma spanning Office, Tally Prime, DTP and Web basics.',
+      desc: 'Our flagship 12-month Advance Diploma combining MS Office, Tally Prime with GST, Photoshop, CorelDRAW, HTML/CSS and Internet skills.',
+      syllabus: [
+        { title: 'Module 1 · Office & IT Foundations', items: ['Computer fundamentals & Windows', 'Complete MS Office (Word, Excel, PowerPoint, Access)', 'Internet, email & online services'] },
+        { title: 'Module 2 · Accounting & Design', items: ['Tally Prime accounting, inventory & GST', 'Adobe Photoshop image editing', 'CorelDRAW vector graphics'] },
+        { title: 'Module 3 · Web & Capstone', items: ['HTML5 & CSS3 page design', 'Cyber hygiene & troubleshooting basics', 'Final portfolio & viva'] }
+      ],
+      outcomes: ['Work across office, accounting & design tools', 'File GST-ready entries in Tally Prime', 'Design print & web creatives', 'Build a multi-skill resume for hiring teams'],
+      seats: 40, enrolled: 215
+    },
+    {
+      id: 'crs-12', code: 'GRD-201', name: 'Graphic Designing', cat: 'Creative & Design', level: 'Beginner → Intermediate',
+      duration: '4 months', hours: 120, eligibility: '10th Pass', fee: 13000, regCharge: 50, cover: 'assets/img/course-dtp.jpg',
+      tagline: 'Create brand identities, social media campaigns and print designs with industry tools.',
+      desc: 'Hands-on Graphic Designing training covering visual hierarchy, typography, Adobe Photoshop, Illustrator and CorelDRAW with live client briefs.',
+      syllabus: [
+        { title: 'Module 1 · Design Principles & Photoshop', items: ['Colour theory & typography', 'Photo retouching, masking & compositing', 'Social media banners & ad creatives'] },
+        { title: 'Module 2 · Vector & Brand Identity', items: ['Illustrator & CorelDRAW mastery', 'Logo design & brand guidelines', 'Packaging, brochures & print-ready exports'] },
+        { title: 'Module 3 · Portfolio Showcase', items: ['Mock client campaigns', 'Freelance & agency workflow', 'Behance-ready design portfolio'] }
+      ],
+      outcomes: ['Design logos & brand kits', 'Create high-converting social media graphics', 'Prepare print-ready CMYK artwork', 'Launch a freelance or studio career'],
+      seats: 25, enrolled: 78
+    },
+    {
+      id: 'crs-13', code: 'DGM-201', name: 'Digital Marketing & SEO', cat: 'Digital Marketing', level: 'Beginner → Intermediate',
+      duration: '4 months', hours: 120, eligibility: '12th Pass', fee: 14000, regCharge: 50, cover: 'assets/img/gallery-workshop.jpg',
+      tagline: 'Master SEO, Google Ads, Meta Ads, content strategy and analytics on live campaigns.',
+      desc: 'Practical Digital Marketing curriculum designed for aspiring marketers, freelancers and business owners covering organic growth and paid performance ads.',
+      syllabus: [
+        { title: 'Module 1 · SEO & Website Strategy', items: ['WordPress website setup', 'On-page, off-page & technical SEO', 'Google Search Console & keyword research'] },
+        { title: 'Module 2 · Paid Ads & Social Media', items: ['Meta Ads Manager (Facebook & Instagram)', 'Google Search & Display campaigns', 'Social media calendar & copywriting'] },
+        { title: 'Module 3 · Analytics & Career Prep', items: ['Google Analytics 4 reporting', 'Lead generation funnels & WhatsApp marketing', 'Live campaign capstone project'] }
+      ],
+      outcomes: ['Rank websites on Google Search', 'Run ROI-focused Meta & Google Ads', 'Measure traffic with GA4', 'Work as an SEO or Digital Marketing Executive'],
+      seats: 30, enrolled: 94
+    },
+    {
+      id: 'crs-14', code: 'PRG-101', name: 'C Programming', cat: 'Programming', level: 'Beginner',
+      duration: '2 months', hours: 60, eligibility: '10th Pass', fee: 5500, regCharge: 50, cover: 'assets/img/course-webdev.jpg',
+      tagline: 'Build rock-solid programming logic with variables, loops, pointers and data structures.',
+      desc: 'Ideal first programming language for school/college students and beginners aiming to build strong algorithmic thinking.',
+      syllabus: [
+        { title: 'Module 1 · Core Syntax & Logic', items: ['Flowcharts, variables & data types', 'Operators, conditionals & loops', 'Functions & recursion'] },
+        { title: 'Module 2 · Memory & Structures', items: ['Arrays, strings & matrices', 'Pointers & dynamic memory', 'Structures, unions & file handling'] }
+      ],
+      outcomes: ['Write structured C programs', 'Understand memory & pointers clearly', 'Solve logic-building lab exercises', 'Prepare for BCA/B.Tech & coding tests'],
+      seats: 35, enrolled: 108
+    },
+    {
+      id: 'crs-15', code: 'PRG-102', name: 'C++ Programming', cat: 'Programming', level: 'Beginner → Intermediate',
+      duration: '2 months', hours: 65, eligibility: 'Basic C / 10th Pass', fee: 6000, regCharge: 50, cover: 'assets/img/course-webdev.jpg',
+      tagline: 'Learn Object-Oriented Programming (OOP) and STL problem-solving in modern C++.',
+      desc: 'Structured C++ course bridging procedural code to Object-Oriented Programming, classes, inheritance, polymorphism and Standard Template Library.',
+      syllabus: [
+        { title: 'Module 1 · OOP Foundations', items: ['Classes, objects & constructors', 'Encapsulation & operator overloading', 'Inheritance & polymorphism'] },
+        { title: 'Module 2 · Templates & STL', items: ['Templates & exception handling', 'Vectors, maps, sets & sorting', 'DSA problem-solving practice'] }
+      ],
+      outcomes: ['Design clean OOP classes', 'Use C++ STL containers efficiently', 'Crack college practicals & coding rounds', 'Transition smoothly to DSA'],
+      seats: 35, enrolled: 86
+    },
+    {
+      id: 'crs-16', code: 'PRG-201', name: 'Java Programming', cat: 'Programming', level: 'Intermediate',
+      duration: '3 months', hours: 100, eligibility: '12th Pass / Basic Coding', fee: 9500, regCharge: 50, cover: 'assets/img/course-webdev.jpg',
+      tagline: 'Core Java, OOP, Collections and JDBC for enterprise software development careers.',
+      desc: 'Practical Core Java programming covering JVM architecture, OOP design, exception handling, multithreading, Collections Framework and database connectivity.',
+      syllabus: [
+        { title: 'Module 1 · Core Java & OOP', items: ['JDK setup, JVM & data types', 'OOP pillars, interfaces & packages', 'Strings & exception handling'] },
+        { title: 'Module 2 · Collections & Database', items: ['Collections Framework (List, Set, Map)', 'Multithreading & File I/O', 'JDBC with MySQL mini-project'] }
+      ],
+      outcomes: ['Build console & JDBC Java apps', 'Master Java OOP & Collections', 'Prepare for technical interviews', 'Develop backend-ready foundations'],
+      seats: 30, enrolled: 92
+    },
+    {
+      id: 'crs-17', code: 'PRG-202', name: 'Python Programming', cat: 'Programming', level: 'Beginner → Intermediate',
+      duration: '3 months', hours: 95, eligibility: '10th / 12th Pass', fee: 9000, regCharge: 50, cover: 'assets/img/course-webdev.jpg',
+      tagline: 'Learn Python from scratch — automation, data handling, OOP and real-world mini projects.',
+      desc: 'Beginner-friendly yet industry-focused Python course covering syntax, data structures, file/API automation and an introduction to data analysis.',
+      syllabus: [
+        { title: 'Module 1 · Python Essentials', items: ['Variables, loops & functions', 'Lists, tuples, sets & dictionaries', 'Modules, packages & virtual environments'] },
+        { title: 'Module 2 · Applied Python', items: ['OOP in Python & error handling', 'Working with CSV, JSON & APIs', 'Automation & Pandas starter project'] }
+      ],
+      outcomes: ['Write clean Python scripts', 'Automate repetitive data tasks', 'Work with JSON, CSV & REST APIs', 'Build portfolio projects in Python'],
+      seats: 35, enrolled: 134
+    },
+    {
+      id: 'crs-18', code: 'VID-201', name: 'Video Editing & Motion Graphics', cat: 'Creative & Design', level: 'Beginner → Intermediate',
+      duration: '3 months', hours: 90, eligibility: '10th Pass', fee: 11500, regCharge: 50, cover: 'assets/img/gallery-hands.jpg',
+      tagline: 'Edit YouTube videos, reels, promos and cinematic stories with Premiere Pro & After Effects.',
+      desc: 'Hands-on Video Editing training covering timeline storytelling, colour grading, audio mixing, motion titles and social media video formats.',
+      syllabus: [
+        { title: 'Module 1 · Nonlinear Editing', items: ['Cutting, pacing & narrative flow', 'Transitions, keyframes & speed ramping', 'Audio cleanup & background scoring'] },
+        { title: 'Module 2 · Grading & Motion', items: ['Lumetri colour correction & LUTs', 'Lower thirds, titles & green screen', 'Exporting reels, shorts & 4K YouTube masters'] }
+      ],
+      outcomes: ['Edit crisp commercial & YouTube videos', 'Colour grade & balance audio', 'Create animated titles & reels', 'Work as a freelance or agency Video Editor'],
+      seats: 20, enrolled: 68
     }
   ];
 
@@ -511,8 +638,10 @@
   ];
 
   const org = {
-    name: 'CAMMS Skill Council', short: 'CAMMS', tagline: 'Skills that get you hired.',
+    name: 'CAMMS Skill Council', short: 'CAMMS', brandName: 'TECHNIAN Academy',
+    tagline: 'Skills that get you hired.',
     email: 'hello@camms.in', phone: '+91 651 234 5678', altPhone: '+91 98350 11223',
+    callPhone: '+919835011223', whatsapp: '919835011223',
     address: '3rd Floor, Skyline Tower, Kanke Road, Ranchi, Jharkhand 834008',
     signatory1: 'Dr. R. N. Prasad, Director', signatory2: 'Anita Sharma, Registrar',
     gst: '20AABCU9603R1ZM', pan: 'AABCU9603R'
@@ -536,6 +665,6 @@
     monthlyRegistrations: [212, 268, 244, 331, 296, 378],
     resultTrend: [62, 66, 71, 69, 74, 78],
     passFail: [78, 22],
-    collegeCats: ['IT & Software', 'Accounting', 'Office Skills', 'Creative & Design', 'Soft Skills']
+    collegeCats: ['IT & Software', 'Accounting', 'Office Skills', 'Creative & Design', 'Soft Skills', 'Programming', 'Digital Marketing']
   };
 })();

@@ -22,9 +22,9 @@
 
   function loadDB() {
     var saved = lsGet(DB_KEY);
-    if (saved && saved.__v === 7) return saved;
+    if (saved && saved.__v === 8) return saved;
     var db = clone(window.SEED);
-    db.__v = 7;
+    db.__v = 8;
     db.receipts = [
       { id: 'RCPT-1042', studentId: 'stu-001', alcId: 'alc-01', amount: 4500, date: db.students[0].regDate, mode: 'UPI', ref: 'UPI/845120/ALC01' },
       { id: 'RCPT-1058', studentId: 'stu-001', alcId: 'alc-01', amount: 9000, date: db.students[2].regDate, mode: 'Cash', ref: 'CASH/ALC01/118' },
@@ -58,7 +58,7 @@
 
   var DB = loadDB();
 
-  function save() { DB.__v = 7; lsSet(DB_KEY, DB); }
+  function save() { DB.__v = 8; lsSet(DB_KEY, DB); }
   function resetDB() { try { localStorage.removeItem(DB_KEY); } catch (e) {} DB = loadDB(); }
 
   /* ---------- session ---------- */
@@ -334,6 +334,7 @@
   function addEnquiry(data) {
     var e = {
       id: nextId('enq-', DB.enquiries, 0), name: data.name, email: data.email,
+      phone: data.phone || '', course: data.course || '',
       subject: data.subject || 'General enquiry', message: data.message,
       date: new Date().toISOString().slice(0, 10), read: false
     };

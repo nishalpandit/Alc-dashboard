@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Your Free Demo — TECHNIAN Academy | CAMMS</title>
+  <meta name="description"
+    content="Book a Free Demo class at TECHNIAN Academy, Ranchi's ISO 9001:2015 certified computer training institute. Experience hands-on lab training and career counselling.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e3a5f'/%3E%3Cpath d='M12 4 3.5 8 12 12l8.5-4L12 4Z' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M6.6 10v4.6c0 1.4 2.4 2.9 5.4 2.9s5.4-1.5 5.4-2.9V10' fill='none' stroke='%23f97316' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="free-demo" class="public-body">
+  <header id="siteHeader" class="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="cm-breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Free Demo</span></div>
+        <h1>Book Your Free Demo Class</h1>
+        <p>Experience practical computer training before you enrol. Meet our trainers in Ranchi, explore the lab, and get 1-on-1 career guidance.</p>
+        <div class="d-flex gap-2 flex-wrap mt-3">
+          <span class="chip" style="background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.15)"><i class="fas fa-award text-warning"></i> ISO 9001:2015 Certified</span>
+          <span class="chip" style="background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.15)"><i class="fas fa-laptop-code text-info"></i> Practical Lab Session</span>
+          <span class="chip" style="background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.15)"><i class="fas fa-clock text-success"></i> Flexible Batch Timings</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <!-- Left: Demo Booking Card -->
+          <div class="col-lg-7">
+            <div class="demo-page-card" data-reveal>
+              <div class="demo-pop-head demo-page-head">
+                <div class="demo-pop-crest"><i class="fas fa-graduation-cap"></i></div>
+                <div>
+                  <h2>Book Your Free Demo</h2>
+                  <p>Fill this in and we&#39;ll call you within minutes</p>
+                </div>
+              </div>
+              <div class="demo-page-body">
+                <form id="freeDemoPageForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="fdName">Your Name <span class="req">*</span></label>
+                      <div class="demo-input-group">
+                        <span class="di-ic"><i class="fas fa-user"></i></span>
+                        <input id="fdName" type="text" class="form-control" name="name" placeholder="Enter your full name">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="fdEmail">Email Address <span class="req">*</span></label>
+                      <div class="demo-input-group">
+                        <span class="di-ic"><i class="fas fa-envelope"></i></span>
+                        <input id="fdEmail" type="email" class="form-control" name="email" placeholder="you@example.com">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="fdPhone">Mobile Number <span class="req">*</span></label>
+                      <div class="demo-input-group">
+                        <span class="di-ic"><i class="fas fa-phone"></i></span>
+                        <input id="fdPhone" type="tel" class="form-control" name="phone" inputmode="numeric" placeholder="10-digit mobile number">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="fdCourse">Select Course <span class="req">*</span></label>
+                      <div class="demo-input-group">
+                        <span class="di-ic"><i class="fas fa-book-open"></i></span>
+                        <select id="fdCourse" class="form-select" name="course"></select>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="fdTiming">Preferred Batch Timing</label>
+                      <select id="fdTiming" class="form-select" name="timing">
+                        <option value="">Any convenient slot</option>
+                        <option value="Morning (7:30 AM – 11:30 AM)">Morning (7:30 AM – 11:30 AM)</option>
+                        <option value="Afternoon (12:00 PM – 3:30 PM)">Afternoon (12:00 PM – 3:30 PM)</option>
+                        <option value="Evening (4:00 PM – 7:30 PM)">Evening (4:00 PM – 7:30 PM)</option>
+                        <option value="Weekend Batch">Weekend Batch</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="fdNotes">Learning Goal (Optional)</label>
+                      <input id="fdNotes" type="text" class="form-control" name="notes" placeholder="e.g. Job preparation, college project">
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn-demo-submit mt-4">
+                    <i class="fas fa-paper-plane"></i> Request Free Demo
+                  </button>
+                </form>
+
+                <div id="freeDemoSuccess" class="info-note green mt-3" style="display:none">
+                  <span class="ic"><i class="fas fa-check"></i></span>
+                  <div>
+                    <b>Free Demo request confirmed!</b> Reference <span class="mono" data-demo-ref>DEMO-000000</span> for <b data-demo-course>your selected course</b>. Our team will reach out shortly.
+                  </div>
+                </div>
+
+                <div class="demo-pop-divider"><span>or reach us directly</span></div>
+                <div class="demo-direct-row">
+                  <a class="btn-demo-call" data-demo-call href="tel:+919835011223"><i class="fas fa-phone"></i> Call Now</a>
+                  <a class="btn-demo-wa" data-demo-wa href="https://wa.me/919835011223" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: What You Get in the Demo -->
+          <div class="col-lg-5">
+            <div class="cm-card p-4 mb-4" data-reveal>
+              <span class="eyebrow blue">Inside the Free Demo</span>
+              <h3 style="font-size:21px;margin-bottom:14px">What happens in your demo session?</h3>
+              <ul class="check-list" style="margin:0">
+                <li><span class="ck"><i class="fas fa-check"></i></span><span><b>1-on-1 Career Roadmap:</b> Understand which course matches your qualification and target job role.</span></li>
+                <li><span class="ck"><i class="fas fa-check"></i></span><span><b>Live Practical Lab Tour:</b> Try hands-on exercises on real workstations with experienced trainers.</span></li>
+                <li><span class="ck"><i class="fas fa-check"></i></span><span><b>Complete Syllabus &amp; Fee Clarity:</b> Transparent fee breakdown, batch timings, and certification details.</span></li>
+                <li><span class="ck"><i class="fas fa-check"></i></span><span><b>Placement &amp; Portfolio Review:</b> See student projects across Excel, Power BI, Tally, Design, and Coding.</span></li>
+              </ul>
+            </div>
+
+            <div class="cm-card p-4" data-reveal>
+              <div class="d-flex align-center gap-3 mb-3">
+                <div class="why-pt-ic" style="background:#fff1f2;color:#6b1325"><i class="fas fa-certificate"></i></div>
+                <div>
+                  <h4 style="font-size:16px;margin:0">TECHNIAN Academy — Ranchi</h4>
+                  <span class="tiny text-muted-2">ISO 9001:2015 Certified · Since 2021</span>
+                </div>
+              </div>
+              <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px">
+                Founded by <b>Sunil Verma</b>, TECHNIAN Academy provides practical, job-oriented computer training with personal attention and dedicated doubt-clearing support.
+              </p>
+              <div class="d-flex gap-2 flex-wrap">
+                <a class="btn btn-outline btn-sm" href="courses.html">Browse All Courses</a>
+                <a class="btn btn-primary btn-sm" href="contact.html">Visit / Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+
+</html>
