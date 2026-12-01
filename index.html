@@ -30,92 +30,105 @@
   <header id="siteHeader" class="site-header"></header>
 
   <main>
-    <!-- ============ 1. HERO ============ -->
-    <section class="hero" id="homeHero">
-      <div class="container">
-        <div class="hero-grid">
-          <!-- Left: Academic Authority & Mission -->
-          <div class="hero-text-col">
-            <div class="council-badge">
-              <span class="badge-emblem"><i class="fas fa-landmark"></i></span>
-              <span>Skill &amp; Vocational Computer Education Council · Govt. Framework Aligned</span>
-            </div>
-            <h1 class="hero-headline">Job-Ready Computer Skills. <br><span class="hero-hl-accent">Govt. Framework
-                Standard Diplomas.</span></h1>
-            <p class="hero-lede">
-              TechVian Academy establishes standardized curriculum excellence across 160+ Authorised Learning Centres (ALCs).
-              Students gain practical IT, Accounting, and Vocational expertise with transparent online examinations and
-              verifiable digital credentials.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-accent btn-lg" href="courses.html"><i class="fas fa-book-open"></i> Browse Certified
-                Courses</a>
-              <a class="btn btn-outline-white btn-lg" href="alc.html"><i class="fas fa-location-dot"></i> Find Nearest
-                Centre</a>
-            </div>
-
-            <!-- Student Social Proof Stack with Real Images -->
-            <div class="hero-proof-bar">
-              <div class="proof-avatars">
-                <img src="assets/img/gallery-team.jpg" alt="Learner" class="pa-img">
-                <img src="assets/img/gallery-cert.jpg" alt="Learner" class="pa-img">
-                <img src="assets/img/gallery-award.jpg" alt="Learner" class="pa-img">
-                <img src="assets/img/gallery-classroom.jpg" alt="Learner" class="pa-img">
-                <span class="pa-more">+4.8k</span>
-              </div>
-              <div class="proof-meta">
-                <div class="stars"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
-                    class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i
-                    class="fas fa-star text-warning"></i> <b>4.9/5 Institutional Rating</b></div>
-                <span>Over <b>4,800+</b> certified learners graduated from 160 centres</span>
+    <!-- ============ 1. HERO CAROUSEL ============ -->
+    <section class="hero-carousel-sec" id="homeHero">
+      <div class="swiper hero-swiper" id="heroSwiper">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide hero-slide">
+            <img src="assets/img/slider1.png" alt="TechVian Academy Certified Learners" class="hero-slide-img">
+            <div class="hero-slide-scrim"></div>
+            <div class="container hero-slide-inner">
+              <div class="hero-slide-content">
+                <div class="council-badge">
+                  <span class="badge-emblem"><i class="fas fa-landmark"></i></span>
+                  <span>TechVian Academy · Learn • Practice • Grow</span>
+                </div>
+                <h1 class="hero-headline">Job-Ready Computer Skills. <br><span class="hero-hl-accent">AI-Powered &amp; Govt. Framework Diplomas.</span></h1>
+                <p class="hero-lede">Standardized practical IT, Accounting, Digital Marketing, and AI training across 160+ Authorised Learning Centres with verifiable digital credentials.</p>
+                <div class="hero-actions">
+                  <a class="btn btn-accent btn-lg" href="courses.html"><i class="fas fa-book-open"></i> Browse 27+ Courses</a>
+                  <a class="btn btn-outline-white btn-lg" href="free-demo.html"><i class="fas fa-play-circle"></i> Book Free Demo</a>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Right: Grounded Institutional Admissions & Credential Showcase -->
-          <div class="hero-showcase-col">
-            <div class="hero-visual-showcase">
-              <!-- Institutional Live Credential Verification Card -->
-              <div class="hvs-cert-preview">
-                <div class="hcp-head">
-                  <div class="hcp-crest"><i class="fas fa-award"></i></div>
-                  <div>
-                    <div class="hcp-sub">NATIONAL ACCREDITATION COUNCIL</div>
-                    <div class="hcp-title">TechVian Academy</div>
-                  </div>
-                  <span class="hcp-status-pill"><i class="fas fa-circle-check"></i> VERIFIED</span>
+          <!-- Slide 2 -->
+          <div class="swiper-slide hero-slide">
+            <img src="assets/img/slider2.png" alt="TechVian Academy Authorised Learning Centres" class="hero-slide-img">
+            <div class="hero-slide-scrim"></div>
+            <div class="container hero-slide-inner">
+              <div class="hero-slide-content">
+                <div class="council-badge">
+                  <span class="badge-emblem"><i class="fas fa-school"></i></span>
+                  <span>ISO 9001:2015 Certified · 160+ Authorised Centres</span>
                 </div>
-                <div class="hcp-body">
-                  <div class="hcp-student">
-                    <b>Aarav Kumar</b>
-                    <span>Roll No: CAMMS/2026/1180 · Grade A+ (92%)</span>
-                  </div>
-                  <div class="hcp-course">
-                    <i class="fas fa-graduation-cap"></i>
-                    <span>Diploma in Web Development &amp; Coding (6 Months)</span>
-                  </div>
-                </div>
-                <div class="hcp-trust-row">
-                  <div class="hcp-trust-pill"><i class="fas fa-shield-halved text-primary"></i> ISO 9001:2015</div>
-                  <div class="hcp-trust-pill"><i class="fas fa-desktop text-success"></i> 160+ Labs</div>
-                  <div class="hcp-trust-pill"><i class="fas fa-stamp text-warning"></i> Verifiable</div>
-                </div>
-                <div class="hcp-foot">
-                  <div class="hcp-meta w-100">
-                    <div class="d-flex align-items-center justify-content-between mb-2">
-                      <span class="badge bg-light text-dark border px-2 py-1" style="font-size:11px;font-weight:600;"><i
-                          class="fas fa-id-card text-primary me-1"></i> Cert: CAMMS-2026-WD-1042</span>
-                      <span class="text-muted" style="font-size:11px;">Issue Date: 28 May 2026</span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between" style="font-size:11px;color:#64748b;margin-bottom:12px;">
-                      <span>Authorised Learning Centre · Ranchi</span>
-                      <span class="text-success fw-bold"><i class="fas fa-check-double me-1"></i>Council Audited</span>
-                    </div>
-                    <a href="verify.html?id=CAMMS-2026-WD-1042" class="hcp-verify-btn"><i class="fas fa-shield-check"></i> Verify Live Student Credential <i class="fas fa-arrow-right ms-1"></i></a>
-                  </div>
+                <h2 class="hero-headline">Learn Near Home. <br><span class="hero-hl-accent">Certified Across India.</span></h2>
+                <p class="hero-lede">Hands-on computer labs, transparent online examinations, and dedicated mentor support across our growing network of Authorised Learning Centres.</p>
+                <div class="hero-actions">
+                  <a class="btn btn-accent btn-lg" href="alc.html"><i class="fas fa-location-dot"></i> Find Nearest Centre</a>
+                  <a class="btn btn-outline-white btn-lg" href="alc.html#apply"><i class="fas fa-building-columns"></i> Apply as ALC</a>
                 </div>
               </div>
             </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide hero-slide">
+            <img src="assets/img/slider1.png" alt="Flexible Online and Offline Batches at TechVian Academy" class="hero-slide-img">
+            <div class="hero-slide-scrim"></div>
+            <div class="container hero-slide-inner">
+              <div class="hero-slide-content">
+                <div class="council-badge">
+                  <span class="badge-emblem"><i class="fas fa-laptop-code"></i></span>
+                  <span>Online &amp; Offline Modes · Flexible Batches</span>
+                </div>
+                <h2 class="hero-headline">Flexible Batches. <br><span class="hero-hl-accent">Morning, Afternoon &amp; Evening.</span></h2>
+                <p class="hero-lede">Choose Online or Offline lab training with Full Payment or Instalment options across 7 career tracks including Python, Django, Tally Prime, and Generative AI.</p>
+                <div class="hero-actions">
+                  <a class="btn btn-accent btn-lg" href="student-register.html"><i class="fas fa-user-graduate"></i> Enrol as Student</a>
+                  <a class="btn btn-outline-white btn-lg" href="courses.html?cat=AI+Courses"><i class="fas fa-wand-magic-sparkles"></i> Explore AI Courses</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="swiper-slide hero-slide">
+            <img src="assets/img/slider2.png" alt="Verifiable Digital Certificates at TechVian Academy" class="hero-slide-img">
+            <div class="hero-slide-scrim"></div>
+            <div class="container hero-slide-inner">
+              <div class="hero-slide-content">
+                <div class="council-badge">
+                  <span class="badge-emblem"><i class="fas fa-certificate"></i></span>
+                  <span>100% Verifiable Digital Credentials</span>
+                </div>
+                <h2 class="hero-headline">Transparent Exams. <br><span class="hero-hl-accent">Employer-Trusted Diplomas.</span></h2>
+                <p class="hero-lede">Every graduate receives a unique registration number and downloadable diploma certificate that employers can verify instantly on our portal.</p>
+                <div class="hero-actions">
+                  <a class="btn btn-accent btn-lg" href="contact.html#verify"><i class="fas fa-shield-check"></i> Verify Certificate</a>
+                  <a class="btn btn-outline-white btn-lg" href="student-login.html"><i class="fas fa-right-to-bracket"></i> Student Portal</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation & Pagination -->
+        <button class="hero-nav-btn hero-prev" type="button" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="hero-nav-btn hero-next" type="button" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        <div class="swiper-pagination hero-pagination"></div>
+      </div>
+
+      <!-- Compact Institutional Trust Strip -->
+      <div class="hero-trust-strip">
+        <div class="container">
+          <div class="hts-row">
+            <div class="hts-item"><i class="fas fa-star"></i><span><b>4.9/5</b> Institutional Rating</span></div>
+            <div class="hts-item"><i class="fas fa-user-graduate"></i><span><b>4,800+</b> Certified Learners</span></div>
+            <div class="hts-item"><i class="fas fa-laptop-house"></i><span><b>Online &amp; Offline</b> Lab Modes</span></div>
+            <div class="hts-item"><i class="fas fa-shield-halved"></i><span><b>ISO 9001:2015</b> Certified</span></div>
           </div>
         </div>
       </div>
@@ -408,7 +421,7 @@
         <div class="cta-banner" data-reveal>
           <div class="cta-grid">
             <div class="cta-content">
-              <span class="cta-chip"><i class="fas fa-bullhorn text-warning"></i> Two Pathways to Join TechVian Academy</span>
+              <span class="cta-chip"><i class="fas fa-bullhorn" style="color:#fb923c"></i> Two Pathways to Join TechVian Academy</span>
               <h2>Ready to build a skill that gets noticed?</h2>
               <p>Students gain practical IT and vocational expertise at an accredited learning centre. Training centre owners become authorized affiliates to conduct standardized exams and issue verified council credentials.</p>
               <div class="cta-trust-items">

@@ -85,14 +85,14 @@
       '<div class="council-topbar">' +
         '<div class="container">' +
           '<div class="topbar-left">' +
-            '<span class="tb-item"><i class="fas fa-landmark text-warning"></i> <b>TechVian Academy</b> · Learn • Practice • Grow</span>' +
+            '<span class="tb-item"><i class="fas fa-landmark" style="color:#fb923c"></i> <b>TechVian Academy</b> · Learn • Practice • Grow</span>' +
             '<span class="tb-sep">|</span>' +
-            '<span class="tb-item tb-hide-sm"><i class="fas fa-certificate text-warning"></i> ISO 9001:2015 Certified</span>' +
+            '<span class="tb-item tb-hide-sm"><i class="fas fa-certificate" style="color:#fb923c"></i> ISO 9001:2015 Certified</span>' +
           '</div>' +
           '<div class="topbar-right">' +
-            '<span class="tb-item"><i class="fas fa-phone-alt"></i> +91 651 291 0444</span>' +
+            '<span class="tb-item"><i class="fas fa-phone-alt" style="color:#fb923c"></i> +91 651 291 0444</span>' +
             '<span class="tb-sep">|</span>' +
-            '<a class="tb-link" href="' + link('contact.html#verify') + '"><i class="fas fa-certificate text-warning"></i> Verify Certificate</a>' +
+            '<a class="tb-link" href="' + link('contact.html#verify') + '"><i class="fas fa-certificate" style="color:#fb923c"></i> Verify Certificate</a>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -334,6 +334,19 @@
   /* ---------------- Swiper replacements ---------------- */
   function initSwipers() {
     if (!window.Swiper) return;
+    var heroEl = document.getElementById('heroSwiper');
+    if (heroEl && !heroEl.dataset.swInit) {
+      heroEl.dataset.swInit = '1';
+      new window.Swiper(heroEl, {
+        loop: true,
+        speed: 750,
+        effect: 'fade',
+        fadeEffect: { crossFade: true },
+        autoplay: { delay: 4800, disableOnInteraction: false, pauseOnMouseEnter: true },
+        pagination: { el: '#heroSwiper .hero-pagination', clickable: true },
+        navigation: { nextEl: '#heroSwiper .hero-next', prevEl: '#heroSwiper .hero-prev' }
+      });
+    }
     document.querySelectorAll('.js-swiper').forEach(function (el) {
       var type = el.getAttribute('data-swiper') || 'cards';
       /* defensive: Swiper requires a .swiper-wrapper as the only child */
