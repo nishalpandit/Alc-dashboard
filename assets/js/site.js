@@ -34,6 +34,16 @@
       ]
     },
     {
+      href: 'students-zone.html', label: 'Students Zone', page: 'students-zone', match: ['students-zone', 'login', 'student-register'],
+      children: [
+        { href: 'students-zone.html#feedback', label: 'Student\u2019s Feedback' },
+        { href: 'students-zone.html#verification', label: 'Student verification' },
+        { href: 'student-login.html', label: 'Students log-in' },
+        { href: 'students-zone.html#validation', label: 'Students Certificate & Marksheet Validation' },
+        { href: 'students-zone.html#scholarship', label: 'Scholarship' }
+      ]
+    },
+    {
       href: 'alc.html', label: 'ALCs', page: 'alc', match: ['alc'],
       children: [
         { href: 'alc.html', label: 'Find Nearest Centre' },
@@ -194,6 +204,7 @@
           '<li><a href="' + link('blog.html') + '">Blog &amp; Notices</a></li>' +
         '</ul></div>' +
         '<div><h6>Get Started</h6><ul class="footer-links">' +
+          '<li><a href="' + link('students-zone.html') + '">Students Zone</a></li>' +
           '<li><a href="' + link('student-register.html') + '">Student Registration</a></li>' +
           '<li><a href="' + link('student-login.html') + '">Student Login</a></li>' +
           '<li><a href="' + link('alc.html') + '#apply">Apply as ALC</a></li>' +
@@ -1178,6 +1189,229 @@
     });
   }
 
+  /* ---------------- Students Zone Page ---------------- */
+  function initStudentsZone() {
+    var fbSel = document.querySelector('#fbCourse');
+    if (fbSel) fbSel.innerHTML = demoCourseOptionsHtml('');
+    var schSel = document.querySelector('#schCourse');
+    if (schSel) schSel.innerHTML = demoCourseOptionsHtml('');
+
+    /* a. Student's Feedback */
+    var fbList = document.querySelector('#studentFeedbackList');
+    var fbBadge = document.querySelector('#feedbackCountBadge');
+    function renderFeedback() {
+      if (!fbList) return;
+      var items = CM.get.testimonials();
+      if (fbBadge) fbBadge.textContent = items.length + ' reviews';
+      fbList.innerHTML = items.slice(0, 6).map(function (t) {
+        return '<div class="col-md-6"><div class="testi-card" style="height:100%">' +
+          '<div class="testi-stars">' + CM.stars(t.rating) + '</div>' +
+          '<p class="testi-quote">\u201c' + CM.esc(t.quote) + '\u201d</p>' +
+          '<div class="testi-who">' + CM.avatar(t.name, 38) + '<div><b>' + CM.esc(t.name) + '</b><small>' + CM.esc(t.role) + '</small></div></div>' +
+        '</div></div>';
+      }).join('');
+    }
+    renderFeedback();
+
+    var fbForm = document.querySelector('#studentFeedbackForm');
+    if (fbForm) {
+      fbForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = CM.validate(fbForm, {
+          name: { required: true, min: 2, label: 'student name' },
+          course: { required: true, label: 'a course' },
+          quote: { required: true, min: 10, label: 'your feedback (10+ characters)' }
+        });
+        if (!ok) { CM.toast('Please fill in all required feedback fields.', 'error'); return; }
+        var name = fbForm.querySelector('[name="name"]').value.trim();
+        var course = fbForm.querySelector('[name="course"]').value;
+        var rating = parseFloat(fbForm.querySelector('[name="rating"]').value) || 5;
+        var quote = fbForm.querySelector('[name="quote"]').value.trim();
+        CM.DB().testimonials.unshift({
+          id: 'testi-' + Date.now(),
+          name: name,
+          role: 'Student, ' + course,
+          quote: quote,
+          rating: rating
+        });
+        CM.save();
+        fbForm.reset();
+        renderFeedback();
+        CM.toast('Thank you! Your feedback has been published.', 'success');
+      });
+    }
+
+    /* b. Student Verification */
+    var svForm = document.querySelector('#studentVerifyForm');
+    var svResult = document.querySelector('#studentVerifyResult');
+    function runStudentVerify(q) {
+      q = (q || '').trim();
+      if (!q) { CM.toast('Enter a registration number or student name.', 'warn'); return; }
+      var ql = q.toLowerCase();
+      var stu = CM.get.students().find(function (s) {
+        return (s.regNo && s.regNo.toLowerCase() === ql) ||
+          s.id.toLowerCase() === ql ||
+          s.name.toLowerCase().indexOf(ql) !== -1;
+      });
+      if (!svResult) return;
+      if (stu) {
+        var crs = CM.get.course(stu.courseId);
+        var alc = CM.get.alc(stu.alcId);
+        svResult.innerHTML =
+          '<div class="sz-verified-card">' +
+            '<div class="sz-vc-head"><i class="fas fa-circle-check"></i><span>VERIFIED STUDENT RECORD</span>' + CM.badge(stu.status) + '</div>' +
+            '<div class="sz-vc-profile">' + CM.avatar(stu.name, 48) + '<div><b>' + CM.esc(stu.name) + '</b><div class="tiny text-muted-2">Reg No: <span class="mono">' + CM.esc(stu.regNo) + '</span></div></div></div>' +
+            '<dl class="sz-kv-grid">' +
+              '<div><dt>Father\u2019s Name</dt><dd>' + CM.esc(stu.father || '\u2014') + '</dd></div>' +
+              '<div><dt>Course Enrolled</dt><dd>' + CM.esc(crs.name || '\u2014') + '</dd></div>' +
+              '<div><dt>Learning Centre</dt><dd>' + CM.esc(alc.name || '\u2014') + (alc.city ? ' (' + CM.esc(alc.city) + ')' : '') + '</dd></div>' +
+              '<div><dt>Admission Date</dt><dd>' + CM.fmtDate(stu.regDate) + '</dd></div>' +
+              '<div><dt>Exam Status</dt><dd>' + (stu.attempts > 0 ? (stu.pass ? '<span class="text-success fw-bold">Passed</span>' : 'Appeared') : 'Scheduled') + '</dd></div>' +
+              '<div><dt>Certificate</dt><dd>' + CM.esc(stu.certStatus || 'Not eligible') + '</dd></div>' +
+            '</dl>' +
+          '</div>';
+        CM.toast('Student enrolment verified!', 'success');
+      } else {
+        svResult.innerHTML =
+          '<div class="sz-error-card">' +
+            '<i class="fas fa-triangle-exclamation"></i>' +
+            '<div><b>No Matching Student Found</b><p>Could not find any enrolment matching "' + CM.esc(q) + '". Check the registration number (e.g. CAMMS/2026/1180) and try again.</p></div>' +
+          '</div>';
+        CM.toast('No matching student record found.', 'error');
+      }
+    }
+    if (svForm) {
+      svForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        runStudentVerify(svForm.querySelector('[name="query"]').value);
+      });
+      document.querySelectorAll('[data-sv-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-sv-sample');
+          svForm.querySelector('[name="query"]').value = val;
+          runStudentVerify(val);
+        });
+      });
+    }
+
+    /* d. Students Certificate & Marksheet Validation */
+    var cmvForm = document.querySelector('#certMarksheetForm');
+    var cmvResult = document.querySelector('#certMarksheetResult');
+    function runCertMarksheetValidate(q, docType) {
+      q = (q || '').trim();
+      if (!q) { CM.toast('Enter a certificate or registration number.', 'warn'); return; }
+      var ql = q.toLowerCase();
+      var certs = CM.get.certificates();
+      var cert = certs.find(function (c) {
+        return (c.certNo && c.certNo.toLowerCase() === ql) || c.id.toLowerCase() === ql;
+      });
+      var stu = null;
+      if (cert) {
+        stu = CM.get.student(cert.studentId);
+      } else {
+        stu = CM.get.students().find(function (s) {
+          return (s.regNo && s.regNo.toLowerCase() === ql) || s.id.toLowerCase() === ql || s.name.toLowerCase().indexOf(ql) !== -1;
+        });
+        if (stu) {
+          cert = certs.find(function (c) { return c.studentId === stu.id; }) || {
+            certNo: stu.pass ? 'CAMMS/CERT/2026/' + stu.regNo.slice(-4) : 'Pending Issuance',
+            issueDate: stu.examDate || stu.regDate,
+            status: stu.certStatus || 'Pending',
+            marks: stu.marks,
+            courseId: stu.courseId,
+            alcId: stu.alcId,
+            name: stu.name
+          };
+        }
+      }
+      if (!cmvResult) return;
+      if (cert) {
+        var crs = CM.get.course(cert.courseId || (stu && stu.courseId));
+        var alc = CM.get.alc(cert.alcId || (stu && stu.alcId));
+        var marks = cert.marks != null ? cert.marks : (stu && stu.marks != null ? stu.marks : 78);
+        var grade = marks >= 85 ? 'A+' : marks >= 70 ? 'A' : marks >= 55 ? 'B' : marks >= 40 ? 'C' : 'Fail';
+        var resultText = marks >= 40 ? 'PASS' : 'RE-APPEAR';
+        cmvResult.innerHTML =
+          '<div class="sz-verified-card">' +
+            '<div class="sz-vc-head"><i class="fas fa-award"></i><span>VALIDATED ' + CM.esc((docType || 'DOCUMENT').toUpperCase()) + '</span>' + CM.badge(cert.status || 'Issued') + '</div>' +
+            '<div class="sz-vc-profile">' + CM.avatar(cert.name || (stu && stu.name), 48) + '<div><b>' + CM.esc(cert.name || (stu && stu.name)) + '</b><div class="tiny text-muted-2">Cert No: <span class="mono">' + CM.esc(cert.certNo) + '</span></div></div></div>' +
+            '<dl class="sz-kv-grid">' +
+              '<div><dt>Registration No.</dt><dd class="mono">' + CM.esc((stu && stu.regNo) || 'CAMMS/2026/1180') + '</dd></div>' +
+              '<div><dt>Programme</dt><dd>' + CM.esc(crs.name || '\u2014') + (crs.duration ? ' (' + CM.esc(crs.duration) + ')' : '') + '</dd></div>' +
+              '<div><dt>Marks Obtained</dt><dd><b>' + marks + '%</b> (' + marks + '/100)</dd></div>' +
+              '<div><dt>Grade &amp; Result</dt><dd><b>Grade ' + grade + '</b> \u00b7 <span class="text-success fw-bold">' + resultText + '</span></dd></div>' +
+              '<div><dt>Issuing Centre</dt><dd>' + CM.esc(alc.name || '\u2014') + '</dd></div>' +
+              '<div><dt>Issue Date</dt><dd>' + CM.fmtDate(cert.issueDate) + '</dd></div>' +
+            '</dl>' +
+          '</div>';
+        CM.toast('Certificate & marksheet validated!', 'success');
+      } else {
+        cmvResult.innerHTML =
+          '<div class="sz-error-card">' +
+            '<i class="fas fa-triangle-exclamation"></i>' +
+            '<div><b>Record Not Validated</b><p>No certificate or marksheet matched "' + CM.esc(q) + '". Try sample CAMMS/CERT/2026/3100.</p></div>' +
+          '</div>';
+        CM.toast('No matching certificate or marksheet found.', 'error');
+      }
+    }
+    if (cmvForm) {
+      cmvForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var docType = cmvForm.querySelector('[name="docType"]').value;
+        runCertMarksheetValidate(cmvForm.querySelector('[name="query"]').value, docType);
+      });
+      document.querySelectorAll('[data-cmv-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-cmv-sample');
+          cmvForm.querySelector('[name="query"]').value = val;
+          runCertMarksheetValidate(val, cmvForm.querySelector('[name="docType"]').value);
+        });
+      });
+    }
+
+    /* e. Scholarship Application */
+    var schForm = document.querySelector('#scholarshipForm');
+    if (schForm) {
+      schForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = CM.validate(schForm, {
+          name: { required: true, min: 2, label: 'your full name' },
+          email: { required: true, email: true, label: 'your email address' },
+          phone: { required: true, phone: true, label: 'your 10-digit mobile number' },
+          course: { required: true, label: 'a preferred course' },
+          qualification: { required: true, label: 'your last qualification' },
+          category: { required: true, label: 'a scholarship category' },
+          reason: { required: true, min: 15, label: 'your statement (15+ characters)' }
+        });
+        if (!ok) { CM.toast('Please complete the highlighted scholarship fields.', 'error'); return; }
+        var name = schForm.querySelector('[name="name"]').value.trim();
+        var email = schForm.querySelector('[name="email"]').value.trim();
+        var phone = schForm.querySelector('[name="phone"]').value.trim();
+        var course = schForm.querySelector('[name="course"]').value;
+        var qual = schForm.querySelector('[name="qualification"]').value.trim();
+        var cat = schForm.querySelector('[name="category"]').value;
+        var reason = schForm.querySelector('[name="reason"]').value.trim();
+        CM.addEnquiry({
+          name: name,
+          email: email,
+          phone: phone,
+          course: course,
+          subject: 'Scholarship — ' + cat + ' (' + course + ')',
+          message: 'Qualification: ' + qual + ' | Category: ' + cat + ' | Mobile: ' + phone + ' | Statement: ' + reason
+        });
+        schForm.reset();
+        var box = document.querySelector('#scholarshipSuccess');
+        if (box) {
+          var refEl = box.querySelector('[data-sch-ref]');
+          if (refEl) refEl.textContent = 'SCH-2026-' + Math.floor(100000 + Math.random() * 899999);
+          box.style.display = 'flex';
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        CM.toast('Scholarship application submitted successfully!', 'success');
+      });
+    }
+  }
+
   /* ---------------- init ---------------- */
   function boot() {
     buildHeader();
@@ -1190,6 +1424,7 @@
     if (page === 'courses') initCourses();
     if (page === 'course-detail') initCourseDetail();
     if (page === 'free-demo') initFreeDemo();
+    if (page === 'students-zone') initStudentsZone();
     if (page === 'gallery') initGallery();
     if (page === 'blog') initBlog();
     if (page === 'blog-detail') initBlogDetail();

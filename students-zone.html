@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Students Zone — TechVian Academy</title>
+  <meta name="description"
+    content="Students Zone: Submit student feedback, verify student enrolment, log in to student portal, validate certificates & marksheets, and apply for scholarships.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e3a5f'/%3E%3Cpath d='M12 4 3.5 8 12 12l8.5-4L12 4Z' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M6.6 10v4.6c0 1.4 2.4 2.9 5.4 2.9s5.4-1.5 5.4-2.9V10' fill='none' stroke='%23f97316' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="students-zone" class="public-body">
+  <header id="siteHeader" class="site-header"></header>
+
+  <main>
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="cm-breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Students Zone</span></div>
+        <h1>Students Zone</h1>
+        <p>Access student feedback, enrolment verification, student portal login, certificate &amp; marksheet validation, and scholarship applications in one place.</p>
+        <div class="sz-quick-nav">
+          <a class="sz-pill" href="#feedback"><i class="fas fa-comments"></i> Student&#39;s Feedback</a>
+          <a class="sz-pill" href="#verification"><i class="fas fa-user-check"></i> Student Verification</a>
+          <a class="sz-pill" href="student-login.html"><i class="fas fa-right-to-bracket"></i> Students Log-in</a>
+          <a class="sz-pill" href="#validation"><i class="fas fa-certificate"></i> Certificate &amp; Marksheet Validation</a>
+          <a class="sz-pill" href="#scholarship"><i class="fas fa-award"></i> Scholarship</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview Cards -->
+    <section class="section-pad" style="padding-bottom:36px">
+      <div class="container">
+        <div class="row g-3" data-reveal-group>
+          <div class="col-md-6 col-lg-4">
+            <a class="sz-hub-card" href="#feedback" data-reveal-item>
+              <span class="sz-ic" style="background:#eff6ff;color:#2563eb"><i class="fas fa-star"></i></span>
+              <div>
+                <h3>Student&#39;s Feedback</h3>
+                <p>Read authentic learner reviews and share your classroom &amp; lab training experience.</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a class="sz-hub-card" href="#verification" data-reveal-item>
+              <span class="sz-ic" style="background:#ecfdf5;color:#059669"><i class="fas fa-id-card"></i></span>
+              <div>
+                <h3>Student Verification</h3>
+                <p>Verify active or completed student enrolment by registration number or name.</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a class="sz-hub-card" href="student-login.html" data-reveal-item>
+              <span class="sz-ic" style="background:#faf5ff;color:#7c3aed"><i class="fas fa-user-graduate"></i></span>
+              <div>
+                <h3>Students Log-in</h3>
+                <p>Sign in to the Student Portal for online exams, results, fee receipts, and downloads.</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-6">
+            <a class="sz-hub-card" href="#validation" data-reveal-item>
+              <span class="sz-ic" style="background:#fff7ed;color:#ea580c"><i class="fas fa-shield-halved"></i></span>
+              <div>
+                <h3>Students Certificate &amp; Marksheet Validation</h3>
+                <p>Validate issued digital certificates and marksheets instantly using Certificate No. or Roll No.</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-6">
+            <a class="sz-hub-card" href="#scholarship" data-reveal-item>
+              <span class="sz-ic" style="background:#fff1f2;color:#6b1325"><i class="fas fa-graduation-cap"></i></span>
+              <div>
+                <h3>Scholarship</h3>
+                <p>Check merit &amp; need-based fee waiver eligibility and apply online for the upcoming batch.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Student's Feedback -->
+    <section class="section-pad sz-anchor-sec" id="feedback" style="background:#f8fafc;border-top:1px solid #e2e8f0">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5">
+            <div class="cm-card p-4" data-reveal>
+              <span class="eyebrow">Share Your Experience</span>
+              <h2 style="font-size:24px;margin:8px 0 6px">Student&#39;s Feedback</h2>
+              <p class="tiny text-muted-2 mb-3">Your feedback helps us improve practical training quality and mentor future learners in Ranchi.</p>
+              <form id="studentFeedbackForm" novalidate>
+                <div class="mb-3">
+                  <label class="form-label" for="fbName">Student Name <span class="req">*</span></label>
+                  <input class="form-control" id="fbName" name="name" placeholder="e.g. Aarav Kumar">
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-7">
+                    <label class="form-label" for="fbCourse">Course <span class="req">*</span></label>
+                    <select class="form-select" id="fbCourse" name="course"></select>
+                  </div>
+                  <div class="col-5">
+                    <label class="form-label" for="fbRating">Rating <span class="req">*</span></label>
+                    <select class="form-select" id="fbRating" name="rating">
+                      <option value="5">★★★★★ (5/5)</option>
+                      <option value="4.5">★★★★☆ (4.5/5)</option>
+                      <option value="4">★★★★☆ (4/5)</option>
+                      <option value="3">★★★☆☆ (3/5)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="fbQuote">Your Feedback <span class="req">*</span></label>
+                  <textarea class="form-control" id="fbQuote" name="quote" rows="4" placeholder="Share how the classes, lab practice, and trainers helped you..."></textarea>
+                </div>
+                <button class="btn btn-primary w-100" type="submit"><i class="fas fa-paper-plane me-1"></i> Submit Feedback</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="d-flex justify-between align-center flex-wrap gap-2 mb-3">
+              <div>
+                <span class="eyebrow blue">Verified Voices</span>
+                <h3 style="font-size:22px;margin:4px 0 0">Recent Student Feedback</h3>
+              </div>
+              <span class="chip" id="feedbackCountBadge">6 reviews</span>
+            </div>
+            <div class="row g-3" id="studentFeedbackList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Student Verification -->
+    <section class="section-pad sz-anchor-sec" id="verification">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <span class="eyebrow blue">Enrolment Lookup</span>
+            <h2 style="font-size:28px;margin:8px 0 10px">Student Verification</h2>
+            <p style="color:var(--text-secondary);margin-bottom:18px">Verify whether a student is officially enrolled with an Authorised Learning Centre using their Registration Number or Student Name.</p>
+            <form id="studentVerifyForm" class="sz-lookup-box" novalidate>
+              <div class="row g-2">
+                <div class="col-md-8">
+                  <label class="form-label" for="svQuery">Registration Number or Student Name <span class="req">*</span></label>
+                  <input class="form-control" id="svQuery" name="query" placeholder="e.g. CAMMS/2026/1180 or Aarav Kumar">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                  <button class="btn btn-accent w-100" type="submit"><i class="fas fa-magnifying-glass me-1"></i> Verify</button>
+                </div>
+              </div>
+              <div class="d-flex gap-2 flex-wrap mt-3 align-center">
+                <span class="tiny text-muted-2">Quick test:</span>
+                <button type="button" class="chip sz-sample-btn" data-sv-sample="CAMMS/2026/1180">CAMMS/2026/1180</button>
+                <button type="button" class="chip sz-sample-btn" data-sv-sample="CAMMS/2026/1187">CAMMS/2026/1187</button>
+                <button type="button" class="chip sz-sample-btn" data-sv-sample="Priya Sharma">Priya Sharma</button>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-6">
+            <div id="studentVerifyResult" class="sz-result-placeholder">
+              <div class="sz-empty-state">
+                <i class="fas fa-user-shield"></i>
+                <b>Enter a Registration Number to Verify</b>
+                <span>Live verification pulls student course, centre, and enrolment status from the council registry.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Certificate & Marksheet Validation -->
+    <section class="section-pad sz-anchor-sec" id="validation" style="background:#f8fafc;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <span class="eyebrow">Employer &amp; Academic Trust</span>
+            <h2 style="font-size:28px;margin:8px 0 10px">Students Certificate &amp; Marksheet Validation</h2>
+            <p style="color:var(--text-secondary);margin-bottom:18px">Validate official certificates and marksheet grades before hiring or admission. Enter the Certificate Number or Student Registration Number below.</p>
+            <form id="certMarksheetForm" class="sz-lookup-box" novalidate>
+              <div class="row g-2">
+                <div class="col-sm-4">
+                  <label class="form-label" for="cmvType">Document Type</label>
+                  <select class="form-select" id="cmvType" name="docType">
+                    <option value="Certificate & Marksheet">Both (Cert + Marks)</option>
+                    <option value="Certificate">Certificate Only</option>
+                    <option value="Marksheet">Marksheet Only</option>
+                  </select>
+                </div>
+                <div class="col-sm-8">
+                  <label class="form-label" for="cmvQuery">Certificate No. or Reg No. <span class="req">*</span></label>
+                  <input class="form-control" id="cmvQuery" name="query" placeholder="e.g. CAMMS/CERT/2026/3100">
+                </div>
+              </div>
+              <div class="d-flex justify-between align-center flex-wrap gap-2 mt-3">
+                <div class="d-flex gap-2 flex-wrap align-center">
+                  <span class="tiny text-muted-2">Sample:</span>
+                  <button type="button" class="chip sz-sample-btn" data-cmv-sample="CAMMS/CERT/2026/3100">CAMMS/CERT/2026/3100</button>
+                  <button type="button" class="chip sz-sample-btn" data-cmv-sample="CAMMS/2026/1180">CAMMS/2026/1180</button>
+                </div>
+                <button class="btn btn-primary" type="submit"><i class="fas fa-shield-check me-1"></i> Validate Document</button>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-6">
+            <div id="certMarksheetResult" class="sz-result-placeholder">
+              <div class="sz-empty-state">
+                <i class="fas fa-file-circle-check"></i>
+                <b>Validate Certificate or Marksheet</b>
+                <span>View verified candidate name, course, obtained marks, grade, issuing centre, and issue date.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Scholarship -->
+    <section class="section-pad sz-anchor-sec" id="scholarship">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5">
+            <span class="eyebrow blue">Merit &amp; Fee Support</span>
+            <h2 style="font-size:28px;margin:8px 0 12px">TechVian Academy Scholarship Programme</h2>
+            <p style="color:var(--text-secondary)">We believe financial constraints should never hold back a motivated learner. Eligible students can receive <b>up to 50% tuition fee waiver</b> across job-oriented computer courses.</p>
+            <div class="sz-sch-tiers">
+              <div class="sz-tier">
+                <span class="sz-tier-badge">Up to 50% Off</span>
+                <div>
+                  <b>Merit Scholarship</b>
+                  <p>For students scoring 80%+ in 10th / 12th board exams or qualifying our scholarship assessment.</p>
+                </div>
+              </div>
+              <div class="sz-tier">
+                <span class="sz-tier-badge" style="background:#ecfdf5;color:#059669">Up to 35% Off</span>
+                <div>
+                  <b>Need-Based &amp; Girl Child Support</b>
+                  <p>Special fee concession for economically weaker families, single-parent learners, and female candidates.</p>
+                </div>
+              </div>
+              <div class="sz-tier">
+                <span class="sz-tier-badge" style="background:#fff7ed;color:#ea580c">Zero Cost Demo</span>
+                <div>
+                  <b>Free Career Counselling &amp; Trial Class</b>
+                  <p>Attend a free lab demo before applying so you choose the right skill track with confidence.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="demo-page-card" data-reveal>
+              <div class="demo-pop-head demo-page-head">
+                <div class="demo-pop-crest"><i class="fas fa-award"></i></div>
+                <div>
+                  <h2>Apply for Scholarship</h2>
+                  <p>Submit your details — our scholarship desk reviews applications within 48 hours</p>
+                </div>
+              </div>
+              <div class="demo-page-body">
+                <form id="scholarshipForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="schName">Full Name <span class="req">*</span></label>
+                      <input class="form-control" id="schName" name="name" placeholder="Your full name">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="schEmail">Email Address <span class="req">*</span></label>
+                      <input class="form-control" id="schEmail" name="email" type="email" placeholder="you@example.com">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="schPhone">Mobile Number <span class="req">*</span></label>
+                      <input class="form-control" id="schPhone" name="phone" inputmode="numeric" placeholder="10-digit mobile">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="schCourse">Preferred Course <span class="req">*</span></label>
+                      <select class="form-select" id="schCourse" name="course"></select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="schQual">Last Qualification &amp; % <span class="req">*</span></label>
+                      <input class="form-control" id="schQual" name="qualification" placeholder="e.g. 12th Pass — 84%">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="schCat">Scholarship Category <span class="req">*</span></label>
+                      <select class="form-select" id="schCat" name="category">
+                        <option value="">Select category</option>
+                        <option value="Merit-Based (80%+ Marks)">Merit-Based (80%+ Marks)</option>
+                        <option value="Need-Based / EWS">Need-Based / EWS</option>
+                        <option value="Girl Child Empowerment">Girl Child Empowerment</option>
+                        <option value="Skill India / Career Switcher">Skill India / Career Switcher</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="schReason">Why are you applying? <span class="req">*</span></label>
+                      <textarea class="form-control" id="schReason" name="reason" rows="3" placeholder="Tell us about your academic background and career goal (min 15 characters)..."></textarea>
+                    </div>
+                  </div>
+                  <button class="btn-demo-submit mt-4" type="submit"><i class="fas fa-paper-plane"></i> Submit Scholarship Application</button>
+                </form>
+                <div id="scholarshipSuccess" class="info-note green mt-3" style="display:none">
+                  <span class="ic"><i class="fas fa-check"></i></span>
+                  <div>
+                    <b>Scholarship application received!</b> Reference <span class="mono" data-sch-ref>SCH-2026-000000</span>. Our academic counsellor will contact you shortly for document verification.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+
+</html>
