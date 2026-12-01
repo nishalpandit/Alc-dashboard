@@ -25,20 +25,20 @@
 
   /* ---------------- Courses ---------------- */
   const categories = [
-    { id: 'cat-01', name: 'IT & Software' },
-    { id: 'cat-02', name: 'Accounting' },
-    { id: 'cat-03', name: 'Office Skills' },
-    { id: 'cat-04', name: 'Creative & Design' },
-    { id: 'cat-05', name: 'Soft Skills' },
-    { id: 'cat-06', name: 'Programming' },
-    { id: 'cat-07', name: 'Digital Marketing' }
+    { id: 'cat-01', name: 'Basic Courses with AI' },
+    { id: 'cat-02', name: 'Data & Accounting with AI' },
+    { id: 'cat-03', name: 'Development with AI' },
+    { id: 'cat-04', name: 'Creative & Designing with AI' },
+    { id: 'cat-05', name: 'Digital Marketing' },
+    { id: 'cat-06', name: 'AI Courses' },
+    { id: 'cat-07', name: 'Professional Courses' }
   ];
 
   const courses = [
     {
-      id: 'crs-01', code: 'WEB-101', name: 'Web Development & Coding', cat: 'IT & Software', level: 'Beginner → Intermediate',
+      id: 'crs-01', code: 'WEB-101', name: 'Web Development with AI', cat: 'Development with AI', level: 'Beginner → Intermediate',
       duration: '6 months', hours: 180, eligibility: '10th Pass', fee: 18000, regCharge: 50, cover: 'assets/img/course-webdev.jpg',
-      tagline: 'Build real websites with HTML, CSS, JavaScript and a taste of React.',
+      tagline: 'HTML, CSS, JavaScript, Bootstrap, Python and Django with AI-assisted workflows.',
       desc: 'A career-focused program that takes you from the very first line of HTML to deploying responsive, interactive websites. Includes daily lab practice, portfolio projects and interview preparation.',
       syllabus: [
         { title: 'Module 1 · Web Foundations', items: ['How the web works · browsers & servers', 'HTML5 semantic structure, forms & accessibility', 'CSS box model, Flexbox & Grid', 'Responsive design with media queries'] },
@@ -50,7 +50,7 @@
       seats: 30, enrolled: 128
     },
     {
-      id: 'crs-02', code: 'EXL-201', name: 'Advanced Excel & Data Analysis', cat: 'IT & Software', level: 'Intermediate',
+      id: 'crs-02', code: 'EXL-201', name: 'Advanced Excel & Data Analysis', cat: 'Data & Accounting with AI', level: 'Intermediate',
       duration: '3 months', hours: 90, eligibility: '12th Pass', fee: 8000, regCharge: 50, cover: 'assets/img/course-excel.jpg',
       tagline: 'Formulas, pivot tables, dashboards and interview-ready analytics skills.',
       desc: 'Master the spreadsheet skills employers actually test for — lookup functions, pivot tables, charts, data validation and dashboards built from real business data sets.',
@@ -63,7 +63,7 @@
       seats: 40, enrolled: 96
     },
     {
-      id: 'crs-03', code: 'TAL-101', name: 'Tally Prime with GST', cat: 'Accounting', level: 'Beginner',
+      id: 'crs-03', code: 'TAL-101', name: 'Tally Prime with GST', cat: 'Data & Accounting with AI', level: 'Beginner',
       duration: '3 months', hours: 100, eligibility: '12th / Commerce preferred', fee: 9000, regCharge: 50, cover: 'assets/img/course-tally.jpg',
       tagline: 'Accounting, inventory and GST filing on India\u2019s most-used accounting software.',
       desc: 'Learn double-entry accounting from scratch and apply it in Tally Prime — vouchers, ledgers, inventory, payroll and GST returns, with practice company data.',
@@ -76,7 +76,7 @@
       seats: 35, enrolled: 74
     },
     {
-      id: 'crs-04', code: 'HRD-301', name: 'Computer Hardware & Networking', cat: 'IT & Software', level: 'Beginner → Intermediate',
+      id: 'crs-04', code: 'HRD-301', name: 'Computer Hardware & Networking', cat: 'Development with AI', level: 'Beginner → Intermediate',
       duration: '6 months', hours: 160, eligibility: '10th Pass', fee: 15000, regCharge: 50, cover: 'assets/img/course-hardware.jpg',
       tagline: 'Assemble, troubleshoot and network computers — a hands-on technician course.',
       desc: 'A practical hardware course covering PC assembly, OS installation, troubleshooting, LAN setup and basic network security, taught in fully equipped labs.',
@@ -89,7 +89,7 @@
       seats: 24, enrolled: 52
     },
     {
-      id: 'crs-05', code: 'OFF-101', name: 'MS Office & Internet Fundamentals', cat: 'Office Skills', level: 'Beginner',
+      id: 'crs-05', code: 'OFF-101', name: 'MS-Office Package & Internet', cat: 'Basic Courses with AI', level: 'Beginner',
       duration: '2 months', hours: 60, eligibility: '8th Pass', fee: 5000, regCharge: 50, cover: 'assets/img/course-office.jpg',
       tagline: 'Word, Excel, PowerPoint, email and safe internet — the essential office toolkit.',
       desc: 'The perfect starting point for first-time computer users: typing, documents, spreadsheets, presentations, email etiquette and safe browsing.',
@@ -102,7 +102,7 @@
       seats: 45, enrolled: 210
     },
     {
-      id: 'crs-06', code: 'DTP-201', name: 'Desktop Publishing & Design', cat: 'Creative & Design', level: 'Beginner → Intermediate',
+      id: 'crs-06', code: 'DTP-201', name: 'DTP, Photoshop & CorelDRAW', cat: 'Creative & Designing with AI', level: 'Beginner → Intermediate',
       duration: '4 months', hours: 120, eligibility: '10th Pass', fee: 12000, regCharge: 50, cover: 'assets/img/course-dtp.jpg',
       tagline: 'Photoshop, CorelDRAW and page layout for print & social media.',
       desc: 'A design studio course: image editing, vector illustration, typography and print-ready layouts. Students finish with a portfolio of posters, cards and a magazine spread.',
@@ -115,7 +115,7 @@
       seats: 20, enrolled: 44
     },
     {
-      id: 'crs-07', code: 'ENG-101', name: 'Spoken English & Communication', cat: 'Soft Skills', level: 'Beginner',
+      id: 'crs-07', code: 'ENG-101', name: 'Spoken English & Communication', cat: 'Professional Courses', level: 'Beginner',
       duration: '3 months', hours: 72, eligibility: '10th Pass', fee: 7000, regCharge: 50, cover: 'assets/img/course-english.jpg',
       tagline: 'Speak clearly, write professionally and interview with confidence.',
       desc: 'Daily speaking practice in small batches, grammar foundations, interview role-plays, group discussions and professional writing — measured with weekly progress reviews.',
@@ -128,7 +128,7 @@
       seats: 25, enrolled: 88
     },
     {
-      id: 'crs-08', code: 'BAS-101', name: 'Basic Computer & Digital Literacy', cat: 'Office Skills', level: 'Beginner',
+      id: 'crs-08', code: 'BAS-101', name: 'Basic Computer & Digital Literacy', cat: 'Basic Courses with AI', level: 'Beginner',
       duration: '2 months', hours: 50, eligibility: 'Open to all', fee: 4000, regCharge: 50, cover: 'assets/img/course-basic.jpg',
       tagline: 'Your first step into computers — no prior experience needed.',
       desc: 'A gentle introduction to computers and the internet for absolute beginners, including government digital services, UPI safety and typing.',
@@ -141,7 +141,7 @@
       seats: 50, enrolled: 264
     },
     {
-      id: 'crs-09', code: 'PBI-201', name: 'Power BI & Business Analytics', cat: 'IT & Software', level: 'Intermediate',
+      id: 'crs-09', code: 'PBI-201', name: 'Power BI & Business Analytics', cat: 'Data & Accounting with AI', level: 'Intermediate',
       duration: '3 months', hours: 90, eligibility: '12th Pass', fee: 10500, regCharge: 50, cover: 'assets/img/course-excel.jpg',
       tagline: 'Transform raw business data into interactive Power BI dashboards and DAX reports.',
       desc: 'Master Power Query, data modelling, DAX formulas and interactive executive dashboards using real industry datasets for analyst roles.',
@@ -154,7 +154,7 @@
       seats: 30, enrolled: 84
     },
     {
-      id: 'crs-10', code: 'DCA-101', name: 'DCA (Diploma in Computer Applications)', cat: 'Office Skills', level: 'Beginner',
+      id: 'crs-10', code: 'DCA-101', name: 'DCA (Diploma in Computer Applications)', cat: 'Basic Courses with AI', level: 'Beginner',
       duration: '6 months', hours: 180, eligibility: '10th Pass', fee: 7500, regCharge: 50, cover: 'assets/img/course-office.jpg',
       tagline: 'Complete 6-month foundation diploma covering MS Office, internet and computer fundamentals.',
       desc: 'Job-oriented Diploma in Computer Applications covering Windows, MS Word, Excel, PowerPoint, database basics and digital office workflows.',
@@ -167,7 +167,7 @@
       seats: 45, enrolled: 192
     },
     {
-      id: 'crs-11', code: 'ADCA-201', name: 'ADCA (Advance Diploma in Computer Applications)', cat: 'IT & Software', level: 'Beginner → Intermediate',
+      id: 'crs-11', code: 'ADCA-201', name: 'ADCA (Advance Diploma in Computer Applications)', cat: 'Basic Courses with AI', level: 'Beginner → Intermediate',
       duration: '12 months', hours: 360, eligibility: '10th / 12th Pass', fee: 14500, regCharge: 50, cover: 'assets/img/course-basic.jpg',
       tagline: 'Comprehensive 1-year career diploma spanning Office, Tally Prime, DTP and Web basics.',
       desc: 'Our flagship 12-month Advance Diploma combining MS Office, Tally Prime with GST, Photoshop, CorelDRAW, HTML/CSS and Internet skills.',
@@ -180,7 +180,7 @@
       seats: 40, enrolled: 215
     },
     {
-      id: 'crs-12', code: 'GRD-201', name: 'Graphic Designing', cat: 'Creative & Design', level: 'Beginner → Intermediate',
+      id: 'crs-12', code: 'GRD-201', name: 'Graphic Designing with AI', cat: 'Creative & Designing with AI', level: 'Beginner → Intermediate',
       duration: '4 months', hours: 120, eligibility: '10th Pass', fee: 13000, regCharge: 50, cover: 'assets/img/course-dtp.jpg',
       tagline: 'Create brand identities, social media campaigns and print designs with industry tools.',
       desc: 'Hands-on Graphic Designing training covering visual hierarchy, typography, Adobe Photoshop, Illustrator and CorelDRAW with live client briefs.',
@@ -206,7 +206,7 @@
       seats: 30, enrolled: 94
     },
     {
-      id: 'crs-14', code: 'PRG-101', name: 'C Programming', cat: 'Programming', level: 'Beginner',
+      id: 'crs-14', code: 'PRG-101', name: 'C Programming', cat: 'Development with AI', level: 'Beginner',
       duration: '2 months', hours: 60, eligibility: '10th Pass', fee: 5500, regCharge: 50, cover: 'assets/img/course-webdev.jpg',
       tagline: 'Build rock-solid programming logic with variables, loops, pointers and data structures.',
       desc: 'Ideal first programming language for school/college students and beginners aiming to build strong algorithmic thinking.',
@@ -218,7 +218,7 @@
       seats: 35, enrolled: 108
     },
     {
-      id: 'crs-15', code: 'PRG-102', name: 'C++ Programming', cat: 'Programming', level: 'Beginner → Intermediate',
+      id: 'crs-15', code: 'PRG-102', name: 'C++ Programming', cat: 'Development with AI', level: 'Beginner → Intermediate',
       duration: '2 months', hours: 65, eligibility: 'Basic C / 10th Pass', fee: 6000, regCharge: 50, cover: 'assets/img/course-webdev.jpg',
       tagline: 'Learn Object-Oriented Programming (OOP) and STL problem-solving in modern C++.',
       desc: 'Structured C++ course bridging procedural code to Object-Oriented Programming, classes, inheritance, polymorphism and Standard Template Library.',
@@ -230,7 +230,7 @@
       seats: 35, enrolled: 86
     },
     {
-      id: 'crs-16', code: 'PRG-201', name: 'Java Programming', cat: 'Programming', level: 'Intermediate',
+      id: 'crs-16', code: 'PRG-201', name: 'Java Programming', cat: 'Development with AI', level: 'Intermediate',
       duration: '3 months', hours: 100, eligibility: '12th Pass / Basic Coding', fee: 9500, regCharge: 50, cover: 'assets/img/course-webdev.jpg',
       tagline: 'Core Java, OOP, Collections and JDBC for enterprise software development careers.',
       desc: 'Practical Core Java programming covering JVM architecture, OOP design, exception handling, multithreading, Collections Framework and database connectivity.',
@@ -242,7 +242,7 @@
       seats: 30, enrolled: 92
     },
     {
-      id: 'crs-17', code: 'PRG-202', name: 'Python Programming', cat: 'Programming', level: 'Beginner → Intermediate',
+      id: 'crs-17', code: 'PRG-202', name: 'Python Programming with AI', cat: 'Development with AI', level: 'Beginner → Intermediate',
       duration: '3 months', hours: 95, eligibility: '10th / 12th Pass', fee: 9000, regCharge: 50, cover: 'assets/img/course-webdev.jpg',
       tagline: 'Learn Python from scratch — automation, data handling, OOP and real-world mini projects.',
       desc: 'Beginner-friendly yet industry-focused Python course covering syntax, data structures, file/API automation and an introduction to data analysis.',
@@ -254,7 +254,7 @@
       seats: 35, enrolled: 134
     },
     {
-      id: 'crs-18', code: 'VID-201', name: 'Video Editing & Motion Graphics', cat: 'Creative & Design', level: 'Beginner → Intermediate',
+      id: 'crs-18', code: 'VID-201', name: 'Video Editing & Motion Graphics', cat: 'Creative & Designing with AI', level: 'Beginner → Intermediate',
       duration: '3 months', hours: 90, eligibility: '10th Pass', fee: 11500, regCharge: 50, cover: 'assets/img/gallery-hands.jpg',
       tagline: 'Edit YouTube videos, reels, promos and cinematic stories with Premiere Pro & After Effects.',
       desc: 'Hands-on Video Editing training covering timeline storytelling, colour grading, audio mixing, motion titles and social media video formats.',
@@ -264,6 +264,114 @@
       ],
       outcomes: ['Edit crisp commercial & YouTube videos', 'Colour grade & balance audio', 'Create animated titles & reels', 'Work as a freelance or agency Video Editor'],
       seats: 20, enrolled: 68
+    },
+    {
+      id: 'crs-19', code: 'DFA-101', name: 'DFA (Diploma in Financial Accounting)', cat: 'Basic Courses with AI', level: 'Beginner → Intermediate',
+      duration: '6 months', hours: 180, eligibility: '10th / 12th Pass', fee: 11000, regCharge: 50, cover: 'assets/img/course-tally.jpg',
+      tagline: 'Master computerized accounting, Tally Prime with GST, MS Excel and payroll.',
+      desc: 'Job-oriented Financial Accounting diploma covering manual accounting principles, Tally Prime, GST filing, TDS and spreadsheet reporting.',
+      syllabus: [
+        { title: 'Module 1 · Accounting & MS Excel', items: ['Double-entry bookkeeping & vouchers', 'Excel financial formulas & reports', 'Bank reconciliation statements'] },
+        { title: 'Module 2 · Tally Prime & GST', items: ['Ledger, inventory & invoicing', 'GSTR-1, GSTR-3B & e-way bills', 'Payroll & TDS compliance'] }
+      ],
+      outcomes: ['Handle day-to-day company accounts', 'Prepare GST-compliant invoices & returns', 'Manage payroll & stock reports', 'Work as an Accounts Executive'],
+      seats: 35, enrolled: 112
+    },
+    {
+      id: 'crs-20', code: 'TYP-101', name: 'Computer Typing (English & Hindi)', cat: 'Basic Courses with AI', level: 'Beginner',
+      duration: '2 months', hours: 50, eligibility: '8th Pass', fee: 3500, regCharge: 50, cover: 'assets/img/course-office.jpg',
+      tagline: 'Build 40+ WPM accuracy in English & Hindi typing for government and office exams.',
+      desc: 'Structured touch-typing practice with speed drills, accuracy tests and formatting exercises tailored for SSC, state clerical exams and office roles.',
+      syllabus: [
+        { title: 'Module 1 · Touch Typing & Accuracy', items: ['Home-row finger placement & posture', 'Speed building drills (20 to 40+ WPM)', 'Numeric keypad mastery'] },
+        { title: 'Module 2 · Exam & Office Formatting', items: ['Hindi Mangal / Kruti Dev typing basics', 'Timed mock typing tests', 'Document formatting under time limits'] }
+      ],
+      outcomes: ['Type 40+ WPM with 95%+ accuracy', 'Clear clerical & govt typing tests', 'Work faster on official documents', 'Handle bilingual data entry'],
+      seats: 40, enrolled: 146
+    },
+    {
+      id: 'crs-21', code: 'CNV-101', name: 'Canva & AI Design', cat: 'Creative & Designing with AI', level: 'Beginner',
+      duration: '2 months', hours: 50, eligibility: 'Open to all', fee: 5500, regCharge: 50, cover: 'assets/img/course-dtp.jpg',
+      tagline: 'Create social media posts, reels, brand kits and presentations rapidly with Canva & AI.',
+      desc: 'Practical visual communication course using Canva Pro workflows, AI magic tools, brand templates and short-form content layouts.',
+      syllabus: [
+        { title: 'Module 1 · Canva Essentials', items: ['Layouts, colour palettes & typography', 'Social media carousels, flyers & posters', 'Brand kits & reusable templates'] },
+        { title: 'Module 2 · AI Design Workflows', items: ['AI image generation & background removal', 'Short reels & presentation decks', 'Client-ready export & delivery'] }
+      ],
+      outcomes: ['Design agency-grade social posts', 'Build reusable brand kits', 'Speed up design with AI tools', 'Deliver freelance creative packages'],
+      seats: 30, enrolled: 89
+    },
+    {
+      id: 'crs-22', code: 'ANM-201', name: '2D Animation & Visual Storytelling', cat: 'Creative & Designing with AI', level: 'Beginner → Intermediate',
+      duration: '4 months', hours: 120, eligibility: '10th Pass', fee: 13500, regCharge: 50, cover: 'assets/img/gallery-hands.jpg',
+      tagline: 'Character rigging, keyframe animation and explainer videos from concept to export.',
+      desc: 'Learn 2D character illustration, storyboarding, frame-by-frame & rigged motion, lip-syncing and explainer video production.',
+      syllabus: [
+        { title: 'Module 1 · Storyboarding & Assets', items: ['Principles of animation', 'Vector character & background design', 'Scene composition & timing'] },
+        { title: 'Module 2 · Rigging & Production', items: ['Keyframe & bone animation', 'Voiceover sync & sound effects', 'Exporting animated explainers'] }
+      ],
+      outcomes: ['Create 2D explainer videos', 'Animate characters & scenes', 'Storyboard visual narratives', 'Build an animation showreel'],
+      seats: 20, enrolled: 42
+    },
+    {
+      id: 'crs-23', code: 'GAI-201', name: 'Generative AI & Prompt Engineering', cat: 'AI Courses', level: 'Beginner → Intermediate',
+      duration: '2 months', hours: 60, eligibility: '12th Pass', fee: 9500, regCharge: 50, cover: 'assets/img/course-webdev.jpg',
+      tagline: 'Master LLMs, structured prompting, AI image/video generation and workflow automation.',
+      desc: 'Hands-on Generative AI course covering prompt frameworks, ChatGPT/Claude/Gemini workflows, AI content & image pipelines, and custom assistants.',
+      syllabus: [
+        { title: 'Module 1 · Prompt Engineering', items: ['Zero-shot, few-shot & chain-of-thought prompts', 'Research, writing & coding workflows', 'Fact-checking & safe AI practices'] },
+        { title: 'Module 2 · Multimodal & Automation', items: ['AI image & presentation generation', 'No-code AI workflow automation', 'Capstone: custom productivity assistant'] }
+      ],
+      outcomes: ['Write high-precision prompts', 'Automate research & content tasks', 'Use multimodal AI tools effectively', 'Apply AI across business workflows'],
+      seats: 35, enrolled: 118
+    },
+    {
+      id: 'crs-24', code: 'AIP-101', name: 'AI Tools & Workplace Productivity', cat: 'AI Courses', level: 'Beginner',
+      duration: '1.5 months', hours: 45, eligibility: '10th Pass', fee: 6500, regCharge: 50, cover: 'assets/img/course-office.jpg',
+      tagline: 'Boost daily speed 5x across documents, Excel, presentations, emails and research.',
+      desc: 'Designed for students, office staff and entrepreneurs to apply practical AI copilots in spreadsheets, reports, meetings and marketing.',
+      syllabus: [
+        { title: 'Module 1 · Office AI Copilots', items: ['AI-assisted Word reports & emails', 'AI formula generation & Excel analysis', 'Instant slide deck creation'] },
+        { title: 'Module 2 · Research & Personal Workflow', items: ['Meeting summaries & action tracking', 'Voice, translation & study tools', 'Daily workplace productivity project'] }
+      ],
+      outcomes: ['Draft reports & emails in minutes', 'Generate complex Excel formulas via AI', 'Summarize documents & meetings', 'Stand out in modern office roles'],
+      seats: 40, enrolled: 104
+    },
+    {
+      id: 'crs-25', code: 'PGD-301', name: 'PGDCA (Post Graduate Diploma in Computer Applications)', cat: 'Professional Courses', level: 'Intermediate',
+      duration: '12 months', hours: 400, eligibility: 'Graduate', fee: 19500, regCharge: 50, cover: 'assets/img/course-basic.jpg',
+      tagline: 'Recognized 1-year postgraduate computer diploma covering programming, DBMS, web and MIS.',
+      desc: 'Comprehensive postgraduate programme for graduates targeting IT roles, government eligibility and enterprise software administration.',
+      syllabus: [
+        { title: 'Module 1 · Systems, Office & DBMS', items: ['Operating systems & IT fundamentals', 'Advanced Office & MIS reporting', 'SQL & relational database management'] },
+        { title: 'Module 2 · Programming & Web', items: ['C, Python & OOP concepts', 'Web technologies (HTML, CSS, JS)', 'Software project & final viva'] }
+      ],
+      outcomes: ['Build database-backed applications', 'Qualify for PGDCA-required govt jobs', 'Manage enterprise IT & MIS systems', 'Deliver a complete capstone project'],
+      seats: 30, enrolled: 76
+    },
+    {
+      id: 'crs-26', code: 'CTT-301', name: 'Computer Teacher Training (CTT)', cat: 'Professional Courses', level: 'Intermediate',
+      duration: '12 months', hours: 360, eligibility: '12th Pass / Graduate', fee: 16500, regCharge: 50, cover: 'assets/img/gallery-classroom.jpg',
+      tagline: 'Prepare to teach IT, Office, Tally and Coding in schools and training institutes.',
+      desc: 'Combines core technical mastery with classroom pedagogy, lab management, lesson planning and student assessment techniques.',
+      syllabus: [
+        { title: 'Module 1 · Core IT Curriculum', items: ['MS Office, Internet & Hardware basics', 'Tally Prime & DTP fundamentals', 'Programming & Web basics'] },
+        { title: 'Module 2 · Teaching Methodology', items: ['Lesson planning & lab demonstrations', 'Student evaluation & question paper design', 'Micro-teaching practicals'] }
+      ],
+      outcomes: ['Teach school & institute computer batches', 'Manage computer lab practicals', 'Design assessments & lesson plans', 'Qualify for faculty roles at ALCs'],
+      seats: 25, enrolled: 58
+    },
+    {
+      id: 'crs-27', code: 'STN-201', name: 'Stenography & Office Secretarial Practice', cat: 'Professional Courses', level: 'Beginner → Intermediate',
+      duration: '6 months', hours: 180, eligibility: '12th Pass', fee: 9500, regCharge: 50, cover: 'assets/img/course-office.jpg',
+      tagline: 'Shorthand speed building, transcription and executive office administration.',
+      desc: 'Focused training for SSC Stenographer, court and executive assistant roles covering Pitman shorthand, transcription accuracy and office correspondence.',
+      syllabus: [
+        { title: 'Module 1 · Shorthand Foundations', items: ['Consonants, vowels & grammalogues', 'Phraseography & contractions', 'Dictation drills (40 to 80+ WPM)'] },
+        { title: 'Module 2 · Transcription & Office Practice', items: ['Computer transcription accuracy', 'Official drafting & filing systems', 'Timed SSC-pattern mock tests'] }
+      ],
+      outcomes: ['Take shorthand dictation at 80+ WPM', 'Transcribe notes accurately on PC', 'Draft formal office correspondence', 'Prepare for SSC & court steno exams'],
+      seats: 30, enrolled: 64
     }
   ];
 
@@ -638,9 +746,9 @@
   ];
 
   const org = {
-    name: 'CAMMS Skill Council', short: 'CAMMS', brandName: 'TECHNIAN Academy',
-    tagline: 'Skills that get you hired.',
-    email: 'hello@camms.in', phone: '+91 651 234 5678', altPhone: '+91 98350 11223',
+    name: 'TechVian Academy', short: 'TechVian', brandName: 'TechVian Academy',
+    tagline: 'Learn • Practice • Grow',
+    email: 'hello@techvian.in', phone: '+91 651 234 5678', altPhone: '+91 98350 11223',
     callPhone: '+919835011223', whatsapp: '919835011223',
     address: '3rd Floor, Skyline Tower, Kanke Road, Ranchi, Jharkhand 834008',
     signatory1: 'Dr. R. N. Prasad, Director', signatory2: 'Anita Sharma, Registrar',

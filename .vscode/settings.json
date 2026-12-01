@@ -1,0 +1,19 @@
+{
+    "workbench.colorCustomizations": {
+        "glaze.active": "Default Dark Modern",
+        "[Default Dark Modern]": {
+            "titleBar.activeBackground": "#6243d3",
+            "titleBar.activeForeground": "#eaeaeb",
+            "titleBar.inactiveBackground": "#532cbe",
+            "titleBar.inactiveForeground": "#b7b7bd",
+            "titleBar.border": "#6446d4",
+            "statusBar.background": "#664dd3",
+            "statusBar.foreground": "#eaeaeb",
+            "statusBar.border": "#6850d4",
+            "statusBar.focusBorder": "#6567f1",
+            "activityBar.background": "#5726cd",
+            "activityBar.foreground": "#e8e8ea",
+            "activityBar.activeBorder": "#5551ec"
+        }
+    }
+}

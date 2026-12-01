@@ -15,20 +15,22 @@
       href: 'about.html', label: 'About Us', page: 'about', match: ['about', 'blog', 'blog-detail'],
       children: [
         { href: 'about.html', label: 'About Our Institute' },
-        { href: 'index.html#aboutTechnian', label: 'Our Story & Vision' },
-        { href: 'index.html#whyTechnian', label: 'Why Choose TECHNIAN' },
+        { href: 'index.html#aboutTechVian', label: 'Our Story & Vision' },
+        { href: 'index.html#whyTechVian', label: 'Why Choose TechVian Academy' },
         { href: 'blog.html', label: 'Blog & Notices' }
       ]
     },
     {
       href: 'courses.html', label: 'Courses', page: 'courses', match: ['courses', 'course-detail'],
       children: [
-        { href: 'courses.html', label: 'All Courses (18+)' },
-        { href: 'course-detail.html?id=crs-01', label: 'Web Development & Coding' },
-        { href: 'course-detail.html?id=crs-09', label: 'Power BI & Advanced Excel' },
-        { href: 'course-detail.html?id=crs-11', label: 'DCA & ADCA Diplomas' },
-        { href: 'course-detail.html?id=crs-03', label: 'Tally Prime with GST' },
-        { href: 'course-detail.html?id=crs-13', label: 'Digital Marketing & Design' }
+        { href: 'courses.html', label: 'All Courses (27)' },
+        { href: 'courses.html?cat=Basic+Courses+with+AI', label: 'Basic Courses with AI' },
+        { href: 'courses.html?cat=Data+%26+Accounting+with+AI', label: 'Data & Accounting with AI' },
+        { href: 'courses.html?cat=Development+with+AI', label: 'Development with AI' },
+        { href: 'courses.html?cat=Creative+%26+Designing+with+AI', label: 'Creative & Designing with AI' },
+        { href: 'courses.html?cat=Digital+Marketing', label: 'Digital Marketing' },
+        { href: 'courses.html?cat=AI+Courses', label: 'AI Courses' },
+        { href: 'courses.html?cat=Professional+Courses', label: 'Professional Courses' }
       ]
     },
     {
@@ -83,7 +85,7 @@
       '<div class="council-topbar">' +
         '<div class="container">' +
           '<div class="topbar-left">' +
-            '<span class="tb-item"><i class="fas fa-landmark text-warning"></i> <b>CAMMS</b> Skill &amp; Vocational Training Council</span>' +
+            '<span class="tb-item"><i class="fas fa-landmark text-warning"></i> <b>TechVian Academy</b> · Learn • Practice • Grow</span>' +
             '<span class="tb-sep">|</span>' +
             '<span class="tb-item tb-hide-sm"><i class="fas fa-certificate text-warning"></i> ISO 9001:2015 Certified</span>' +
           '</div>' +
@@ -95,9 +97,8 @@
         '</div>' +
       '</div>' +
       '<div class="container"><div class="nav-shell">' +
-        '<a class="brand" href="' + link('index.html') + '" aria-label="CAMMS home">' +
-          '<span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.6 7.5 12 12l9.4-4.5L12 3Z"/><path d="M6 10v5.2c0 1.5 2.7 3.3 6 3.3s6-1.8 6-3.3V10"/><path d="M21.4 7.5v6"/></svg></span>' +
-          '<span class="brand-name">CAMMS<small>Skill Council</small></span>' +
+        '<a class="brand" href="' + link('index.html') + '" aria-label="TechVian Academy home">' +
+          '<img src="' + link('assets/img/logo.jpeg') + '" alt="TechVian Academy" class="brand-logo-img">' +
         '</a>' +
         '<nav class="nav-menu" aria-label="Primary">' + links + '</nav>' +
         '<div class="nav-cta">' +
@@ -179,8 +180,8 @@
     host.innerHTML =
       '<div class="container"><div class="footer-grid">' +
         '<div>' +
-          '<a class="brand" href="' + link('index.html') + '"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.6 7.5 12 12l9.4-4.5L12 3Z"/><path d="M6 10v5.2c0 1.5 2.7 3.3 6 3.3s6-1.8 6-3.3V10"/><path d="M21.4 7.5v6"/></svg></span><span class="brand-name" style="color:#fff">CAMMS<small style="color:#64748b">Skill Council</small></span></a>' +
-          '<p class="footer-about">A transparent skill certification platform connecting students, authorised learning centres and employers across India.</p>' +
+          '<a class="brand" href="' + link('index.html') + '" aria-label="TechVian Academy"><img src="' + link('assets/img/logo.jpeg') + '" alt="TechVian Academy" class="brand-logo-img"></a>' +
+          '<p class="footer-about">TechVian Academy — a transparent skill certification platform connecting students, authorised learning centres and employers across India.</p>' +
           '<div class="social-row">' +
             '<a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="X">𝕏</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="YouTube">▶</a>' +
           '</div>' +
@@ -629,6 +630,13 @@
     grid.innerHTML = courses.map(courseCard).join('');
     var countEl = document.querySelector('#courseCount');
     if (countEl) countEl.textContent = courses.length;
+    var initCat = CM.qs('cat');
+    if (initCat && pills) {
+      var targetBtn = Array.prototype.find.call(pills.querySelectorAll('.filter-pill'), function (p) {
+        return p.getAttribute('data-filter') === initCat;
+      });
+      if (targetBtn) targetBtn.click();
+    }
     initSwipers();
   }
 
@@ -639,7 +647,7 @@
     var id = CM.qs('id') || 'crs-01';
     var c = CM.get.course(id);
     if (!c.id) c = CM.get.courses()[0];
-    document.title = c.name + ' — CAMMS';
+    document.title = c.name + ' — TechVian Academy';
     var heroArt = document.querySelector('#cdArt');
     if (heroArt) heroArt.innerHTML = '<img src="' + CM.asset(c.cover) + '" alt="">';
     host.innerHTML =
@@ -680,8 +688,13 @@
           '<dl class="kv"><dt>Eligibility</dt><dd>' + CM.esc(c.eligibility) + '</dd></dl>' +
           '<dl class="kv"><dt>Level</dt><dd>' + CM.esc(c.level) + '</dd></dl>' +
           '<dl class="kv"><dt>Seats</dt><dd>' + c.seats + ' per batch</dd></dl>' +
+          '<div class="mt-3 pt-2" style="border-top:1px dashed #e2e8f0;display:grid;gap:8px">' +
+            '<div><label class="form-label tiny" for="cdMode" style="margin-bottom:3px">Mode</label><select class="form-select form-select-sm" id="cdMode"><option value="Offline">Offline (Centre Lab)</option><option value="Online">Online (Live / Remote)</option></select></div>' +
+            '<div><label class="form-label tiny" for="cdBatch" style="margin-bottom:3px">Batch</label><select class="form-select form-select-sm" id="cdBatch"><option value="Morning">Morning</option><option value="Afternoon">Afternoon</option><option value="Evening">Evening</option></select></div>' +
+            '<div><label class="form-label tiny" for="cdPayment" style="margin-bottom:3px">Payment</label><select class="form-select form-select-sm" id="cdPayment"><option value="Full Payment">Full Payment</option><option value="Instalments">Instalments</option></select></div>' +
+          '</div>' +
           '<div class="mt-3" style="display:grid;gap:9px">' +
-            '<a class="btn btn-accent btn-lg w-100" href="' + link('student-register.html') + '?course=' + c.id + '">Enrol as Student</a>' +
+            '<a class="btn btn-accent btn-lg w-100" id="cdEnrolBtn" href="' + link('student-register.html') + '?course=' + c.id + '&mode=Offline&batch=Morning&payment=Full+Payment">Enrol as Student</a>' +
             '<a class="btn btn-outline w-100" href="' + link('contact.html') + '?course=' + encodeURIComponent(c.name) + '">Ask a question</a>' +
           '</div>' +
           '<div class="tiny text-muted-2 mt-3" style="text-align:center"><i class="fas fa-lightbulb"></i> Fees are collected by your authorised learning centre.</div>' +
@@ -691,6 +704,19 @@
             return '<div class="d-flex align-center gap-2" style="padding:7px 0;border-bottom:1px dashed #eef2f7;font-size:12.5px">' + CM.avatar(a.name, 28) +
               '<div><b style="color:var(--text-primary)">' + CM.esc(a.name) + '</b><div class="tiny text-muted-2">' + CM.esc(a.city) + '</div></div></div>';
           }).join('') + '</div>';
+      var syncEnrolHref = function () {
+        var b = document.getElementById('cdEnrolBtn');
+        if (!b) return;
+        var m = document.getElementById('cdMode').value;
+        var ba = document.getElementById('cdBatch').value;
+        var p = document.getElementById('cdPayment').value;
+        b.href = link('student-register.html') + '?course=' + encodeURIComponent(c.id) +
+          '&mode=' + encodeURIComponent(m) + '&batch=' + encodeURIComponent(ba) + '&payment=' + encodeURIComponent(p);
+      };
+      ['cdMode', 'cdBatch', 'cdPayment'].forEach(function (eid) {
+        var el = document.getElementById(eid);
+        if (el) el.addEventListener('change', syncEnrolHref);
+      });
     }
     if (document.querySelector('#cdCtaCourse')) {
       document.querySelector('#cdCtaCourse').value = c.name;
@@ -759,7 +785,7 @@
     if (!host) return;
     var b = CM.get.blog(CM.qs('id') || 'blog-01');
     if (!b.id) b = CM.get.blogs()[0];
-    document.title = b.title + ' — CAMMS Blog';
+    document.title = b.title + ' — TechVian Academy Blog';
     host.innerHTML =
       '<div class="cm-breadcrumb"><a href="' + link('index.html') + '">Home</a><span class="sep">/</span><a href="' + link('blog.html') + '">Blog</a><span class="sep">/</span><span>' + CM.esc(b.tag) + '</span></div>' +
       '<span class="tag">' + CM.esc(b.tag) + '</span>' +
@@ -840,6 +866,13 @@
           return '<option value="' + a.id + '">' + CM.esc(a.name) + ' — ' + CM.esc(a.city) + '</option>';
         }).join('');
       }
+      ['mode', 'batch', 'payment'].forEach(function (k) {
+        var val = CM.qs(k);
+        var f = regForm.querySelector('[name="' + k + '"]');
+        if (val && f) {
+          Array.prototype.forEach.call(f.options, function (opt) { if (opt.value === val) f.value = val; });
+        }
+      });
       var step = 0;
       function goTo(n) {
         var panels = regForm.querySelectorAll('.step-panel');
@@ -876,9 +909,14 @@
           var agree = regForm.querySelector('[name="agree"]');
           if (!agree.checked) { CM.toast('Please accept the declaration to continue.', 'error'); return; }
           var name = (regForm.querySelector('[name="firstName"]').value + ' ' + regForm.querySelector('[name="lastName"]').value).trim();
+          var modeVal = regForm.querySelector('[name="mode"]') ? regForm.querySelector('[name="mode"]').value : 'Offline';
+          var batchVal = regForm.querySelector('[name="batch"]') ? regForm.querySelector('[name="batch"]').value : 'Morning';
+          var payVal = regForm.querySelector('[name="payment"]') ? regForm.querySelector('[name="payment"]').value : 'Full Payment';
           var confirmBody = '<div class="text-center"><div class="pay-icon"><i class="fas fa-check"></i></div><p class="pay-lead">A registration number will be generated and your profile will be sent to your chosen centre.</p>' +
             '<div class="pay-rows" style="text-align:left"><div class="pay-row"><span>Name</span><b>' + CM.esc(name) + '</b></div>' +
             '<div class="pay-row"><span>Course</span><b>' + CM.esc(CM.get.course(regForm.querySelector('[name="course"]').value).name) + '</b></div>' +
+            '<div class="pay-row"><span>Mode &amp; Batch</span><b>' + CM.esc(modeVal + ' · ' + batchVal) + '</b></div>' +
+            '<div class="pay-row"><span>Payment Plan</span><b>' + CM.esc(payVal) + '</b></div>' +
             '<div class="pay-row"><span>Eligibility preview</span><b>Open</b></div></div>' +
             '<div class="info-note blue mt-3" style="text-align:left"><span class="ic"><i class="fas fa-circle-info"></i></span><span>Course fees are paid directly to the centre. The registration charge (baseline ₹50) is paid by the ALC from its wallet.</span></div></div>';
           var m = CM.modal({
@@ -998,7 +1036,7 @@
     var rawPhone = (org.callPhone || org.altPhone || '+919835011223').replace(/[^\d+]/g, '');
     var waNum = (org.whatsapp || rawPhone).replace(/\D/g, '');
     if (waNum.length === 10) waNum = '91' + waNum;
-    var waMsg = encodeURIComponent('Hello TECHNIAN Academy! I would like to book a Free Demo class and get course details.');
+    var waMsg = encodeURIComponent('Hello TechVian Academy! I would like to book a Free Demo class and get course details.');
     return {
       telHref: 'tel:' + rawPhone,
       waHref: 'https://wa.me/' + waNum + '?text=' + waMsg
@@ -1099,7 +1137,7 @@
       '<a class="sad-btn sad-wa" href="' + contacts.waHref + '" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">' +
         '<i class="fab fa-whatsapp"></i><span class="sad-label">WhatsApp</span>' +
       '</a>' +
-      '<a class="sad-btn sad-call" href="' + contacts.telHref + '" aria-label="Call TECHNIAN">' +
+      '<a class="sad-btn sad-call" href="' + contacts.telHref + '" aria-label="Call TechVian Academy">' +
         '<i class="fas fa-phone-alt"></i><span class="sad-label">Call Us</span>' +
       '</a>' +
       '<a class="sad-btn sad-demo" href="' + link('free-demo.html') + '" aria-label="Book Free Demo">' +
