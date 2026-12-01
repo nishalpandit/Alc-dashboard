@@ -44,6 +44,23 @@
       ]
     },
     {
+      href: 'online-learning.html', label: 'Online Learning', page: 'online-learning', match: ['online-learning'],
+      children: [
+        { href: 'online-learning.html#catalogue', label: 'Course Catalogue' },
+        { href: 'online-learning.html#recorded', label: 'Recorded Classes' },
+        { href: 'online-learning.html#live', label: 'Live Classes' },
+        { href: 'online-learning.html#free-courses', label: 'Free Courses' }
+      ]
+    },
+    {
+      href: 'career-placement.html', label: 'Career & Placement', page: 'career-placement', match: ['career-placement'],
+      children: [
+        { href: 'career-placement.html#internships', label: 'Internship programs & projects' },
+        { href: 'career-placement.html#jobs', label: 'Jobs' },
+        { href: 'career-placement.html#guidance', label: 'Placement support & career guidance' }
+      ]
+    },
+    {
       href: 'alc.html', label: 'ALCs', page: 'alc', match: ['alc'],
       children: [
         { href: 'alc.html', label: 'Find Nearest Centre' },
@@ -198,6 +215,8 @@
         '</div>' +
         '<div><h6>Explore</h6><ul class="footer-links">' +
           '<li><a href="' + link('courses.html') + '">All Courses</a></li>' +
+          '<li><a href="' + link('online-learning.html') + '">Online Learning</a></li>' +
+          '<li><a href="' + link('career-placement.html') + '">Career &amp; Placement</a></li>' +
           '<li><a href="' + link('free-demo.html') + '">Free Demo</a></li>' +
           '<li><a href="' + link('alc.html') + '">Our Centres</a></li>' +
           '<li><a href="' + link('gallery.html') + '">Gallery</a></li>' +
@@ -631,8 +650,43 @@
     var grid = document.querySelector('#courseGrid');
     if (!grid) return;
     var courses = CM.get.courses();
+    var heroTotal = document.querySelector('#heroCourseTotal');
+    if (heroTotal) heroTotal.textContent = courses.length;
+
+    /* Quick Online / Offline Enrolment Bar */
+    var enrolCourseSel = document.querySelector('#cpEnrolCourse');
+    if (enrolCourseSel) {
+      enrolCourseSel.innerHTML = courses.map(function (c) {
+        return '<option value="' + CM.esc(c.id) + '">' + CM.esc(c.name) + ' (' + CM.esc(c.duration) + ' · ' + CM.money(c.fee) + ')</option>';
+      }).join('');
+    }
+    var enrolForm = document.querySelector('#coursePageEnrolForm');
+    if (enrolForm) {
+      enrolForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var cid = enrolForm.querySelector('[name="course"]').value;
+        var mode = enrolForm.querySelector('[name="mode"]').value;
+        var batch = enrolForm.querySelector('[name="batch"]').value;
+        var payment = enrolForm.querySelector('[name="payment"]').value;
+        window.location.href = link('student-register.html') + '?course=' + encodeURIComponent(cid) +
+          '&mode=' + encodeURIComponent(mode) + '&batch=' + encodeURIComponent(batch) + '&payment=' + encodeURIComponent(payment);
+      });
+    }
+
     var cats = ['All'].concat(CM.DB().categories.map(function (c) { return c.name; }));
     var pills = document.querySelector('#courseFilters');
+    var searchInput = document.querySelector('#courseSearchInput');
+    var activeCat = 'All';
+    function applyCourseFilter() {
+      var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      grid.querySelectorAll('.fade-item').forEach(function (card) {
+        var catOk = activeCat === 'All' || card.getAttribute('data-cat') === activeCat;
+        var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+        card.classList.toggle('hide', !(catOk && textOk));
+      });
+      var countEl = document.querySelector('#courseCount');
+      if (countEl) countEl.textContent = grid.querySelectorAll('.fade-item:not(.hide)').length;
+    }
     if (pills) {
       pills.innerHTML = cats.map(function (c, i) {
         return '<button class="filter-pill' + (i === 0 ? ' active' : '') + '" type="button" data-filter="' + CM.esc(c) + '">' + CM.esc(c) + '</button>';
@@ -642,15 +696,11 @@
         if (!b) return;
         pills.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.remove('active'); });
         b.classList.add('active');
-        var f = b.getAttribute('data-filter');
-        grid.querySelectorAll('.fade-item').forEach(function (card) {
-          var show = f === 'All' || card.getAttribute('data-cat') === f;
-          card.classList.toggle('hide', !show);
-        });
-        var countEl = document.querySelector('#courseCount');
-        if (countEl) countEl.textContent = grid.querySelectorAll('.fade-item:not(.hide)').length;
+        activeCat = b.getAttribute('data-filter');
+        applyCourseFilter();
       });
     }
+    if (searchInput) searchInput.addEventListener('input', applyCourseFilter);
     grid.innerHTML = courses.map(courseCard).join('');
     var countEl = document.querySelector('#courseCount');
     if (countEl) countEl.textContent = courses.length;
@@ -1412,6 +1462,127 @@
     }
   }
 
+  /* ---------------- Online Learning & Career Placement Pages ---------------- */
+  function initOnlineLearning() {
+    var grid = document.querySelector('#olCourseGrid');
+    var pills = document.querySelector('#olCatFilters');
+    if (!grid) return;
+    var courses = CM.get.courses();
+    var cats = ['All'].concat(CM.DB().categories.map(function (c) { return c.name; }));
+    function renderOl(cat) {
+      var list = courses.filter(function (c) { return cat === 'All' || c.cat === cat; }).slice(0, 9);
+      grid.innerHTML = list.map(function (c) {
+        return '<div class="col-12 col-sm-6 col-lg-4">' +
+          '<article class="course-card" data-cat="' + CM.esc(c.cat) + '">' +
+          '<div class="cc-thumb"><img src="' + CM.asset(c.cover) + '" alt="' + CM.esc(c.name) + '" loading="lazy">' +
+            '<div class="cc-badges"><span class="cc-cat">' + CM.esc(c.cat) + '</span></div>' +
+            '<span class="cc-dur"><i class="fas fa-video"></i> Online · ' + CM.esc(c.duration) + '</span></div>' +
+          '<div class="cc-body">' +
+            '<h3 class="cc-title"><a href="' + link('course-detail.html') + '?id=' + c.id + '">' + CM.esc(c.name) + '</a></h3>' +
+            '<div class="cc-meta"><span><i class="fas fa-clock"></i> ' + c.hours + ' hrs</span><span><i class="fas fa-circle-play"></i> Live + Recorded</span></div>' +
+            '<p class="cc-desc">' + CM.esc(c.tagline) + '</p>' +
+            '<div class="cc-foot"><div class="cc-fee"><b>' + CM.money(c.fee) + '</b><small>online fee</small></div>' +
+              '<div class="cc-actions"><a class="btn btn-outline btn-sm" href="' + link('free-demo.html') + '?course=' + encodeURIComponent(c.name) + '">Free Demo</a>' +
+              '<a class="btn btn-accent btn-sm" href="' + link('student-register.html') + '?course=' + c.id + '&mode=Online">Enrol Online</a></div></div>' +
+          '</div></article></div>';
+      }).join('');
+    }
+    if (pills) {
+      pills.innerHTML = cats.map(function (c, i) {
+        return '<button class="filter-pill' + (i === 0 ? ' active' : '') + '" type="button" data-filter="' + CM.esc(c) + '">' + CM.esc(c) + '</button>';
+      }).join('');
+      pills.addEventListener('click', function (e) {
+        var b = e.target.closest('.filter-pill');
+        if (!b) return;
+        pills.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.remove('active'); });
+        b.classList.add('active');
+        renderOl(b.getAttribute('data-filter'));
+      });
+    }
+    renderOl('All');
+  }
+
+  function initCareerPlacement() {
+    var jobGrid = document.querySelector('#jobListGrid');
+    var jobs = [
+      { title: 'Junior Web Developer (HTML / JS / Django)', company: 'Eastern Tech Solutions', loc: 'Ranchi', type: 'Full-Time', salary: '₹18,000 – ₹28,000 / mo', skills: 'Web Development, Python, Django' },
+      { title: 'MIS & Power BI Data Analyst', company: 'Jharkhand Retail Group', loc: 'Ranchi', type: 'Full-Time', salary: '₹16,000 – ₹25,000 / mo', skills: 'Advanced Excel, Power BI, Data Analysis' },
+      { title: 'Tally Prime Accounts & GST Executive', company: 'Apex Tax & Audit Associates', loc: 'Ranchi', type: 'Full-Time', salary: '₹14,000 – ₹22,000 / mo', skills: 'Tally Prime, GST Filing, DFA' },
+      { title: 'Digital Marketing & SEO Specialist', company: 'GrowthSpark Agency', loc: 'Remote', type: 'Full-Time / Hybrid', salary: '₹18,000 – ₹30,000 / mo', skills: 'SEO, SEM, SMM, Meta & Google Ads' },
+      { title: 'Graphic Designer & Video Editor', company: 'Studio Pixel Craft', loc: 'Remote', type: 'Full-Time / Freelance', salary: '₹15,000 – ₹26,000 / mo', skills: 'Photoshop, CorelDRAW, Canva, Video Editing' },
+      { title: 'Computer Lab Faculty / Trainer', company: 'Authorised Learning Centres', loc: 'Ranchi', type: 'Full-Time', salary: '₹15,000 – ₹24,000 / mo', skills: 'ADCA, PGDCA, CTT, Office Skills' }
+    ];
+    function renderJobs(filter) {
+      if (!jobGrid) return;
+      var list = jobs.filter(function (j) { return filter === 'All' || j.loc === filter; });
+      jobGrid.innerHTML = list.map(function (j) {
+        return '<div class="col-md-6 col-lg-4"><div class="cm-card p-4 h-100 d-flex flex-column">' +
+          '<div class="d-flex justify-between align-center gap-2 mb-2"><span class="chip blue">' + CM.esc(j.loc) + '</span><span class="tiny text-muted-2">' + CM.esc(j.type) + '</span></div>' +
+          '<h4 style="font-size:16.5px;margin-bottom:4px">' + CM.esc(j.title) + '</h4>' +
+          '<div class="tiny fw-bold text-primary mb-2">' + CM.esc(j.company) + '</div>' +
+          '<p class="tiny text-muted-2 flex-grow-1"><b>Skills:</b> ' + CM.esc(j.skills) + '<br><b>Package:</b> ' + CM.esc(j.salary) + '</p>' +
+          '<a class="btn btn-outline btn-sm w-100 mt-2" href="#guidance" data-cp-track="Placement & Job Referral" data-cp-role="' + CM.esc(j.title) + '">Apply via Placement Cell</a>' +
+        '</div></div>';
+      }).join('');
+    }
+    renderJobs('All');
+    document.querySelectorAll('[data-job-filter]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('[data-job-filter]').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        renderJobs(b.getAttribute('data-job-filter'));
+      });
+    });
+
+    var form = document.querySelector('#careerSupportForm');
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-cp-track]');
+      if (!btn || !form) return;
+      var track = btn.getAttribute('data-cp-track');
+      var role = btn.getAttribute('data-cp-role');
+      var sel = form.querySelector('[name="track"]');
+      if (sel && track) sel.value = track;
+      var msg = form.querySelector('[name="message"]');
+      if (msg && role) msg.value = 'Interested in applying for: ' + role + '. ';
+    });
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = CM.validate(form, {
+          name: { required: true, min: 2, label: 'your full name' },
+          email: { required: true, email: true, label: 'your email address' },
+          phone: { required: true, phone: true, label: 'your 10-digit mobile number' },
+          track: { required: true, label: 'a support track' },
+          message: { required: true, min: 15, label: 'your skills or background (15+ characters)' }
+        });
+        if (!ok) { CM.toast('Please complete the highlighted fields.', 'error'); return; }
+        var name = form.querySelector('[name="name"]').value.trim();
+        var email = form.querySelector('[name="email"]').value.trim();
+        var phone = form.querySelector('[name="phone"]').value.trim();
+        var track = form.querySelector('[name="track"]').value;
+        var message = form.querySelector('[name="message"]').value.trim();
+        CM.addEnquiry({
+          name: name,
+          email: email,
+          phone: phone,
+          course: track,
+          subject: 'Career & Placement — ' + track,
+          message: 'Mobile: ' + phone + ' | ' + message
+        });
+        form.reset();
+        var box = document.querySelector('#careerSuccess');
+        if (box) {
+          var refEl = box.querySelector('[data-cp-ref]');
+          if (refEl) refEl.textContent = 'CAR-2026-' + Math.floor(100000 + Math.random() * 899999);
+          box.style.display = 'flex';
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        CM.toast('Career & placement request submitted!', 'success');
+      });
+    }
+  }
+
   /* ---------------- init ---------------- */
   function boot() {
     buildHeader();
@@ -1425,6 +1596,8 @@
     if (page === 'course-detail') initCourseDetail();
     if (page === 'free-demo') initFreeDemo();
     if (page === 'students-zone') initStudentsZone();
+    if (page === 'online-learning') initOnlineLearning();
+    if (page === 'career-placement') initCareerPlacement();
     if (page === 'gallery') initGallery();
     if (page === 'blog') initBlog();
     if (page === 'blog-detail') initBlogDetail();

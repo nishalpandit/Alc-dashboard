@@ -193,9 +193,9 @@
       seats: 25, enrolled: 78
     },
     {
-      id: 'crs-13', code: 'DGM-201', name: 'Digital Marketing & SEO', cat: 'Digital Marketing', level: 'Beginner → Intermediate',
+      id: 'crs-13', code: 'DGM-201', name: 'Digital Marketing (SEO, SEM, SMM, SMO, Ads)', cat: 'Digital Marketing', level: 'Beginner → Intermediate',
       duration: '4 months', hours: 120, eligibility: '12th Pass', fee: 14000, regCharge: 50, cover: 'assets/img/gallery-workshop.jpg',
-      tagline: 'Master SEO, Google Ads, Meta Ads, content strategy and analytics on live campaigns.',
+      tagline: 'Master SEO, SEM, SMM, SMO, Meta Ads, Google Ads and analytics on live campaigns.',
       desc: 'Practical Digital Marketing curriculum designed for aspiring marketers, freelancers and business owners covering organic growth and paid performance ads.',
       syllabus: [
         { title: 'Module 1 · SEO & Website Strategy', items: ['WordPress website setup', 'On-page, off-page & technical SEO', 'Google Search Console & keyword research'] },

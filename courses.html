@@ -19,10 +19,10 @@
     <div class="container">
       <div class="cm-breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Courses</span></div>
       <h1>Courses built around real jobs</h1>
-      <p>Every programme combines classroom practice with a standardised online assessment. Fees are collected by your authorised learning centre; the certification is issued by CAMMS.</p>
+      <p>Every programme combines classroom &amp; live online practice with a standardised assessment. Enrol in <b>Online</b> or <b>Offline</b> mode across flexible batches.</p>
       <div class="d-flex gap-2 flex-wrap mt-3">
-        <span class="chip" style="background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.15)">📚 <b data-counter="8" data-counter-opts='{}' style="font-weight:600">8</b>&nbsp;programmes</span>
-        <span class="chip" style="background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.15)"><i class="fas fa-clock"></i> 2–6 months</span>
+        <span class="chip" style="background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.15)">📚 <b id="heroCourseTotal" style="font-weight:600">27</b>&nbsp;programmes</span>
+        <span class="chip" style="background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.15)"><i class="fas fa-laptop-house"></i> Online &amp; Offline Mode</span>
         <span class="chip" style="background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.15)"><i class="fas fa-certificate"></i> Verified Certificate</span>
       </div>
     </div>
@@ -30,9 +30,54 @@
 
   <section class="section-pad">
     <div class="container">
+      <!-- Quick Online / Offline Enrolment Bar -->
+      <div class="cm-card p-4 mb-4" id="quickEnrolBar" style="border:1.5px solid #cbd5e1;background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%)">
+        <div class="d-flex justify-between align-center flex-wrap gap-2 mb-3">
+          <div>
+            <span class="eyebrow">Online &amp; Offline Course Enrolment</span>
+            <h2 style="font-size:20px;margin:4px 0 0">Choose Your Course, Mode, Batch &amp; Payment</h2>
+          </div>
+          <span class="chip green">Instant Enrolment</span>
+        </div>
+        <form id="coursePageEnrolForm" class="row g-2 align-items-end">
+          <div class="col-md-4">
+            <label class="form-label tiny" for="cpEnrolCourse">Course</label>
+            <select class="form-select" id="cpEnrolCourse" name="course"></select>
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label tiny" for="cpEnrolMode">Mode</label>
+            <select class="form-select" id="cpEnrolMode" name="mode">
+              <option value="Offline">Offline</option>
+              <option value="Online">Online</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label tiny" for="cpEnrolBatch">Batch</label>
+            <select class="form-select" id="cpEnrolBatch" name="batch">
+              <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
+              <option value="Evening">Evening</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label tiny" for="cpEnrolPay">Payment</label>
+            <select class="form-select" id="cpEnrolPay" name="payment">
+              <option value="Full Payment">Full Payment</option>
+              <option value="Instalments">Instalments</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <button type="submit" class="btn btn-accent w-100"><i class="fas fa-arrow-right me-1"></i> Enrol</button>
+          </div>
+        </form>
+      </div>
+
       <div class="d-flex justify-between align-center flex-wrap gap-3" style="margin-bottom:26px">
         <div class="filter-pills" id="courseFilters" role="tablist" aria-label="Course categories"></div>
-        <div class="tiny text-muted-2"><b id="courseCount" style="color:var(--text-primary)">8</b> courses shown</div>
+        <div class="d-flex align-center gap-2 flex-wrap">
+          <input type="search" class="form-control form-control-sm" id="courseSearchInput" placeholder="Search courses (e.g. SEO, Excel, DCA)..." style="width:240px">
+          <div class="tiny text-muted-2"><b id="courseCount" style="color:var(--text-primary)">27</b> courses shown</div>
+        </div>
       </div>
       <div class="row g-4" id="courseGrid" style="margin:0 -12px"></div>
       <div class="info-note blue mt-4" style="margin-top:28px">
